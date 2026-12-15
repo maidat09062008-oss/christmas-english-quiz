@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071C17">
+<meta name="description" content="Christmas English Quiz — luyện 120 câu tiếng Anh theo chủ đề Giáng sinh với chế độ luyện tập, thi thử 45 phút và ôn câu sai.">
+<title>Christmas English Quiz — Luyện thi Tiếng Anh Giáng sinh</title>
+<style>
+/* ============ 1. TOKENS & RESET ============ */
+:root{
+  --red:#8E1B2C; --red-deep:#3B0A12; --red-bright:#D9435A;
+  --pine-950:#04120E; --pine-900:#071C17; --pine-800:#0B2B22; --pine-700:#123D30; --pine-600:#1B5140;
+  --gold:#F6C453; --gold-soft:#FFE7A3; --gold-dim:rgba(246,196,83,.32);
+  --snow:#F8FAFC; --muted:#B7C7C1; --ink:#07130F;
+  --correct:#4ED8A0; --correct-bg:rgba(46,160,116,.20);
+  --wrong:#FF7C89; --wrong-bg:rgba(194,65,75,.23);
+  --glass:rgba(8,30,24,.72); --stroke:rgba(255,255,255,.09);
+  --shadow:0 24px 70px rgba(0,0,0,.38);
+  --radius:22px;
+  --font-display:"Palatino Linotype","Book Antiqua",Georgia,serif;
+  --font-body:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100dvh; overflow-x:hidden;
+  font-family:var(--font-body); color:var(--snow);
+  background:var(--pine-900);
+  -webkit-font-smoothing:antialiased;
+}
+[hidden]{display:none !important}
+button{font:inherit; color:inherit}
+button, a{-webkit-tap-highlight-color:transparent}
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible{outline:2px solid var(--gold); outline-offset:3px}
+::selection{background:rgba(246,196,83,.35); color:#fff}
+.sr-only{position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+.skip-link{position:fixed; left:12px; top:-60px; z-index:200; background:var(--gold); color:var(--ink); padding:10px 16px; border-radius:10px; font-weight:700; text-decoration:none}
+.skip-link:focus{top:12px}
+
+/* ============ 2. BACKGROUND / SNOW / LEDs ============ */
+.bg-scene{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(circle at 14% 8%, rgba(142,27,44,.42), transparent 32%),
+    radial-gradient(circle at 88% 4%, rgba(246,196,83,.11), transparent 25%),
+    radial-gradient(circle at 78% 92%, rgba(18,61,48,.85), transparent 42%),
+    radial-gradient(circle at 6% 86%, rgba(142,27,44,.22), transparent 34%),
+    linear-gradient(158deg,#071C17 0%,#0A241D 46%,#1B1015 100%);
+}
+.bg-scene::after{
+  content:""; position:absolute; inset:0; opacity:.5;
+  background-image:radial-gradient(rgba(248,250,252,.16) 1px, transparent 1.4px);
+  background-size:46px 46px;
+  mask-image:linear-gradient(to bottom, rgba(0,0,0,.75), transparent 70%);
+  -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.75), transparent 70%);
+}
+.snow-canvas{position:fixed; inset:0; width:100%; height:100%; z-index:1; pointer-events:none}
+.fx-canvas{position:fixed; inset:0; width:100%; height:100%; z-index:80; pointer-events:none}
+.led-frame{position:fixed; inset:0; z-index:55; pointer-events:none; overflow:hidden}
+.led{
+  position:absolute; width:7px; height:7px; margin:-3.5px 0 0 -3.5px; border-radius:50%;
+  background:var(--c); opacity:.35;
+  box-shadow:0 0 8px var(--c), 0 0 18px var(--c);
+  animation:twinkle var(--dur,2.4s) ease-in-out var(--delay,0s) infinite alternate;
+  will-change:opacity, transform;
+}
+.led:nth-child(3n){width:5px; height:5px; margin:-2.5px 0 0 -2.5px}
+@keyframes twinkle{
+  0%{opacity:.22; transform:scale(.86); box-shadow:0 0 4px var(--c)}
+  55%{opacity:.75; transform:scale(1)}
+  100%{opacity:1; transform:scale(1.18); box-shadow:0 0 10px var(--c), 0 0 26px var(--c)}
+}
+
+/* ============ 3. GLASS / BUTTONS / TOPBAR ============ */
+.glass-panel{
+  background:linear-gradient(148deg, rgba(14,46,37,.80), rgba(7,25,20,.74));
+  border:1px solid rgba(246,196,83,.18);
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.06);
+  -webkit-backdrop-filter:blur(16px) saturate(1.15);
+  backdrop-filter:blur(16px) saturate(1.15);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+  .glass-panel{background:rgba(8,32,25,.96)}
+}
+.app-shell{position:relative; max-width:1500px; margin:0 auto; padding:16px 22px 40px}
+.topbar{
+  position:sticky; top:12px; z-index:40;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:11px 16px; border-radius:20px;
+}
+.brand{display:flex; align-items:center; gap:12px; min-width:0}
+.brand-mark{
+  width:44px; height:44px; flex-shrink:0; border-radius:14px; display:grid; place-items:center;
+  background:linear-gradient(140deg,var(--gold-soft),var(--gold) 55%,#C98B18);
+  color:#3B1607; box-shadow:0 8px 22px rgba(246,196,83,.22), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.brand-mark svg{width:27px; height:27px}
+.brand-text{min-width:0}
+.eyebrow{margin:0 0 1px; font-size:.63rem; font-weight:800; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); white-space:nowrap}
+.brand h1{margin:0; font-family:var(--font-display); font-size:clamp(1.05rem,1.6vw,1.32rem); line-height:1.15; letter-spacing:.01em; color:var(--snow); white-space:nowrap}
+.topbar-controls{display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px}
+.mode-switch{
+  display:inline-flex; padding:4px; gap:4px; border-radius:14px;
+  background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.09);
+}
+.mode-btn{
+  border:0; background:transparent; color:var(--muted); font-size:.82rem; font-weight:700;
+  padding:8px 13px; border-radius:10px; cursor:pointer; white-space:nowrap; transition:background .2s, color .2s, box-shadow .2s;
+}
+.mode-btn:hover{color:var(--snow); background:rgba(255,255,255,.06)}
+.mode-btn[aria-pressed="true"]{
+  color:#fff; background:linear-gradient(135deg,var(--red),#AD243A);
+  box-shadow:0 6px 16px rgba(142,27,44,.35), inset 0 0 0 1px rgba(255,231,163,.25);
+}
+.icon-btn{
+  width:40px; height:40px; flex-shrink:0; border-radius:12px; display:inline-grid; place-items:center;
+  border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.045); color:var(--snow);
+  cursor:pointer; transition:background .18s, border-color .18s, transform .18s;
+}
+.icon-btn:hover{background:rgba(246,196,83,.13); border-color:rgba(246,196,83,.42); transform:translateY(-1px)}
+.icon-btn svg{width:19px; height:19px}
+.icon-btn .sound-mute-line{display:none}
+.icon-btn.is-muted .sound-on-waves{display:none}
+.icon-btn.is-muted .sound-mute-line{display:block}
+.timer-chip{
+  display:inline-flex; align-items:center; gap:7px; min-width:92px; justify-content:center;
+  padding:8px 12px; border-radius:12px; font-weight:800; font-variant-numeric:tabular-nums; font-size:.95rem;
+  color:var(--gold-soft); background:rgba(246,196,83,.11); border:1px solid rgba(246,196,83,.3);
+}
+.timer-chip svg{width:16px; height:16px; opacity:.9}
+.timer-chip.is-warning{color:#FFD68A; border-color:rgba(255,170,70,.55); background:rgba(255,150,50,.12)}
+.timer-chip.is-danger{color:#FFD1D6; border-color:rgba(255,124,137,.65); background:rgba(194,65,75,.28); animation:pulseDanger 1s ease-in-out infinite}
+@keyframes pulseDanger{50%{box-shadow:0 0 0 4px rgba(255,124,137,.16)}}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:11px 19px; border-radius:999px; border:1px solid transparent;
+  font-weight:800; font-size:.9rem; cursor:pointer; text-decoration:none; white-space:nowrap;
+  transition:transform .18s, box-shadow .18s, background .18s, border-color .18s, opacity .18s;
+}
+.btn svg{width:17px; height:17px}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(0)}
+.btn:disabled{opacity:.36; cursor:not-allowed}
+.btn-primary{
+  color:#2A1304; background:linear-gradient(135deg,var(--gold-soft),var(--gold) 55%,#E0A62A);
+  box-shadow:0 10px 24px rgba(246,196,83,.22), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.btn-primary:hover:not(:disabled){box-shadow:0 14px 30px rgba(246,196,83,.3), inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-secondary{color:var(--snow); background:rgba(255,255,255,.055); border-color:rgba(255,255,255,.14)}
+.btn-secondary:hover:not(:disabled){background:rgba(246,196,83,.11); border-color:rgba(246,196,83,.4)}
+.btn-danger{color:#fff; background:linear-gradient(135deg,#B3263C,#8E1B2C); border-color:rgba(255,255,255,.12)}
+.btn-sm{padding:8px 14px; font-size:.8rem}
+.nav-toggle,.palette-toggle{display:none}
+
+/* ============ 4. WORKSPACE / SIDEBAR ============ */
+.workspace{display:grid; grid-template-columns:232px minmax(0,1fr) 288px; gap:18px; align-items:start; margin-top:18px}
+.sidebar,.palette-panel{
+  position:sticky; top:88px; align-self:start;
+  max-height:calc(100dvh - 104px); overflow:auto; padding:16px; border-radius:var(--radius);
+  scrollbar-width:thin; scrollbar-color:rgba(246,196,83,.35) transparent;
+}
+.sidebar::-webkit-scrollbar,.palette-panel::-webkit-scrollbar,.palette-groups::-webkit-scrollbar{width:6px}
+.sidebar::-webkit-scrollbar-thumb,.palette-panel::-webkit-scrollbar-thumb,.palette-groups::-webkit-scrollbar-thumb{background:rgba(246,196,83,.3); border-radius:99px}
+.panel-heading{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
+.panel-heading h2{margin:0; font-family:var(--font-display); font-size:1.02rem; letter-spacing:.02em; color:var(--gold-soft)}
+.close-drawer{display:none}
+.nav-menu{display:flex; flex-direction:column; gap:4px}
+.nav-item{
+  width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:10px 12px; border-radius:12px; border:1px solid transparent; background:transparent;
+  color:var(--muted); font-size:.88rem; font-weight:650; text-align:left; cursor:pointer;
+  transition:background .18s, color .18s, border-color .18s;
+}
+.nav-item:hover{color:var(--snow); background:rgba(255,255,255,.055)}
+.nav-item.is-active{
+  color:var(--snow); background:linear-gradient(90deg, rgba(246,196,83,.19), rgba(246,196,83,.035));
+  border-color:rgba(246,196,83,.34); box-shadow:inset 3px 0 0 var(--gold);
+}
+.nav-count{
+  min-width:30px; text-align:center; padding:2px 7px; border-radius:999px; font-size:.7rem; font-weight:800;
+  background:rgba(255,255,255,.07); color:var(--muted); font-variant-numeric:tabular-nums;
+}
+.nav-item.is-active .nav-count{background:rgba(246,196,83,.2); color:var(--gold-soft)}
+.nav-review .nav-count.is-hot{background:rgba(217,67,90,.3); color:#FFD1D6}
+.ex-wrap{margin:8px 2px 4px 10px; padding-left:11px; border-left:1px dashed rgba(246,196,83,.25)}
+.ex-label{margin:0 0 7px; font-size:.65rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:rgba(183,199,193,.72)}
+.ex-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px}
+.ex-chip{
+  padding:6px 6px; border-radius:9px; border:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.035); color:var(--muted); font-size:.72rem; font-weight:800; cursor:pointer;
+  transition:background .16s, color .16s, border-color .16s;
+}
+.ex-chip:hover{color:var(--snow); border-color:rgba(246,196,83,.35)}
+.ex-chip.is-active{color:var(--ink); background:linear-gradient(135deg,var(--gold-soft),var(--gold)); border-color:transparent}
+.nav-divider{height:1px; margin:10px 2px; background:linear-gradient(90deg, transparent, rgba(246,196,83,.25), transparent)}
+.sidebar-note{margin:12px 2px 0; font-size:.75rem; line-height:1.5; color:var(--muted)}
+.sidebar-note strong{color:var(--gold-soft); font-weight:700}
+.sidebar-actions{display:flex; flex-direction:column; align-items:flex-start; gap:4px; margin-top:12px; padding-top:10px; border-top:1px solid rgba(255,255,255,.07)}
+.link-btn{
+  padding:4px 0; border:0; background:none; color:var(--muted); font-size:.76rem; font-weight:650;
+  text-decoration:underline; text-decoration-color:rgba(246,196,83,.35); text-underline-offset:3px; cursor:pointer;
+}
+.link-btn:hover:not(:disabled){color:var(--gold-soft); text-decoration-color:var(--gold)}
+.link-btn:disabled{opacity:.35; cursor:not-allowed; text-decoration:none}
+.sidebar.is-locked .nav-menu,.sidebar.is-locked .sidebar-actions{opacity:.42; pointer-events:none}
+.sidebar.is-locked .sidebar-note{color:var(--gold-soft)}
+
+/* ============ 5. MAIN / PROGRESS / INTRO / BANNER ============ */
+.quiz-main{min-width:0; outline:none}
+.progress-row{margin:2px 4px 12px}
+.progress-meta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:7px}
+.progress-scope{font-size:.76rem; font-weight:800; letter-spacing:.11em; text-transform:uppercase; color:var(--gold-soft)}
+.progress-count{font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap}
+.progress-track{height:7px; border-radius:999px; overflow:hidden; background:rgba(255,255,255,.085); box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.progress-fill{display:block; width:0; height:100%; border-radius:inherit; background:linear-gradient(90deg,var(--gold),#F08A5D 58%,var(--red-bright)); box-shadow:0 0 14px rgba(246,196,83,.45); transition:width .28s ease}
+.exam-result-banner{
+  display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+  margin-bottom:14px; padding:14px 18px; border-radius:18px; border-color:rgba(246,196,83,.42);
+}
+.exam-result-banner strong{display:block; font-family:var(--font-display); font-size:1.06rem; color:var(--gold-soft)}
+.exam-result-banner p{margin:3px 0 0; font-size:.82rem; line-height:1.5; color:var(--muted)}
+.banner-actions{display:flex; gap:8px; flex-wrap:wrap}
+.exam-intro{padding:clamp(26px,4vw,44px); text-align:center; border-radius:var(--radius); overflow:hidden; position:relative}
+.exam-intro::before{content:""; position:absolute; inset:-40% 20% auto; height:280px; background:radial-gradient(circle, rgba(246,196,83,.16), transparent 65%); pointer-events:none}
+.intro-ornament{width:52px; height:52px; margin:0 auto 10px; display:grid; place-items:center; border-radius:50%; color:var(--ink); font-size:1.35rem; background:linear-gradient(140deg,var(--gold-soft),var(--gold)); box-shadow:0 10px 26px rgba(246,196,83,.28)}
+.exam-intro h2{position:relative; margin:5px 0 10px; font-family:var(--font-display); font-size:clamp(1.8rem,4vw,2.5rem); color:var(--snow)}
+.intro-lead{position:relative; max-width:610px; margin:0 auto; color:var(--muted); line-height:1.7; font-size:.95rem}
+.intro-lead strong{color:var(--gold-soft)}
+.intro-facts{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; max-width:580px; margin:22px auto 18px}
+.intro-facts div{padding:13px 8px; border-radius:15px; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.08)}
+.intro-facts span{display:block; font-family:var(--font-display); font-weight:800; font-size:1.45rem; color:var(--gold-soft); line-height:1.1}
+.intro-facts small{display:block; margin-top:4px; font-size:.68rem; color:var(--muted); font-weight:650}
+.intro-list{max-width:630px; margin:0 auto 24px; padding-left:20px; text-align:left; color:var(--muted); font-size:.86rem; line-height:1.8}
+.intro-list li::marker{color:var(--gold)}
+.btn-lg{padding:14px 26px; font-size:.98rem}
+.intro-foot{margin:13px 0 0; font-size:.73rem; color:rgba(183,199,193,.72)}
+.empty-state{padding:42px 26px; border-radius:var(--radius); text-align:center}
+.empty-icon{width:62px; height:62px; margin:0 auto 12px; display:grid; place-items:center; border-radius:50%; font-size:1.8rem; color:var(--gold-soft); background:rgba(246,196,83,.1); border:1px dashed rgba(246,196,83,.35)}
+.empty-state h2{margin:0 0 8px; font-family:var(--font-display); font-size:1.55rem; color:var(--snow)}
+.empty-state p{max-width:480px; margin:0 auto 20px; color:var(--muted); line-height:1.65; font-size:.9rem}
+
+/* ============ 6. QUESTION CARD & OPTIONS ============ */
+.question-card{
+  position:relative; padding:24px 26px 22px; border-radius:var(--radius); overflow:hidden;
+  animation:cardIn .32s ease both;
+}
+.question-card::before{content:""; position:absolute; inset:0 0 auto 0; height:2px; background:linear-gradient(90deg, transparent, var(--gold), var(--red-bright), transparent); opacity:.7; pointer-events:none}
+@keyframes cardIn{from{opacity:0; transform:translateY(9px)} to{opacity:1; transform:translateY(0)}}
+.q-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:4px}
+.q-badges{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+.q-badge{display:inline-flex; align-items:center; padding:5px 10px; border-radius:999px; font-size:.68rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-soft); background:rgba(246,196,83,.1); border:1px solid rgba(246,196,83,.26)}
+.q-hint{display:inline-flex; align-items:center; gap:4px; padding:5px 10px; border-radius:999px; font-size:.72rem; font-weight:800; color:#DCE9E4; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.11)}
+.q-hint::before{content:"Động từ gốc:"; font-weight:600; color:var(--muted); font-size:.68rem}
+.q-counter{font-size:.76rem; font-weight:700; color:rgba(183,199,193,.72); font-variant-numeric:tabular-nums; white-space:nowrap}
+.q-prompt{
+  margin:15px 0 20px; font-family:var(--font-display); font-weight:700;
+  font-size:clamp(1.2rem,2.1vw,1.58rem); line-height:1.58; color:var(--snow); letter-spacing:.005em;
+}
+.blank{
+  display:inline-block; min-width:86px; height:1.16em; margin:0 5px; vertical-align:baseline;
+  border-bottom:2px dashed var(--gold); border-radius:7px 7px 3px 3px;
+  background:linear-gradient(180deg, transparent, rgba(246,196,83,.14));
+  box-shadow:0 7px 14px -12px rgba(246,196,83,.7);
+}
+.options{display:grid; gap:11px}
+.option{
+  position:relative; display:flex; align-items:center; gap:12px; width:100%; min-height:56px;
+  padding:12px 15px; border-radius:15px; border:1px solid rgba(255,255,255,.105);
+  background:rgba(255,255,255,.045); color:var(--snow); text-align:left;
+  font-size:.98rem; font-weight:650; line-height:1.35; cursor:pointer;
+  transition:transform .16s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.option:hover:not(:disabled){transform:translateY(-1px); background:rgba(246,196,83,.085); border-color:rgba(246,196,83,.48)}
+.option:active:not(:disabled){transform:translateY(0)}
+.option:disabled{cursor:default}
+.opt-letter{
+  width:32px; height:32px; flex-shrink:0; display:grid; place-items:center; border-radius:10px;
+  background:rgba(255,255,255,.075); color:var(--gold-soft); font-weight:900; font-size:.84rem;
+  transition:background .18s, color .18s;
+}
+.opt-text{flex:1; min-width:0; overflow-wrap:anywhere}
+.opt-key{
+  flex-shrink:0; padding:2px 7px; border-radius:7px; border:1px solid rgba(255,255,255,.12);
+  background:rgba(0,0,0,.14); color:rgba(183,199,193,.75); font-size:.65rem; font-weight:800; letter-spacing:.03em;
+}
+.option.is-selected{border-color:var(--gold); background:rgba(246,196,83,.14); box-shadow:inset 0 0 0 1px rgba(246,196,83,.2), 0 8px 22px rgba(0,0,0,.16)}
+.option.is-selected .opt-letter{background:var(--gold); color:var(--ink)}
+.option.is-correct{border-color:rgba(78,216,160,.72); background:var(--correct-bg); color:#F2FFF9; box-shadow:inset 0 0 0 1px rgba(78,216,160,.12)}
+.option.is-correct .opt-letter{background:var(--correct); color:#053827}
+.option.is-wrong{border-color:rgba(255,124,137,.75); background:var(--wrong-bg); color:#FFF1F3}
+.option.is-wrong .opt-letter{background:var(--wrong); color:#3B0A12}
+.option.is-dim{opacity:.5}
+.option.is-correct .opt-key{border-color:rgba(78,216,160,.4); color:var(--correct)}
+.feedback{
+  margin-top:17px; padding:15px 17px; border-radius:16px; border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.045); outline:none; animation:feedbackIn .24s ease both;
+}
+@keyframes feedbackIn{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:translateY(0)}}
+.feedback.is-correct{border-color:rgba(78,216,160,.42); background:linear-gradient(135deg, rgba(46,160,116,.18), rgba(46,160,116,.05))}
+.feedback.is-wrong{border-color:rgba(255,124,137,.42); background:linear-gradient(135deg, rgba(194,65,75,.2), rgba(194,65,75,.05))}
+.feedback-head{display:flex; align-items:center; gap:9px; margin-bottom:7px}
+.feedback-icon{width:26px; height:26px; flex-shrink:0; display:grid; place-items:center; border-radius:50%; font-size:.8rem; font-weight:900; background:rgba(255,255,255,.1)}
+.feedback.is-correct .feedback-icon{background:var(--correct); color:#053827}
+.feedback.is-wrong .feedback-icon{background:var(--wrong); color:#3B0A12}
+.feedback-head strong{font-size:.95rem; color:var(--snow); letter-spacing:.01em}
+.feedback-answer{margin:0 0 4px; font-size:.86rem; color:var(--muted)}
+.feedback-answer b{color:var(--gold-soft); font-weight:800}
+.feedback-explain{margin:0; font-size:.84rem; line-height:1.6; color:var(--muted)}
+.feedback-note{margin:9px 0 0; font-size:.78rem; color:rgba(183,199,193,.78); line-height:1.5}
+.q-actions{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:19px}
+.q-actions .btn{min-width:132px}
+#nextBtn.is-primary{color:#2A1304; background:linear-gradient(135deg,var(--gold-soft),var(--gold) 55%,#E0A62A); border-color:transparent; box-shadow:0 10px 22px rgba(246,196,83,.2)}
+
+/* ============ 7. PALETTE ============ */
+.palette-panel{display:flex; flex-direction:column; overflow:hidden}
+.palette-panel .panel-heading{margin-bottom:8px}
+.palette-legend{display:flex; flex-wrap:wrap; gap:5px 9px; margin-bottom:10px; font-size:.66rem; color:var(--muted)}
+.palette-legend span{display:inline-flex; align-items:center; gap:4px; white-space:nowrap}
+.dot{width:7px; height:7px; border-radius:50%; display:inline-block}
+.dot-current{background:var(--gold); box-shadow:0 0 0 2px rgba(246,196,83,.25)}
+.dot-picked{background:var(--gold-soft)}
+.dot-ok{background:var(--correct)}
+.dot-bad{background:var(--wrong)}
+.palette-groups{flex:1; min-height:0; overflow:auto; padding:2px 4px 4px 0; margin-right:-4px}
+.pal-group{margin-bottom:12px}
+.pal-group-title{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 6px; font-size:.65rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,231,163,.8)}
+.pal-group-title small{font-size:.6rem; letter-spacing:.02em; color:rgba(183,199,193,.65); font-weight:600; text-transform:none}
+.pal-grid{display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:5px}
+.pal-cell{
+  height:30px; padding:0; display:grid; place-items:center; border-radius:9px; cursor:pointer;
+  border:1px solid rgba(255,255,255,.085); background:rgba(255,255,255,.04); color:var(--muted);
+  font-size:.74rem; font-weight:800; font-variant-numeric:tabular-nums;
+  transition:transform .15s, background .16s, border-color .16s, color .16s;
+}
+.pal-cell:hover:not(:disabled){transform:translateY(-1px); border-color:rgba(246,196,83,.55); color:var(--snow)}
+.pal-cell.is-selected{background:rgba(246,196,83,.2); border-color:rgba(246,196,83,.7); color:var(--gold-soft)}
+.pal-cell.is-correct{background:rgba(46,160,116,.24); border-color:rgba(78,216,160,.6); color:#B8F7DF}
+.pal-cell.is-wrong{background:rgba(194,65,75,.3); border-color:rgba(255,124,137,.62); color:#FFD4D9}
+.pal-cell.is-current{box-shadow:0 0 0 2px var(--gold), 0 0 14px rgba(246,196,83,.3); color:#fff}
+.pal-cell.is-outside{opacity:.2; cursor:default; box-shadow:none}
+.pal-cell:disabled{cursor:default}
+.palette-foot{margin:8px 0 0; padding-top:9px; border-top:1px solid rgba(255,255,255,.07); font-size:.68rem; line-height:1.45; color:rgba(183,199,193,.7)}
+
+/* ============ 8. MODALS / SUMMARY / CONFETTI ============ */
+dialog.modal, dialog.summary-modal{color:var(--snow); border:0; padding:0; background:transparent; max-width:none; max-height:none}
+dialog.modal{width:min(92vw,460px); overflow:visible}
+dialog.modal::backdrop, dialog.summary-modal::backdrop{background:rgba(3,12,10,.74); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
+.modal-card{
+  position:relative; border-radius:24px; padding:25px;
+  background:linear-gradient(158deg,#123D30 0%,#0A241C 56%,#2A1014 130%);
+  border:1px solid rgba(246,196,83,.36);
+  box-shadow:0 30px 90px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.confirm-icon{width:42px; height:42px; margin-bottom:12px; display:grid; place-items:center; border-radius:13px; color:var(--ink); font-size:1.1rem; background:linear-gradient(140deg,var(--gold-soft),var(--gold))}
+.modal-card h2{margin:0 0 9px; font-family:var(--font-display); font-size:1.42rem; color:var(--snow); line-height:1.25}
+#confirmMessage{margin:0; font-size:.9rem; line-height:1.65; color:var(--muted)}
+.confirm-actions{display:flex; justify-content:flex-end; gap:9px; margin-top:22px; flex-wrap:wrap}
+dialog.summary-modal{width:100vw; height:100dvh; margin:0; overflow:hidden}
+.summary-modal .confetti-canvas{position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none}
+.summary-card{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:min(92vw,600px); max-height:90dvh; overflow:auto; z-index:2; padding:28px 28px 24px;
+  border-color:rgba(246,196,83,.46);
+  background:
+    radial-gradient(circle at 88% 4%, rgba(246,196,83,.15), transparent 28%),
+    radial-gradient(circle at 4% 100%, rgba(142,27,44,.32), transparent 38%),
+    linear-gradient(155deg,#123D30 0%,#0A241C 55%,#251216 130%);
+}
+.summary-card::before{content:""; position:absolute; inset:0 0 auto; height:3px; border-radius:24px 24px 0 0; background:linear-gradient(90deg, transparent, var(--gold), var(--red-bright), var(--gold), transparent)}
+.summary-close{position:absolute; top:14px; right:14px; z-index:5; width:36px; height:36px}
+.summary-card .eyebrow{margin-bottom:4px; color:var(--gold)}
+.summary-card > h2{font-size:clamp(1.55rem,3.4vw,2rem); margin:0 34px 16px 0}
+.summary-top{display:grid; grid-template-columns:138px minmax(0,1fr); gap:22px; align-items:center; margin-bottom:18px}
+.score-ring{
+  --p:0; width:138px; aspect-ratio:1; border-radius:50%; display:grid; place-items:center; position:relative;
+  background:conic-gradient(var(--gold) calc(var(--p) * 1%), rgba(255,255,255,.09) 0);
+  box-shadow:0 0 30px rgba(246,196,83,.16);
+}
+.score-ring-inner{position:absolute; inset:9px; border-radius:50%; background:#0A241C; display:flex; flex-direction:column; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.06)}
+.score-ring-inner strong{font-family:var(--font-display); font-size:2rem; line-height:1; color:var(--gold-soft); font-variant-numeric:tabular-nums}
+.score-ring-inner span{margin-top:4px; font-size:.66rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.summary-ten{margin:0; font-family:var(--font-display); font-size:2.35rem; font-weight:800; line-height:1; color:var(--snow); font-variant-numeric:tabular-nums}
+.summary-ten span{font-size:1rem; font-weight:600; color:var(--muted); margin-left:3px}
+.summary-message{margin:9px 0 0; font-size:.86rem; line-height:1.62; color:var(--muted)}
+.summary-stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-bottom:20px}
+.summary-stats > div{padding:11px 8px; border-radius:14px; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.075); text-align:center}
+.summary-stats small{display:block; margin-bottom:3px; font-size:.65rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.summary-stats strong{display:block; font-size:1.25rem; font-weight:800; color:var(--snow); font-variant-numeric:tabular-nums; line-height:1.15}
+.summary-stats .stat-ok{color:var(--correct)}
+.summary-stats .stat-bad{color:var(--wrong)}
+.summary-actions{display:flex; justify-content:center; flex-wrap:wrap; gap:8px}
+.summary-actions .btn{padding:10px 15px; font-size:.82rem}
+
+/* ============ 9. TOAST / DRAWERS / MISC ============ */
+.toast{
+  position:fixed; left:50%; bottom:22px; z-index:95; transform:translate(-50%,14px); opacity:0; visibility:hidden;
+  max-width:min(90vw,420px); padding:11px 17px; border-radius:999px; text-align:center;
+  background:rgba(7,28,23,.96); border:1px solid rgba(246,196,83,.4); color:var(--gold-soft);
+  font-size:.82rem; font-weight:650; box-shadow:0 16px 40px rgba(0,0,0,.4); transition:opacity .22s, transform .22s, visibility .22s;
+}
+.toast.is-visible{opacity:1; visibility:visible; transform:translate(-50%,0)}
+.drawer-backdrop{position:fixed; inset:0; z-index:64; background:rgba(2,10,8,.68); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px)}
+body.drawer-open{overflow:hidden}
+body.drawer-open .close-drawer{display:inline-grid}
+
+.pal-cell{position:relative}
+.pal-cell.is-selected::after{content:""; position:absolute; top:3px; right:3px; width:5px; height:5px; border-radius:50%; background:var(--gold-soft)}
+.pal-cell.is-correct::after,.pal-cell.is-wrong::after{position:absolute; top:1px; right:3px; font-size:.5rem; line-height:1; font-weight:900}
+.pal-cell.is-correct::after{content:"✓"; color:#B8F7DF}
+.pal-cell.is-wrong::after{content:"✕"; color:#FFD4D9}
+.pal-cell.is-outside::after{content:none !important}
+
+/* ============ 9b. MOTION FEEDBACK ============ */
+@keyframes cardShake{
+  0%,100%{transform:translateX(0)}
+  18%{transform:translateX(-8px)}
+  36%{transform:translateX(8px)}
+  54%{transform:translateX(-5px)}
+  72%{transform:translateX(5px)}
+  88%{transform:translateX(-2px)}
+}
+.question-card.is-shaking{animation:cardShake .38s ease both; border-color:rgba(255,124,137,.5)}
+@keyframes correctGlow{
+  0%{box-shadow:inset 0 0 0 1px rgba(78,216,160,.12), 0 0 0 0 rgba(78,216,160,.48)}
+  55%{box-shadow:inset 0 0 0 1px rgba(78,216,160,.4), 0 0 0 8px rgba(78,216,160,.12), 0 0 34px rgba(246,196,83,.36)}
+  100%{box-shadow:inset 0 0 0 1px rgba(78,216,160,.12), 0 0 0 0 rgba(78,216,160,0)}
+}
+.option.is-glow{animation:correctGlow .7s ease both}
+
+/* ============ 10. RESPONSIVE ============ */
+@media (max-width:1320px){
+  .workspace{gap:15px; grid-template-columns:220px minmax(0,1fr) 276px}
+  .app-shell{padding-left:18px; padding-right:18px}
+}
+@media (max-width:1180px){
+  .workspace{grid-template-columns:228px minmax(0,1fr)}
+  .palette-toggle{display:inline-grid}
+  .palette-panel{
+    position:fixed; top:0; right:0; bottom:0; width:min(88vw,350px); height:100dvh; max-height:100dvh;
+    z-index:75; border-radius:22px 0 0 22px; transform:translateX(106%); visibility:hidden;
+    transition:transform .26s ease, visibility .26s ease;
+    background:linear-gradient(160deg, rgba(13,43,34,.985), rgba(7,26,20,.99));
+  }
+  .palette-panel.is-open{transform:translateX(0); visibility:visible}
+  .palette-panel .close-drawer{display:inline-grid}
+  .palette-groups{min-height:0}
+}
+@media (max-width:900px){
+  .nav-toggle{display:inline-grid}
+  .workspace{grid-template-columns:minmax(0,1fr)}
+  .sidebar{
+    position:fixed; top:0; left:0; bottom:0; width:min(88vw,322px); height:100dvh; max-height:100dvh;
+    z-index:76; border-radius:0 22px 22px 0; transform:translateX(-106%); visibility:hidden;
+    transition:transform .26s ease, visibility .26s ease;
+    background:linear-gradient(160deg, rgba(13,43,34,.985), rgba(7,26,20,.99));
+  }
+  .sidebar.is-open{transform:translateX(0); visibility:visible}
+  .sidebar .close-drawer{display:inline-grid}
+  .topbar{top:8px}
+}
+@media (max-width:760px){
+  .app-shell{padding:8px 11px 28px}
+  .topbar{top:6px; flex-wrap:wrap; gap:8px; padding:10px 11px; border-radius:18px}
+  .brand{flex:1 1 140px; gap:9px}
+  .brand-mark{width:38px; height:38px; border-radius:12px}
+  .brand-mark svg{width:23px; height:23px}
+  .eyebrow{display:none}
+  .brand h1{font-size:.98rem; white-space:normal; line-height:1.2}
+  .topbar-controls{display:contents}
+  .topbar-controls > *{order:3}
+  #soundToggle,#openNavMobile,#openPaletteMobile{order:2}
+  .icon-btn{width:36px; height:36px; border-radius:11px}
+  .mode-switch{order:3; flex:1 1 144px; padding:3px; border-radius:12px}
+  .mode-btn{flex:1; padding:7px 6px; font-size:.76rem; border-radius:9px}
+  .timer-chip{order:4; min-width:77px; padding:7px 8px; font-size:.82rem; border-radius:10px; gap:4px}
+  .timer-chip svg{width:14px; height:14px}
+  #submitExamBtn{order:5; padding:8px 11px; font-size:.75rem}
+  .workspace{margin-top:11px; gap:10px}
+  .progress-row{margin:2px 2px 10px}
+  .progress-scope{font-size:.68rem}
+  .progress-count{font-size:.72rem}
+  .question-card{padding:17px 14px 14px; border-radius:18px}
+  .q-prompt{font-size:1.2rem; line-height:1.56; margin:12px 0 16px}
+  .blank{min-width:64px; margin:0 3px}
+  .q-hint{font-size:.68rem; padding:4px 8px}
+  .q-hint::before{font-size:.64rem}
+  .q-badge{font-size:.62rem; padding:4px 8px}
+  .q-counter{font-size:.7rem}
+  .options{gap:9px}
+  .option{min-height:52px; padding:11px 11px; gap:9px; font-size:.92rem; border-radius:14px}
+  .opt-letter{width:29px; height:29px; border-radius:9px; font-size:.78rem}
+  .opt-key{display:none}
+  .feedback{padding:13px 13px; margin-top:14px; border-radius:14px}
+  .feedback-head strong{font-size:.9rem}
+  .feedback-answer,.feedback-explain{font-size:.8rem}
+  .q-actions{gap:8px; margin-top:15px}
+  .q-actions .btn{flex:1; min-width:0; padding:11px 8px; font-size:.79rem}
+  .exam-result-banner{align-items:stretch; padding:13px 14px}
+  .banner-actions .btn{flex:1}
+  .exam-intro{padding:24px 16px}
+  .intro-list{font-size:.8rem; padding-left:18px; line-height:1.7}
+  .intro-facts{gap:7px}
+  .intro-facts div{padding:10px 5px}
+  .intro-facts span{font-size:1.15rem}
+  .intro-facts small{font-size:.6rem}
+  .intro-foot{font-size:.68rem}
+  .btn-lg{width:100%; padding:13px 16px; font-size:.9rem}
+  .palette-panel{width:min(92vw,360px)}
+  .pal-grid{gap:6px}
+  .pal-cell{height:34px; font-size:.78rem}
+  .palette-legend{font-size:.68rem}
+  .summary-card{padding:21px 16px 18px; border-radius:20px; max-height:92dvh; width:min(94vw,600px)}
+  .summary-card > h2{margin-right:30px; margin-bottom:14px}
+  .summary-top{grid-template-columns:1fr; gap:12px; text-align:center; margin-bottom:15px}
+  .score-ring{width:118px; margin:0 auto}
+  .score-ring-inner strong{font-size:1.7rem}
+  .summary-ten{font-size:2rem}
+  .summary-ten span{font-size:.9rem}
+  .summary-stats{grid-template-columns:repeat(2,minmax(0,1fr)); margin-bottom:15px}
+  .summary-actions{flex-direction:column}
+  .summary-actions .btn{width:100%}
+  .modal-card{padding:21px 17px; border-radius:20px}
+  .confirm-actions .btn{flex:1}
+  .toast{bottom:14px; font-size:.78rem}
+}
+@media (max-width:380px){
+  .brand h1{font-size:.9rem}
+  .icon-btn{width:34px; height:34px}
+  .mode-btn{font-size:.72rem}
+  .q-actions{flex-direction:column}
+  .q-actions .btn{width:100%}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
+  .led{animation:none; opacity:.62}
+  .snow-canvas{display:none}
+  .timer-chip.is-danger{animation:none}
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#quizMain">Bỏ qua điều hướng</a>
+<div class="bg-scene" aria-hidden="true"></div>
+<canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+<div id="ledFrame" class="led-frame" aria-hidden="true"></div>
+
+<div class="app-shell">
+  <header class="topbar glass-panel">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5l4.6 5.6h-2.8l4.7 5.8h-3.7l5.4 6.4H7.8l5.4-6.4h-3.7l4.7-5.8h-2.8L16 3.5z" fill="currentColor"/><rect x="14.4" y="21.6" width="3.2" height="6.4" rx="1.2" fill="currentColor"/></svg>
+      </span>
+      <div class="brand-text">
+        <p class="eyebrow">Christmas English Quiz</p>
+        <h1>Luyện thi Tiếng Anh Giáng sinh</h1>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <div class="mode-switch" role="group" aria-label="Chế độ làm bài">
+        <button class="mode-btn" id="modePractice" type="button" aria-pressed="true">Luyện tập</button>
+        <button class="mode-btn" id="modeExam" type="button" aria-pressed="false">Thi thử 45'</button>
+      </div>
+      <div class="timer-chip" id="timerChip" hidden aria-label="Thời gian còn lại">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg>
+        <span id="timerText">45:00</span>
+      </div>
+      <button class="btn btn-primary btn-sm" id="submitExamBtn" type="button" hidden>Nộp bài</button>
+      <button class="icon-btn" id="soundToggle" type="button" aria-pressed="true" aria-label="Tắt âm thanh" title="Bật/tắt âm thanh">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.4l4.6 3.8V5.7L7.4 9.5H4z"/><path class="sound-on-waves" d="M15.5 9a4.2 4.2 0 010 6M18.4 6.4a8 8 0 010 11.2"/><path class="sound-mute-line" d="M16 9.5l5 5m0-5l-5 5"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" id="openNavMobile" type="button" aria-label="Mở menu chọn phần" title="Chọn phần">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <button class="icon-btn palette-toggle" id="openPaletteMobile" type="button" aria-label="Mở bảng câu hỏi" title="Bảng câu hỏi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1.4"/><rect x="14" y="4" width="6" height="6" rx="1.4"/><rect x="4" y="14" width="6" height="6" rx="1.4"/><rect x="14" y="14" width="6" height="6" rx="1.4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar glass-panel" id="sidebar" aria-label="Điều hướng bài học">
+      <div class="panel-heading">
+        <h2>Chọn phần</h2>
+        <button class="icon-btn close-drawer" id="closeSidebar" type="button" aria-label="Đóng menu">✕</button>
+      </div>
+      <nav class="nav-menu" id="navMenu" aria-label="Bộ lọc câu hỏi">
+        <button class="nav-item" type="button" data-filter="all"><span>Tất cả</span><span class="nav-count">120</span></button>
+        <button class="nav-item" type="button" data-filter="part1"><span>Phần I · Chia động từ</span><span class="nav-count">40</span></button>
+        <button class="nav-item" type="button" data-filter="part2"><span>Phần II · Liên từ</span><span class="nav-count">20</span></button>
+        <button class="nav-item" type="button" data-filter="part3"><span>Phần III · Từ vựng</span><span class="nav-count">60</span></button>
+        <div class="ex-wrap">
+          <p class="ex-label">Từ vựng theo EX</p>
+          <div class="ex-list" id="exFilters"></div>
+        </div>
+        <div class="nav-divider"></div>
+        <button class="nav-item nav-review" id="reviewNav" type="button" data-filter="review"><span>Ôn tập câu sai</span><span class="nav-count" id="wrongCount">0</span></button>
+      </nav>
+      <div class="sidebar-note" id="filterNote"></div>
+      <div class="sidebar-actions">
+        <button class="link-btn" id="resetPracticeBtn" type="button">Làm lại luyện tập</button>
+        <button class="link-btn" id="clearWrongBtn" type="button">Xóa danh sách câu sai</button>
+      </div>
+    </aside>
+
+    <main class="quiz-main" id="quizMain" tabindex="-1">
+      <div class="progress-row" id="progressRow">
+        <div class="progress-meta">
+          <span class="progress-scope" id="progressScope">Tất cả</span>
+          <span class="progress-count" id="progressCount">0 / 120 câu</span>
+        </div>
+        <div class="progress-track" id="progressTrack" role="progressbar" aria-label="Tiến độ làm bài" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="progress-fill" id="progressFill"></span></div>
+      </div>
+
+      <section class="exam-result-banner glass-panel" id="examResultBanner" hidden aria-live="polite">
+        <div>
+          <strong id="resultBannerTitle">Bài thi đã nộp</strong>
+          <p id="resultBannerText"></p>
+        </div>
+        <div class="banner-actions">
+          <button class="btn btn-secondary btn-sm" id="viewResultBtn" type="button">Xem kết quả</button>
+          <button class="btn btn-primary btn-sm" id="retakeBtn" type="button">Thi lại</button>
+        </div>
+      </section>
+
+      <section class="exam-intro glass-panel" id="examIntro" hidden>
+        <div class="intro-ornament" aria-hidden="true">✦</div>
+        <p class="eyebrow">Exam mode · 45 phút</p>
+        <h2>Thi thử Giáng sinh</h2>
+        <p class="intro-lead">Toàn bộ <strong>120 câu</strong> trong một bài thi tính giờ. Hãy chọn đáp án cẩn thận — hệ thống chỉ chấm điểm sau khi bạn nộp bài hoặc hết giờ.</p>
+        <div class="intro-facts">
+          <div><span>120</span><small>Câu hỏi</small></div>
+          <div><span>45:00</span><small>Đồng hồ đếm ngược</small></div>
+          <div><span>80%</span><small>Đạt điểm cao · confetti</small></div>
+        </div>
+        <ul class="intro-list">
+          <li>Chọn hoặc đổi đáp án tự do trước khi nộp; bảng câu hỏi hỗ trợ chuyển nhanh.</li>
+          <li>Đồng hồ chạy theo giờ thực, vẫn tiếp tục nếu bạn tải lại trang.</li>
+          <li>Hết giờ hệ thống tự nộp bài; câu bỏ trống được tính là sai và đưa vào Ôn tập câu sai.</li>
+        </ul>
+        <button class="btn btn-primary btn-lg" id="startExamBtn" type="button">Bắt đầu làm bài thi →</button>
+        <p class="intro-foot">Chưa bắt đầu cho đến khi bạn bấm nút và xác nhận.</p>
+      </section>
+
+      <article class="question-card glass-panel" id="questionCard" hidden aria-labelledby="qPrompt">
+        <div class="q-top">
+          <div class="q-badges"><span class="q-badge" id="qMeta"></span><span class="q-hint" id="qHint" hidden></span></div>
+          <span class="q-counter" id="qCounter"></span>
+        </div>
+        <h2 class="q-prompt" id="qPrompt"></h2>
+        <div class="options" id="optionsList" role="group" aria-labelledby="qPrompt"></div>
+        <div class="feedback" id="feedback" tabindex="-1" hidden></div>
+        <div class="q-actions">
+          <button class="btn btn-secondary" id="prevBtn" type="button">← Câu trước</button>
+          <button class="btn btn-secondary" id="nextBtn" type="button">Câu tiếp →</button>
+        </div>
+      </article>
+
+      <section class="empty-state glass-panel" id="emptyState" hidden>
+        <div class="empty-icon" aria-hidden="true">❄</div>
+        <h2 id="emptyTitle">Chưa có câu nào</h2>
+        <p id="emptyText"></p>
+        <button class="btn btn-primary" id="emptyAction" type="button">Luyện tập ngay</button>
+      </section>
+    </main>
+
+    <aside class="palette-panel glass-panel" id="palettePanel" aria-label="Bảng câu hỏi 1 đến 120">
+      <div class="panel-heading">
+        <h2>Bảng câu hỏi</h2>
+        <button class="icon-btn close-drawer" id="closePalette" type="button" aria-label="Đóng bảng câu hỏi">✕</button>
+      </div>
+      <div class="palette-legend" aria-hidden="true">
+        <span><i class="dot dot-current"></i>Đang xem</span>
+        <span><i class="dot dot-picked"></i>Đã chọn</span>
+        <span><i class="dot dot-ok"></i>Đúng</span>
+        <span><i class="dot dot-bad"></i>Sai</span>
+      </div>
+      <div class="palette-groups" id="paletteGroups"></div>
+      <p class="palette-foot" id="paletteFoot"></p>
+    </aside>
+  </div>
+</div>
+
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr-only" id="srLive" aria-live="polite" aria-atomic="true"></div>
+
+<dialog class="modal confirm-modal" id="confirmDialog" aria-labelledby="confirmTitle">
+  <div class="modal-card">
+    <div class="confirm-icon" aria-hidden="true">✦</div>
+    <h2 id="confirmTitle">Xác nhận</h2>
+    <p id="confirmMessage"></p>
+    <div class="confirm-actions">
+      <button class="btn btn-secondary" id="confirmCancel" type="button">Hủy</button>
+      <button class="btn btn-primary" id="confirmOk" type="button">Đồng ý</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="summary-modal" id="summaryDialog" aria-labelledby="summaryTitle">
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="modal-card summary-card">
+    <button class="icon-btn summary-close" id="summaryClose" type="button" aria-label="Đóng tổng kết">✕</button>
+    <p class="eyebrow" id="summaryEyebrow">Kết quả bài thi</p>
+    <h2 id="summaryTitle">Hoàn thành bài thi!</h2>
+    <div class="summary-top">
+      <div class="score-ring" id="scoreRing" aria-hidden="true"><div class="score-ring-inner"><strong id="scorePct">0%</strong><span>chính xác</span></div></div>
+      <div class="summary-score">
+        <p class="summary-ten" id="scoreTen">0.0<span>/10</span></p>
+        <p class="summary-message" id="summaryMessage"></p>
+      </div>
+    </div>
+    <div class="summary-stats">
+      <div><small>Đúng</small><strong class="stat-ok" id="statCorrect">0</strong></div>
+      <div><small>Sai</small><strong class="stat-bad" id="statWrong">0</strong></div>
+      <div><small>Bỏ trống</small><strong id="statBlank">0</strong></div>
+      <div><small>Thời gian</small><strong id="statTime">00:00</strong></div>
+    </div>
+    <div class="summary-actions">
+      <button class="btn btn-secondary" id="summaryReviewBtn" type="button">Xem lại bài</button>
+      <button class="btn btn-secondary" id="summaryPracticeWrongBtn" type="button">Ôn câu sai</button>
+      <button class="btn btn-primary" id="summaryRetakeBtn" type="button">Thi lại</button>
+    </div>
+  </div>
+</dialog>
+
+<script type="application/json" id="quiz-data">{"wordBanks":{"EX1":["community","concerts","judge","single","perform","donate"],"EX2":["musical","helpful","singer","endless","volunteers","recording"],"EX3":["community","concerts","judge","single","perform","donate"],"EX4":["musical","helpful","singer","endless","volunteers","recording"],"EX5":["community","concerts","judge","single","perform","donate"],"EX6":["musical","helpful","singer","endless","volunteers","recording"],"EX7":["community","concerts","judge","single","perform","donate"],"EX8":["musical","helpful","singer","endless","volunteers","recording"],"EX9":["community","concerts","judge","single","perform","donate"],"EX10":["musical","helpful","singer","endless","volunteers","recording"]},"questions":[{"id":1,"part":1,"ex":null,"prompt":"Mary promises ___ the email tonight.","hint":"send","options":["to send","send","sending","sent"],"answer":"to send","explain":"promise + to V (hứa làm gì) → promises to send: hứa gửi email tối nay."},{"id":2,"part":1,"ex":null,"prompt":"My sister promises ___ her homework by tomorrow.","hint":"finish","options":["to finish","finish","finishing","finished"],"answer":"to finish","explain":"promise + to V (hứa làm gì) → promises to finish: hứa hoàn thành bài tập về nhà trước ngày mai."},{"id":3,"part":1,"ex":null,"prompt":"My brother promises ___ his room before Sunday.","hint":"clean","options":["to clean","clean","cleaning","cleaned"],"answer":"to clean","explain":"promise + to V (hứa làm gì) → promises to clean: hứa dọn phòng trước Chủ nhật."},{"id":4,"part":1,"ex":null,"prompt":"My sister promises ___ the dishes after dinner.","hint":"wash","options":["to wash","wash","washing","washed"],"answer":"to wash","explain":"promise + to V (hứa làm gì) → promises to wash: hứa rửa bát sau bữa tối."},{"id":5,"part":1,"ex":null,"prompt":"My sister promises ___ her homework by tomorrow.","hint":"finish","options":["to finish","finish","finishing","finished"],"answer":"to finish","explain":"promise + to V (hứa làm gì) → promises to finish: hứa hoàn thành bài tập về nhà trước ngày mai."},{"id":6,"part":1,"ex":null,"prompt":"He promises ___ his grandparents next weekend.","hint":"visit","options":["to visit","visit","visiting","visited"],"answer":"to visit","explain":"promise + to V (hứa làm gì) → promises to visit: hứa thăm ông bà vào cuối tuần tới."},{"id":7,"part":1,"ex":null,"prompt":"Peter promises ___ his homework before dinner.","hint":"complete","options":["to complete","complete","completing","completed"],"answer":"to complete","explain":"promise + to V (hứa làm gì) → promises to complete: hứa hoàn thành bài tập trước bữa tối."},{"id":8,"part":1,"ex":null,"prompt":"She promises ___ her grandmother this weekend.","hint":"help","options":["to help","help","helping","helped"],"answer":"to help","explain":"promise + to V (hứa làm gì) → promises to help: hứa giúp bà vào cuối tuần này."},{"id":9,"part":1,"ex":null,"prompt":"They promise ___ the classroom after the lesson.","hint":"clean","options":["to clean","clean","cleaning","cleaned"],"answer":"to clean","explain":"promise + to V (hứa làm gì) → promises to clean: hứa dọn lớp học sau giờ học."},{"id":10,"part":1,"ex":null,"prompt":"My sister promises ___ me with my English homework.","hint":"help","options":["to help","help","helping","helped"],"answer":"to help","explain":"promise + to V (hứa làm gì) → promises to help: hứa giúp tôi làm bài tập tiếng Anh."},{"id":11,"part":1,"ex":null,"prompt":"The organizers decided ___ the music festival because of the rain.","hint":"cancel","options":["to cancel","cancel","canceling","canceled"],"answer":"to cancel","explain":"decide + to V (quyết định làm gì) → decided to cancel: hủy lễ hội âm nhạc vì trời mưa."},{"id":12,"part":1,"ex":null,"prompt":"Due to the bad weather, the airline decided ___ the flight.","hint":"delay","options":["to delay","delay","delaying","delayed"],"answer":"to delay","explain":"decide + to V (quyết định làm gì) → decided to delay: hoãn chuyến bay do thời tiết xấu."},{"id":13,"part":1,"ex":null,"prompt":"Because of the storm, the school decided ___ the sports day.","hint":"delay","options":["to delay","delay","delaying","delayed"],"answer":"to delay","explain":"decide + to V (quyết định làm gì) → decided to delay: hoãn ngày hội thể thao vì bão."},{"id":14,"part":1,"ex":null,"prompt":"The band decided ___ the concert because the singer was sick.","hint":"postpone","options":["to postpone","postpone","postponing","postponed"],"answer":"to postpone","explain":"decide + to V (quyết định làm gì) → decided to postpone: hoãn buổi hòa nhạc vì ca sĩ bị ốm."},{"id":15,"part":1,"ex":null,"prompt":"Due to the heavy rain, the organizers decided ___ the outdoor show.","hint":"cancel","options":["to cancel","cancel","canceling","canceled"],"answer":"to cancel","explain":"decide + to V (quyết định làm gì) → decided to cancel: hủy buổi biểu diễn ngoài trời vì mưa lớn."},{"id":16,"part":1,"ex":null,"prompt":"Because of the bad weather, they decided ___ the outdoor event.","hint":"postpone","options":["to postpone","postpone","postponing","postponed"],"answer":"to postpone","explain":"decide + to V (quyết định làm gì) → decided to postpone: hoãn sự kiện ngoài trời vì thời tiết xấu."},{"id":17,"part":1,"ex":null,"prompt":"Due to the traffic jam, the singer decided ___ the meeting.","hint":"delay","options":["to delay","delay","delaying","delayed"],"answer":"to delay","explain":"decide + to V (quyết định làm gì) → decided to delay: hoãn cuộc họp vì tắc đường."},{"id":18,"part":1,"ex":null,"prompt":"Because of the heavy rain, they decided ___ the football match.","hint":"cancel","options":["to cancel","cancel","canceling","canceled"],"answer":"to cancel","explain":"decide + to V (quyết định làm gì) → decided to cancel: hủy trận bóng đá vì mưa lớn."},{"id":19,"part":1,"ex":null,"prompt":"Due to the bad weather, the band decided ___ their live concert.","hint":"delay","options":["to delay","delay","delaying","delayed"],"answer":"to delay","explain":"decide + to V (quyết định làm gì) → decided to delay: hoãn buổi diễn trực tiếp vì thời tiết xấu."},{"id":20,"part":1,"ex":null,"prompt":"The school decided ___ the trip because of the storm.","hint":"postpone","options":["to postpone","postpone","postponing","postponed"],"answer":"to postpone","explain":"decide + to V (quyết định làm gì) → decided to postpone: hoãn chuyến đi vì bão."},{"id":21,"part":1,"ex":null,"prompt":"While Tom ___ TV, his mother called him.","hint":"watch","options":["was watching","were watching","was watch","watched"],"answer":"was watching","explain":"Quá khứ tiếp diễn: was/were + V-ing. Tom số ít → was; hành động đang diễn ra trong quá khứ → was watching. Hành động ngắn dùng quá khứ đơn."},{"id":22,"part":1,"ex":null,"prompt":"While they ___ football, it started to rain.","hint":"play","options":["were playing","was playing","were play","played"],"answer":"were playing","explain":"Quá khứ tiếp diễn: was/were + V-ing. they số nhiều → were; hành động đang diễn ra → were playing. Hành động ngắn dùng quá khứ đơn."},{"id":23,"part":1,"ex":null,"prompt":"While I ___ in the kitchen, John came in and broke the dish.","hint":"cook","options":["was cooking","were cooking","was cook","cooked"],"answer":"was cooking","explain":"Quá khứ tiếp diễn: was/were + V-ing. I đi với was; cook → cooking → was cooking. Hành động ngắn dùng quá khứ đơn."},{"id":24,"part":1,"ex":null,"prompt":"While she ___ an article, her mother called.","hint":"read","options":["was reading","were reading","was read","read"],"answer":"was reading","explain":"Quá khứ tiếp diễn: was/were + V-ing. she số ít → was; read → reading → was reading. Hành động ngắn dùng quá khứ đơn."},{"id":25,"part":1,"ex":null,"prompt":"While I ___ dinner, my father arrived home.","hint":"prepare","options":["was preparing","were preparing","was prepare","prepared"],"answer":"was preparing","explain":"Quá khứ tiếp diễn: was/were + V-ing. I đi với was; prepare → preparing → was preparing. Hành động ngắn dùng quá khứ đơn."},{"id":26,"part":1,"ex":null,"prompt":"While she ___ a book, her sister turned on the TV.","hint":"read","options":["was reading","were reading","was read","read"],"answer":"was reading","explain":"Quá khứ tiếp diễn: was/were + V-ing. she số ít → was; read → reading → was reading. Hành động ngắn dùng quá khứ đơn."},{"id":27,"part":1,"ex":null,"prompt":"While we ___ lunch, the phone rang.","hint":"have","options":["were having","was having","were have","had"],"answer":"were having","explain":"Quá khứ tiếp diễn: was/were + V-ing. we số nhiều → were; have → having → were having. Hành động ngắn dùng quá khứ đơn."},{"id":28,"part":1,"ex":null,"prompt":"While Peter ___ his homework, his friend came to visit him.","hint":"do","options":["was doing","were doing","was do","did"],"answer":"was doing","explain":"Quá khứ tiếp diễn: was/were + V-ing. Peter số ít → was; do → doing → was doing. Hành động ngắn dùng quá khứ đơn."},{"id":29,"part":1,"ex":null,"prompt":"While my mother ___ the house, I came home.","hint":"clean","options":["was cleaning","were cleaning","was clean","cleaned"],"answer":"was cleaning","explain":"Quá khứ tiếp diễn: was/were + V-ing. my mother số ít → was; clean → cleaning → was cleaning. Hành động ngắn dùng quá khứ đơn."},{"id":30,"part":1,"ex":null,"prompt":"While Anna ___ a letter, her father entered the room.","hint":"write","options":["was writing","were writing","was write","wrote"],"answer":"was writing","explain":"Quá khứ tiếp diễn: was/were + V-ing. Anna số ít → was; write → writing (bỏ e) → was writing. Hành động ngắn dùng quá khứ đơn."},{"id":31,"part":1,"ex":null,"prompt":"While Linda ___ breakfast, her brother came into the kitchen.","hint":"make","options":["was making","were making","was make","made"],"answer":"was making","explain":"Quá khứ tiếp diễn: was/were + V-ing. Linda số ít → was; make → making (bỏ e) → was making. Hành động ngắn dùng quá khứ đơn."},{"id":32,"part":1,"ex":null,"prompt":"While the students ___ English, the teacher walked into the classroom.","hint":"study","options":["were studying","was studying","were study","studied"],"answer":"were studying","explain":"Quá khứ tiếp diễn: was/were + V-ing. the students số nhiều → were; study → studying → were studying. Hành động ngắn dùng quá khứ đơn."},{"id":33,"part":1,"ex":null,"prompt":"While I ___ a shower, someone knocked on the door.","hint":"take","options":["was taking","were taking","was take","took"],"answer":"was taking","explain":"Quá khứ tiếp diễn: was/were + V-ing. I đi với was; take → taking (bỏ e) → was taking. Hành động ngắn dùng quá khứ đơn."},{"id":34,"part":1,"ex":null,"prompt":"While my parents ___ TV, I was doing my homework.","hint":"watch","options":["were watching","was watching","were watch","watched"],"answer":"were watching","explain":"Quá khứ tiếp diễn: was/were + V-ing. my parents số nhiều → were; watch → watching → were watching. Hành động ngắn dùng quá khứ đơn."},{"id":35,"part":1,"ex":null,"prompt":"While Jack ___ his bike, his friend called him.","hint":"repair","options":["was repairing","were repairing","was repair","repaired"],"answer":"was repairing","explain":"Quá khứ tiếp diễn: was/were + V-ing. Jack số ít → was; repair → repairing → was repairing. Hành động ngắn dùng quá khứ đơn."},{"id":36,"part":1,"ex":null,"prompt":"While we ___ in the park, it began to rain.","hint":"walk","options":["were walking","was walking","were walk","walked"],"answer":"were walking","explain":"Quá khứ tiếp diễn: was/were + V-ing. we số nhiều → were; walk → walking → were walking. Hành động ngắn dùng quá khứ đơn."},{"id":37,"part":1,"ex":null,"prompt":"While Mary ___ a song, her mother came home.","hint":"sing","options":["was singing","were singing","was sing","sang"],"answer":"was singing","explain":"Quá khứ tiếp diễn: was/were + V-ing. Mary số ít → was; sing → singing → was singing. Hành động ngắn dùng quá khứ đơn."},{"id":38,"part":1,"ex":null,"prompt":"While the children ___ in the garden, their father was cooking.","hint":"play","options":["were playing","was playing","were play","played"],"answer":"were playing","explain":"Quá khứ tiếp diễn: was/were + V-ing. the children số nhiều → were; play → playing → were playing. Hành động ngắn dùng quá khứ đơn."},{"id":39,"part":1,"ex":null,"prompt":"While he ___ a letter, the lights went out.","hint":"write","options":["was writing","were writing","was write","wrote"],"answer":"was writing","explain":"Quá khứ tiếp diễn: was/were + V-ing. he số ít → was; write → writing (bỏ e) → was writing. Hành động ngắn dùng quá khứ đơn."},{"id":40,"part":1,"ex":null,"prompt":"While the boys ___ football, their teacher arrived.","hint":"play","options":["were playing","was playing","were play","played"],"answer":"were playing","explain":"Quá khứ tiếp diễn: was/were + V-ing. the boys số nhiều → were; play → playing → were playing. Hành động ngắn dùng quá khứ đơn."},{"id":41,"part":2,"ex":null,"prompt":"We can travel by bus, ___ we can take a taxi to the airport.","options":["or","but"],"answer":"or","explain":"Hai phương án thay thế (xe buýt hoặc taxi) → or."},{"id":42,"part":2,"ex":null,"prompt":"My brother felt sick, ___ he went to see a doctor.","options":["so","and"],"answer":"so","explain":"Vế sau là kết quả của việc ốm → so."},{"id":43,"part":2,"ex":null,"prompt":"The singer was nervous, ___ she performed very well.","options":["but","or"],"answer":"but","explain":"Tương phản giữa lo lắng và biểu diễn tốt → but."},{"id":44,"part":2,"ex":null,"prompt":"The volunteers collected old clothes, ___ they gave them to poor children.","options":["and","so"],"answer":"and","explain":"Hai hành động nối tiếp cùng hướng (gom quần áo rồi tặng) → and."},{"id":45,"part":2,"ex":null,"prompt":"You can go to the cinema tonight, ___ you can stay at home and watch TV.","options":["or","so"],"answer":"or","explain":"Hai lựa chọn thay thế → or."},{"id":46,"part":2,"ex":null,"prompt":"Jane had a lot of homework, ___ she stayed up late.","options":["so","but"],"answer":"so","explain":"Vế sau là kết quả (nhiều bài tập nên thức khuya) → so."},{"id":47,"part":2,"ex":null,"prompt":"Tom loves pop music, ___ his sister doesn't like this one.","options":["but","so"],"answer":"but","explain":"Tương phản giữa hai người → but."},{"id":48,"part":2,"ex":null,"prompt":"The concert started at 7 p.m., ___ many people arrived early.","options":["and","or"],"answer":"and","explain":"Hai sự việc cùng được kể, không tương phản hay lựa chọn → and."},{"id":49,"part":2,"ex":null,"prompt":"They wanted to buy a new jacket, ___ they can buy new trousers.","options":["or","and"],"answer":"or","explain":"Hai lựa chọn thay thế (áo khoác mới hoặc quần mới) → or."},{"id":50,"part":2,"ex":null,"prompt":"The weather was beautiful, ___ we went for a picnic.","options":["so","but"],"answer":"so","explain":"Vế sau là kết quả (thời tiết đẹp nên đi dã ngoại) → so."},{"id":51,"part":2,"ex":null,"prompt":"We wanted to buy concert tickets, ___ they were too expensive.","options":["but","and"],"answer":"but","explain":"Tương phản (muốn mua nhưng quá đắt) → but."},{"id":52,"part":2,"ex":null,"prompt":"She enjoys classical music, ___ she listens to it after a long day at work.","options":["and","or"],"answer":"and","explain":"Hai mệnh đề bổ sung cho nhau → and."},{"id":53,"part":2,"ex":null,"prompt":"We could go hiking, ___ we could stay home and relax.","options":["or","so"],"answer":"or","explain":"Hai lựa chọn thay thế → or."},{"id":54,"part":2,"ex":null,"prompt":"Mary studied hard for the exam, ___ she got a high score.","options":["so","but"],"answer":"so","explain":"Vế sau là kết quả (học chăm nên điểm cao) → so."},{"id":55,"part":2,"ex":null,"prompt":"The singer was tired, ___ she continued singing.","options":["but","or"],"answer":"but","explain":"Tương phản (mệt nhưng vẫn tiếp tục hát) → but."},{"id":56,"part":2,"ex":null,"prompt":"Tom likes pop music, ___ he also likes rock music.","options":["and","but"],"answer":"and","explain":"Bổ sung thêm sở thích → and."},{"id":57,"part":2,"ex":null,"prompt":"You can book the tickets online, ___ you can buy them at the stadium sticker office.","options":["or","but"],"answer":"or","explain":"Hai cách thức thay thế → or."},{"id":58,"part":2,"ex":null,"prompt":"It was raining heavily, ___ we stayed at home.","options":["so","but"],"answer":"so","explain":"Vế sau là kết quả (mưa nặng hạt nên ở nhà) → so."},{"id":59,"part":2,"ex":null,"prompt":"Adam wants to go to the music festival, ___ he doesn't have much free time.","options":["but","or"],"answer":"but","explain":"Tương phản (muốn đi nhưng không có nhiều thời gian) → but."},{"id":60,"part":2,"ex":null,"prompt":"I am a jazz fan, ___ my favourite style is from the late 1960s.","options":["and","but"],"answer":"and","explain":"Hai thông tin bổ sung → and."},{"id":61,"part":3,"ex":"EX1","prompt":"Our music teacher has been invited to be a ___ in many music competitions and talent shows.","options":["judge","donate","single","concerts"],"answer":"judge","explain":"be a judge in music competitions = làm giám khảo trong các cuộc thi âm nhạc."},{"id":62,"part":3,"ex":"EX1","prompt":"If you don't have time to volunteer, you can ___ money and food.","options":["donate","single","concerts","community"],"answer":"donate","explain":"donate money and food = quyên góp tiền và thức ăn."},{"id":63,"part":3,"ex":"EX1","prompt":"Have you heard their new ___?","options":["single","concerts","community","perform"],"answer":"single","explain":"a new single = đĩa đơn mới (có thể nghe)."},{"id":64,"part":3,"ex":"EX1","prompt":"Going to ___ is usually popular among teenagers.","options":["concerts","donate","perform","judge"],"answer":"concerts","explain":"go to concerts = đi xem các buổi hòa nhạc."},{"id":65,"part":3,"ex":"EX1","prompt":"To build a better ___, you need to create a sense of belonging.","options":["community","perform","judge","donate"],"answer":"community","explain":"build a better community = xây dựng cộng đồng tốt đẹp hơn; 'sense of belonging' là cảm giác thuộc về."},{"id":66,"part":3,"ex":"EX1","prompt":"Many famous artists decided to ___ at the charity concert.","options":["perform","single","community","judge"],"answer":"perform","explain":"decide to perform at the charity concert = quyết định biểu diễn tại buổi hòa nhạc từ thiện."},{"id":67,"part":3,"ex":"EX2","prompt":"She dreams of becoming a famous rock ___.","options":["singer","helpful","recording","endless"],"answer":"singer","explain":"a famous rock singer = ca sĩ nhạc rock nổi tiếng."},{"id":68,"part":3,"ex":"EX2","prompt":"The local people were really ___. They supported us all the time we stayed there.","options":["helpful","recording","endless","volunteers"],"answer":"helpful","explain":"helpful = hay giúp đỡ; câu sau 'They supported us' xác nhận."},{"id":69,"part":3,"ex":"EX2","prompt":"She decided to make an audio ___ of her first song.","options":["recording","endless","volunteers","musical"],"answer":"recording","explain":"make an audio recording = thu âm."},{"id":70,"part":3,"ex":"EX2","prompt":"There are ___ opportunities for teenagers to volunteer these days.","options":["endless","volunteers","musical","singer"],"answer":"endless","explain":"endless opportunities = vô số cơ hội."},{"id":71,"part":3,"ex":"EX2","prompt":"Our clubs need more ___ to clean up the park at the weekend.","options":["volunteers","musical","singer","helpful"],"answer":"volunteers","explain":"need more volunteers = cần thêm tình nguyện viên; sau 'more' là danh từ số nhiều."},{"id":72,"part":3,"ex":"EX2","prompt":"The piano is a great ___ instrument for beginners.","options":["musical","singer","helpful","recording"],"answer":"musical","explain":"musical instrument = nhạc cụ."},{"id":73,"part":3,"ex":"EX3","prompt":"Many young people enjoy going to ___ with their friends.","options":["concerts","perform","single","judge"],"answer":"concerts","explain":"go to concerts = đi xem các buổi hòa nhạc."},{"id":74,"part":3,"ex":"EX3","prompt":"Everyone should work together to make our ___ a better place.","options":["community","perform","single","donate"],"answer":"community","explain":"make our community a better place = làm cho cộng đồng của chúng ta tốt đẹp hơn."},{"id":75,"part":3,"ex":"EX3","prompt":"Several local singers will ___ at the school charity event.","options":["perform","single","concerts","community"],"answer":"perform","explain":"will + động từ nguyên mẫu: perform at the event = biểu diễn tại sự kiện."},{"id":76,"part":3,"ex":"EX3","prompt":"The singer released a new ___ last week, and it quickly became popular.","options":["single","donate","judge","concerts"],"answer":"single","explain":"release a new single = phát hành đĩa đơn mới."},{"id":77,"part":3,"ex":"EX3","prompt":"You can ___ clothes, books, or money to help poor children.","options":["donate","judge","concerts","community"],"answer":"donate","explain":"donate clothes, books, or money = quyên góp quần áo, sách hoặc tiền."},{"id":78,"part":3,"ex":"EX3","prompt":"My English teacher was asked to be a ___ in a singing competition.","options":["judge","community","perform","donate"],"answer":"judge","explain":"be a judge in a singing competition = làm giám khảo trong cuộc thi hát."},{"id":79,"part":3,"ex":"EX4","prompt":"The band made a ___ of their new song in the studio.","options":["recording","volunteers","musical","endless"],"answer":"recording","explain":"make a recording of a song = thu âm một bài hát."},{"id":80,"part":3,"ex":"EX4","prompt":"We need more ___ to help clean the streets.","options":["volunteers","musical","endless","helpful"],"answer":"volunteers","explain":"need more volunteers = cần thêm tình nguyện viên."},{"id":81,"part":3,"ex":"EX4","prompt":"The guitar is a popular ___ instrument for young learners.","options":["musical","endless","helpful","singer"],"answer":"musical","explain":"musical instrument = nhạc cụ."},{"id":82,"part":3,"ex":"EX4","prompt":"Young people have ___ opportunities to join volunteer activities.","options":["endless","helpful","singer","recording"],"answer":"endless","explain":"endless opportunities = vô số cơ hội tham gia hoạt động tình nguyện."},{"id":83,"part":3,"ex":"EX4","prompt":"The villagers were very ___ when we visited their village. They helped us with everything.","options":["helpful","singer","recording","volunteers"],"answer":"helpful","explain":"helpful = hay giúp đỡ; 'They helped us with everything' xác nhận."},{"id":84,"part":3,"ex":"EX4","prompt":"My brother wants to become a famous pop ___ in the future.","options":["singer","recording","volunteers","musical"],"answer":"singer","explain":"a famous pop singer = ca sĩ nhạc pop nổi tiếng."},{"id":85,"part":3,"ex":"EX5","prompt":"People can ___ food and money to help families in need.","options":["donate","concerts","single","judge"],"answer":"donate","explain":"donate food and money = quyên góp thức ăn và tiền."},{"id":86,"part":3,"ex":"EX5","prompt":"Teenagers often buy tickets to see their favourite singers at ___.","options":["concerts","single","judge","community"],"answer":"concerts","explain":"see singers at concerts = xem ca sĩ tại các buổi hòa nhạc."},{"id":87,"part":3,"ex":"EX5","prompt":"My favourite band has just released a new ___.","options":["single","judge","community","perform"],"answer":"single","explain":"release a new single = phát hành đĩa đơn mới."},{"id":88,"part":3,"ex":"EX5","prompt":"She has been invited to work as a ___ for a music talent show.","options":["judge","community","donate","perform"],"answer":"judge","explain":"work as a judge = làm giám khảo."},{"id":89,"part":3,"ex":"EX5","prompt":"We should take part in activities to improve our ___.","options":["community","perform","donate","concerts"],"answer":"community","explain":"improve our community = cải thiện cộng đồng của chúng ta."},{"id":90,"part":3,"ex":"EX5","prompt":"The students will ___ a traditional song at the school festival.","options":["perform","donate","concerts","single"],"answer":"perform","explain":"perform a traditional song = biểu diễn một bài hát truyền thống."},{"id":91,"part":3,"ex":"EX6","prompt":"The piano is a beautiful ___ instrument.","options":["musical","volunteers","recording","helpful"],"answer":"musical","explain":"musical instrument = nhạc cụ."},{"id":92,"part":3,"ex":"EX6","prompt":"The charity event is looking for ___ to prepare food for poor children.","options":["volunteers","recording","helpful","singer"],"answer":"volunteers","explain":"look for volunteers = tìm tình nguyện viên."},{"id":93,"part":3,"ex":"EX6","prompt":"I listened to a ___ of the concert last night.","options":["recording","helpful","singer","endless"],"answer":"recording","explain":"a recording of the concert = bản thu âm buổi hòa nhạc."},{"id":94,"part":3,"ex":"EX6","prompt":"The students were very ___ to the new members of the club.","options":["helpful","singer","endless","musical"],"answer":"helpful","explain":"be helpful to somebody = hay giúp đỡ ai đó."},{"id":95,"part":3,"ex":"EX6","prompt":"She hopes to become a well-known ___ and sing on big stages.","options":["singer","endless","musical","volunteers"],"answer":"singer","explain":"become a well-known singer = trở thành ca sĩ nổi tiếng."},{"id":96,"part":3,"ex":"EX6","prompt":"There are ___ opportunities to help people in need.","options":["endless","musical","volunteers","recording"],"answer":"endless","explain":"endless opportunities = vô số cơ hội giúp đỡ người khó khăn."},{"id":97,"part":3,"ex":"EX7","prompt":"The famous singer agreed to be a ___ in the singing contest.","options":["judge","donate","single","concerts"],"answer":"judge","explain":"be a judge in the singing contest = làm giám khảo trong cuộc thi hát."},{"id":98,"part":3,"ex":"EX7","prompt":"If you want to help homeless people, you can ___ some money.","options":["donate","single","concerts","community"],"answer":"donate","explain":"donate some money = quyên góp một ít tiền."},{"id":99,"part":3,"ex":"EX7","prompt":"Have you listened to the band's latest ___?","options":["single","concerts","community","perform"],"answer":"single","explain":"the band's latest single = đĩa đơn mới nhất của ban nhạc."},{"id":100,"part":3,"ex":"EX7","prompt":"Young music fans usually enjoy going to ___ at the weekend.","options":["concerts","donate","perform","judge"],"answer":"concerts","explain":"go to concerts = đi xem các buổi hòa nhạc."},{"id":101,"part":3,"ex":"EX7","prompt":"Helping your neighbours can make the ___ stronger.","options":["community","perform","judge","donate"],"answer":"community","explain":"make the community stronger = làm cộng đồng mạnh mẽ hơn."},{"id":102,"part":3,"ex":"EX7","prompt":"Many talented students will ___ on stage tonight.","options":["perform","single","community","judge"],"answer":"perform","explain":"perform on stage = biểu diễn trên sân khấu."},{"id":103,"part":3,"ex":"EX8","prompt":"Teenagers have ___ opportunities to develop their talents.","options":["endless","volunteers","singer","helpful"],"answer":"endless","explain":"endless opportunities = vô số cơ hội phát triển tài năng."},{"id":104,"part":3,"ex":"EX8","prompt":"The hospital needs more ___ to support elderly patients.","options":["volunteers","musical","singer","helpful"],"answer":"volunteers","explain":"need more volunteers = cần thêm tình nguyện viên."},{"id":105,"part":3,"ex":"EX8","prompt":"The violin is a popular ___ instrument in many countries.","options":["musical","singer","helpful","recording"],"answer":"musical","explain":"musical instrument = nhạc cụ."},{"id":106,"part":3,"ex":"EX8","prompt":"My cousin is a talented ___ who performs at many events.","options":["singer","musical","recording","endless"],"answer":"singer","explain":"a talented singer who performs = một ca sĩ tài năng biểu diễn ở nhiều sự kiện."},{"id":107,"part":3,"ex":"EX8","prompt":"The local students were very ___ and showed us around the school.","options":["helpful","recording","endless","volunteers"],"answer":"helpful","explain":"helpful = hay giúp đỡ; 'showed us around the school' là hành động giúp đỡ."},{"id":108,"part":3,"ex":"EX8","prompt":"The ___ of the new song sounds wonderful.","options":["recording","endless","volunteers","musical"],"answer":"recording","explain":"the recording of the new song = bản thu âm của bài hát mới."},{"id":109,"part":3,"ex":"EX9","prompt":"The music teacher will be a ___ in the school's singing competition.","options":["judge","donate","single","perform"],"answer":"judge","explain":"be a judge = làm giám khảo."},{"id":110,"part":3,"ex":"EX9","prompt":"We decided to ___ old clothes to children in the mountains.","options":["donate","single","perform","concerts"],"answer":"donate","explain":"donate old clothes to children = quyên góp quần áo cũ cho trẻ em."},{"id":111,"part":3,"ex":"EX9","prompt":"This new ___ is very popular with young listeners.","options":["single","perform","concerts","community"],"answer":"single","explain":"this new single = đĩa đơn mới này."},{"id":112,"part":3,"ex":"EX9","prompt":"The band will ___ live at the charity event.","options":["perform","concerts","community","judge"],"answer":"perform","explain":"perform live at the charity event = biểu diễn trực tiếp tại sự kiện từ thiện."},{"id":113,"part":3,"ex":"EX9","prompt":"My sister loves going to pop ___.","options":["concerts","community","judge","donate"],"answer":"concerts","explain":"go to pop concerts = đi xem hòa nhạc pop."},{"id":114,"part":3,"ex":"EX9","prompt":"People should help each other to build a better ___.","options":["community","judge","donate","single"],"answer":"community","explain":"build a better community = xây dựng cộng đồng tốt đẹp hơn."},{"id":115,"part":3,"ex":"EX10","prompt":"Our neighbours were very ___ when we needed their support.","options":["helpful","endless","musical","singer"],"answer":"helpful","explain":"helpful = hay giúp đỡ; 'when we needed their support' là manh mối."},{"id":116,"part":3,"ex":"EX10","prompt":"The internet provides ___ opportunities for learning English.","options":["endless","musical","singer","recording"],"answer":"endless","explain":"endless opportunities = vô số cơ hội học tiếng Anh."},{"id":117,"part":3,"ex":"EX10","prompt":"The flute is an interesting ___ instrument for beginners.","options":["musical","singer","recording","volunteers"],"answer":"musical","explain":"musical instrument = nhạc cụ; flute là một loại nhạc cụ."},{"id":118,"part":3,"ex":"EX10","prompt":"He wants to become a well-known ___ and release his own songs.","options":["singer","recording","volunteers","helpful"],"answer":"singer","explain":"become a well-known singer = trở thành ca sĩ nổi tiếng."},{"id":119,"part":3,"ex":"EX10","prompt":"The singer shared a ___ of her latest performance online.","options":["recording","volunteers","helpful","endless"],"answer":"recording","explain":"share a recording of her latest performance = chia sẻ bản thu âm màn trình diễn mới nhất."},{"id":120,"part":3,"ex":"EX10","prompt":"Many ___ joined the campaign to protect the environment.","options":["volunteers","helpful","endless","musical"],"answer":"volunteers","explain":"many volunteers = nhiều tình nguyện viên."}]}</script>
+<script>
+(() => {
+'use strict';
+
+/* ================= DATA & VALIDATION ================= */
+const quizData = JSON.parse(document.getElementById('quiz-data').textContent);
+const WORD_BANKS = quizData.wordBanks || {};
+const QUESTIONS = (quizData.questions || []).slice().sort((a, b) => a.id - b.id);
+const BY_ID = new Map(QUESTIONS.map(q => [q.id, q]));
+const TOTAL = 120;
+const DURATION_MS = 45 * 60 * 1000;
+const PASS_RATIO = 0.8;
+const STORAGE_KEY = 'christmasQuiz.v1';
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const TAU = Math.PI * 2;
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const rand = (a, b) => a + Math.random() * (b - a);
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function validateQuestions() {
+  const errors = [];
+  if (QUESTIONS.length !== TOTAL) errors.push(`Cần ${TOTAL} câu, hiện có ${QUESTIONS.length}`);
+  QUESTIONS.forEach((q, i) => {
+    if (q.id !== i + 1) errors.push(`ID không liên tục tại vị trí ${i + 1}`);
+    if (typeof q.prompt !== 'string' || q.prompt.split('___').length !== 2) errors.push(`Câu ${q.id}: cần đúng một chỗ trống ___`);
+    if (!Array.isArray(q.options) || new Set(q.options).size !== q.options.length) errors.push(`Câu ${q.id}: lựa chọn trùng hoặc thiếu`);
+    if (!Array.isArray(q.options) || !q.options.includes(q.answer)) errors.push(`Câu ${q.id}: đáp án không nằm trong lựa chọn`);
+    if (!q.explain) errors.push(`Câu ${q.id}: thiếu giải thích`);
+    if (q.part === 1) {
+      if (q.id < 1 || q.id > 40) errors.push(`Câu ${q.id}: sai phạm vi Phần I`);
+      if (!q.hint) errors.push(`Câu ${q.id}: thiếu động từ gợi ý`);
+      if (q.options.length !== 4) errors.push(`Câu ${q.id}: Phần I cần 4 lựa chọn`);
+    } else if (q.part === 2) {
+      if (q.id < 41 || q.id > 60) errors.push(`Câu ${q.id}: sai phạm vi Phần II`);
+      if (q.options.length !== 2) errors.push(`Câu ${q.id}: Phần II giữ đúng 2 liên từ gốc`);
+    } else if (q.part === 3) {
+      const expectedEx = `EX${Math.floor((q.id - 61) / 6) + 1}`;
+      if (q.id < 61 || q.id > 120) errors.push(`Câu ${q.id}: sai phạm vi Phần III`);
+      if (q.ex !== expectedEx) errors.push(`Câu ${q.id}: sai nhóm EX`);
+      if (q.options.length !== 4) errors.push(`Câu ${q.id}: Phần III cần 4 lựa chọn`);
+      const bank = WORD_BANKS[q.ex] || [];
+      if (q.options.some(o => !bank.includes(o))) errors.push(`Câu ${q.id}: lựa chọn ngoài word bank ${q.ex}`);
+    } else {
+      errors.push(`Câu ${q.id}: part không hợp lệ`);
+    }
+  });
+  for (let n = 1; n <= 10; n++) {
+    const ex = `EX${n}`;
+    const bank = WORD_BANKS[ex] || [];
+    const group = QUESTIONS.filter(q => q.ex === ex);
+    if (bank.length !== 6 || new Set(bank).size !== 6) errors.push(`${ex}: word bank phải có 6 từ khác nhau`);
+    if (group.length !== 6) errors.push(`${ex}: phải có 6 câu`);
+    if (new Set(group.map(q => q.answer)).size !== 6 || group.some(q => !bank.includes(q.answer))) errors.push(`${ex}: phải dùng đủ 6 từ làm đáp án`);
+  }
+  if (errors.length) throw new Error('Dữ liệu câu hỏi không hợp lệ: ' + errors.join(' | '));
+}
+
+function arrangedOptions(q) {
+  const others = q.options.filter(o => o !== q.answer);
+  const target = (q.id - 1) % q.options.length;
+  const result = [];
+  let j = 0;
+  for (let i = 0; i < q.options.length; i++) {
+    if (i === target) result.push(q.answer);
+    else result.push(others[j++]);
+  }
+  return result;
+}
+
+const EX_RANGES = {};
+for (let n = 1; n <= 10; n++) {
+  const start = 61 + (n - 1) * 6;
+  EX_RANGES[`ex${n}`] = { start, end: start + 5 };
+}
+
+function filterIds(filter) {
+  if (filter === 'review') return (state.wrongIds || []).slice().sort((a, b) => a - b);
+  if (filter === 'part1') return QUESTIONS.filter(q => q.part === 1).map(q => q.id);
+  if (filter === 'part2') return QUESTIONS.filter(q => q.part === 2).map(q => q.id);
+  if (filter === 'part3') return QUESTIONS.filter(q => q.part === 3).map(q => q.id);
+  const range = EX_RANGES[filter];
+  if (range) {
+    const ids = [];
+    for (let id = range.start; id <= range.end; id++) if (BY_ID.has(id)) ids.push(id);
+    return ids;
+  }
+  return QUESTIONS.map(q => q.id);
+}
+
+function filterLabel(filter) {
+  if (filter === 'all') return 'Tất cả';
+  if (filter === 'part1') return 'Phần I · Chia động từ';
+  if (filter === 'part2') return 'Phần II · Liên từ';
+  if (filter === 'part3') return 'Phần III · Từ vựng';
+  if (filter === 'review') return 'Ôn tập câu sai';
+  const m = /^ex(10|[1-9])$/.exec(filter);
+  return m ? `Phần III · EX${m[1]}` : 'Tất cả';
+}
+
+function validFilter(filter) {
+  return filter === 'all' || filter === 'part1' || filter === 'part2' || filter === 'part3' || filter === 'review' || Boolean(EX_RANGES[filter]);
+}
+
+function partBadge(q) {
+  if (q.part === 1) {
+    if (q.id <= 10) return 'Phần I · promise + to V';
+    if (q.id <= 20) return 'Phần I · decide + to V';
+    return 'Phần I · Quá khứ tiếp diễn';
+  }
+  if (q.part === 2) return 'Phần II · Liên từ';
+  return `Phần III · ${q.ex} · Từ vựng`;
+}
+
+/* ================= SOUND ENGINE (Web Audio API) ================= */
+const Sound = (() => {
+  let ctx = null, master = null, enabled = true, unlocked = false, hoverAt = 0, victoryUntil = 0;
+
+  function ensure() {
+    if (!enabled || !unlocked) return null;
+    try {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+        master = ctx.createGain();
+        master.gain.value = 0.22;
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -18;
+        comp.knee.value = 18;
+        comp.ratio.value = 4;
+        comp.attack.value = 0.003;
+        comp.release.value = 0.2;
+        master.connect(comp);
+        comp.connect(ctx.destination);
+      }
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      return ctx;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function tone(o) {
+    const c = ensure();
+    if (!c) return;
+    const t0 = c.currentTime + (o.delay || 0);
+    const dur = Math.max(0.05, o.dur);
+    const osc = c.createOscillator();
+    osc.type = o.type || 'sine';
+    osc.frequency.setValueAtTime(Math.max(1, o.freq), t0);
+    if (o.endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(1, o.endFreq), t0 + (o.glide || dur));
+    let node = osc;
+    if (o.filterType) {
+      const f = c.createBiquadFilter();
+      f.type = o.filterType;
+      f.frequency.setValueAtTime(o.filterFreq || 1200, t0);
+      if (o.q) f.Q.setValueAtTime(o.q, t0);
+      node.connect(f);
+      node = f;
+    }
+    const g = c.createGain();
+    const peak = Math.max(0.0005, o.gain || 0.04);
+    const attack = Math.min(o.attack == null ? 0.005 : o.attack, dur * 0.45);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(peak, t0 + attack);
+    if (o.hold && attack + o.hold < dur - 0.02) {
+      g.gain.setValueAtTime(peak, t0 + attack + o.hold);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    } else {
+      g.gain.exponentialRampToValueAtTime(0.0005, Math.max(t0 + attack + 0.03, t0 + dur));
+    }
+    node.connect(g);
+    g.connect(master);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.05);
+  }
+
+  function bell(midi, delay, dur, gain) {
+    const f = 440 * Math.pow(2, (midi - 69) / 12);
+    const partials = [[1, 1, 1], [2, 0.3, 0.7], [2.76, 0.18, 0.55], [4, 0.06, 0.35]];
+    partials.forEach(([ratio, amp, decay]) => {
+      tone({
+        type: 'sine', freq: f * ratio, delay, dur: Math.max(0.26, dur * decay), gain: gain * amp,
+        attack: 0.004, filterType: 'lowpass', filterFreq: 5000
+      });
+    });
+  }
+
+  function playHover() {
+    if (!enabled || !ctx || ctx.state !== 'running') return;
+    const now = performance.now();
+    if (now - hoverAt < 60) return;
+    hoverAt = now;
+    tone({ type: 'sine', freq: 880, endFreq: 1100, dur: 0.045, gain: 0.014, attack: 0.003, filterType: 'lowpass', filterFreq: 2500 });
+  }
+
+  function playClick() {
+    tone({ type: 'triangle', freq: 420, endFreq: 300, dur: 0.085, gain: 0.045, attack: 0.003, filterType: 'lowpass', filterFreq: 1600 });
+    tone({ type: 'sine', freq: 140, dur: 0.065, gain: 0.016, attack: 0.004, filterType: 'lowpass', filterFreq: 700 });
+  }
+
+  function playCorrect(streak) {
+    const steps = [0, 2, 4, 5, 7, 9, 12];
+    const level = clamp((streak || 1) - 1, 0, steps.length - 1);
+    const root = 72 + steps[level];
+    [0, 4, 7].forEach((semi, i) => bell(root + semi, i * 0.03, 0.95, 0.05));
+    bell(root + 12, 0.09, 0.82, 0.028);
+  }
+
+  function playWrong() {
+    tone({ type: 'triangle', freq: 220, endFreq: 164.81, glide: 0.18, dur: 0.42, gain: 0.052, attack: 0.015, hold: 0.1, filterType: 'lowpass', filterFreq: 650, q: 0.7 });
+    tone({ type: 'sine', freq: 82.4, dur: 0.34, gain: 0.026, attack: 0.02, filterType: 'lowpass', filterFreq: 500 });
+  }
+
+  function playVictory() {
+    const now = performance.now();
+    if (now < victoryUntil) return;
+    victoryUntil = now + 8500;
+    const beat = 60 / 132;
+    const midi = { C4: 60, D4: 62, E4: 64, F4: 65, G4: 67, C5: 72 };
+    const seq = [['E4', 1], ['E4', 1], ['E4', 2], ['E4', 1], ['E4', 1], ['E4', 2], ['E4', 1], ['G4', 1], ['C4', 1], ['D4', 1], ['E4', 3]];
+    let offset = 0;
+    seq.forEach(([note, beats]) => {
+      bell(midi[note], offset, Math.max(0.3, beats * beat * 1.7), 0.045);
+      offset += beats * beat;
+    });
+    [['C4', 0], ['E4', 0.025], ['G4', 0.05], ['C5', 0.075]].forEach(([note, d]) => {
+      bell(midi[note], offset + d, 1.5, 0.038);
+    });
+  }
+
+  return {
+    unlock() { unlocked = true; ensure(); },
+    setEnabled(v) { enabled = Boolean(v); },
+    isEnabled() { return enabled; },
+    playHover, playClick, playCorrect, playWrong, playVictory
+  };
+})();
+
+/* ================= VFX ENGINE (Canvas particles) ================= */
+const FX = (() => {
+  const snowCanvas = $('#snowCanvas');
+  const fxCanvas = $('#fxCanvas');
+  const confettiCanvas = $('#confettiCanvas');
+  const snowCtx = snowCanvas.getContext('2d');
+  const fxCtx = fxCanvas.getContext('2d');
+  let confettiCtx = null;
+  let W = window.innerWidth, H = window.innerHeight, DPR = 1;
+  let cw = 0, ch = 0;
+  let snow = [];
+  let sparks = [];
+  let confetti = [];
+  let last = performance.now();
+  let elapsed = 0;
+  let resizeQueued = false;
+
+  const LAYERS = [
+    { share: 0.40, r: [1.1, 1.8], speed: [20, 38], alpha: [0.20, 0.32], amp: [6, 12], freq: [0.35, 0.6] },
+    { share: 0.35, r: [2.0, 3.0], speed: [45, 76], alpha: [0.40, 0.58], amp: [14, 22], freq: [0.45, 0.75] },
+    { share: 0.25, r: [3.6, 5.6], speed: [86, 128], alpha: [0.68, 0.88], amp: [22, 36], freq: [0.55, 0.9] }
+  ];
+
+  function sizeFixed(canvas, ctx) {
+    canvas.width = Math.max(1, Math.floor(W * DPR));
+    canvas.height = Math.max(1, Math.floor(H * DPR));
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+
+  function resizeConfetti() {
+    cw = confettiCanvas.clientWidth || window.innerWidth;
+    ch = confettiCanvas.clientHeight || window.innerHeight;
+    confettiCanvas.width = Math.max(1, Math.floor(cw * DPR));
+    confettiCanvas.height = Math.max(1, Math.floor(ch * DPR));
+    if (!confettiCtx) confettiCtx = confettiCanvas.getContext('2d');
+    confettiCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    return { w: cw, h: ch };
+  }
+
+  function initSnow() {
+    snow = [];
+    if (reduceMotion.matches) return;
+    const count = Math.round(clamp((W * H) / 9000, 50, 130));
+    LAYERS.forEach((layer, li) => {
+      const n = Math.round(count * layer.share);
+      for (let i = 0; i < n; i++) {
+        snow.push({
+          x: Math.random() * W, y: Math.random() * H, layer: li,
+          r: rand(layer.r[0], layer.r[1]), speed: rand(layer.speed[0], layer.speed[1]),
+          alpha: rand(layer.alpha[0], layer.alpha[1]), amp: rand(layer.amp[0], layer.amp[1]),
+          freq: rand(layer.freq[0], layer.freq[1]), phase: rand(0, TAU)
+        });
+      }
+    });
+  }
+
+  function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    sizeFixed(snowCanvas, snowCtx);
+    sizeFixed(fxCanvas, fxCtx);
+    initSnow();
+    if (confettiCtx && confettiCanvas.clientWidth) resizeConfetti();
+  }
+
+  function updateSnow(dt, t) {
+    const wind = Math.sin(t * 0.23) * 12 + 6;
+    for (let i = 0; i < snow.length; i++) {
+      const s = snow[i];
+      s.y += s.speed * dt;
+      s.x += (Math.sin(t * s.freq + s.phase) * s.amp + wind) * dt;
+      if (s.y > H + 10) { s.y = -10; s.x = Math.random() * W; }
+      if (s.x < -14) s.x = W + 12;
+      else if (s.x > W + 14) s.x = -12;
+    }
+  }
+
+  function drawSnow() {
+    snowCtx.clearRect(0, 0, W, H);
+    if (reduceMotion.matches) return;
+    snowCtx.fillStyle = '#F8FAFC';
+    for (let i = 0; i < snow.length; i++) {
+      const s = snow[i];
+      if (s.layer === 2) {
+        snowCtx.globalAlpha = s.alpha * 0.2;
+        snowCtx.beginPath();
+        snowCtx.arc(s.x, s.y, s.r * 2.2, 0, TAU);
+        snowCtx.fill();
+      }
+      snowCtx.globalAlpha = s.alpha;
+      snowCtx.beginPath();
+      snowCtx.arc(s.x, s.y, s.r, 0, TAU);
+      snowCtx.fill();
+    }
+    snowCtx.globalAlpha = 1;
+  }
+
+  function starPath(ctx, x, y, r, rot) {
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const rr = i % 2 === 0 ? r : r * 0.45;
+      const a = rot + i * Math.PI / 5 - Math.PI / 2;
+      const px = x + Math.cos(a) * rr;
+      const py = y + Math.sin(a) * rr;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+  }
+
+  function spawnCorrect(rect) {
+    if (reduceMotion.matches || !rect) return;
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dustColors = ['#F6C453', '#FFE7A3', '#FFF7DD', '#F08A5D', '#FF9BA8', '#BFEFD9'];
+    const maxParticles = 360;
+    if (sparks.length > maxParticles) sparks.splice(0, sparks.length - maxParticles + 40);
+    for (let i = 0; i < 27; i++) {
+      const a = rand(0, TAU), sp = rand(110, 330);
+      sparks.push({
+        kind: 'dust', x: cx + rand(-5, 5), y: cy + rand(-5, 5),
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 30,
+        size: rand(1.6, 3.8), color: dustColors[i % dustColors.length],
+        life: rand(0.55, 0.95), maxLife: 0.95, gravity: 70, rot: 0, vr: 0
+      });
+    }
+    for (let i = 0; i < 7; i++) {
+      const a = rand(0, TAU), sp = rand(80, 210);
+      sparks.push({
+        kind: 'star', x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 55,
+        size: rand(5.2, 8.4), color: i % 2 ? '#FFE7A3' : '#FFFFFF',
+        life: rand(0.72, 1.0), maxLife: 1.0, gravity: 105, rot: rand(0, TAU), vr: rand(-5.5, 5.5)
+      });
+    }
+  }
+
+  function updateSparks(dt) {
+    let w = 0;
+    for (let i = 0; i < sparks.length; i++) {
+      const p = sparks[i];
+      p.life -= dt;
+      if (p.life <= 0) continue;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += p.gravity * dt;
+      const drag = Math.exp(-2.4 * dt);
+      p.vx *= drag;
+      p.vy *= drag;
+      p.rot += p.vr * dt;
+      sparks[w++] = p;
+    }
+    sparks.length = w;
+  }
+
+  function drawFx() {
+    fxCtx.clearRect(0, 0, W, H);
+    if (!sparks.length) return;
+    fxCtx.save();
+    fxCtx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < sparks.length; i++) {
+      const p = sparks[i];
+      const ratio = clamp(p.life / p.maxLife, 0, 1);
+      if (p.kind === 'dust') {
+        fxCtx.globalAlpha = ratio;
+        fxCtx.fillStyle = p.color;
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.size * (0.45 + ratio * 0.55), 0, TAU);
+        fxCtx.fill();
+      } else {
+        fxCtx.globalAlpha = Math.min(1, ratio * 1.5);
+        fxCtx.fillStyle = p.color;
+        starPath(fxCtx, p.x, p.y, p.size * (0.6 + ratio * 0.4), p.rot);
+        fxCtx.fill();
+      }
+    }
+    fxCtx.restore();
+  }
+
+  function clearConfetti() {
+    confetti = [];
+    if (confettiCtx && cw && ch) confettiCtx.clearRect(0, 0, cw, ch);
+  }
+
+  function celebrate() {
+    if (reduceMotion.matches) return;
+    const size = resizeConfetti();
+    const w = size.w, h = size.h;
+    const colors = ['#F6C453', '#FFE7A3', '#D9435A', '#4ED8A0', '#F8FAFC', '#FF8A5B', '#71B7FF'];
+    confetti = [];
+    for (let i = 0; i < 112; i++) {
+      const life = rand(4.2, 6.2);
+      confetti.push({
+        x: rand(0, w), y: rand(-h * 0.35, -12), vx: rand(-35, 35), vy: rand(90, 250),
+        w: rand(6, 11), h: rand(9, 17), color: colors[i % colors.length],
+        rot: rand(0, TAU), vr: rand(-5.5, 5.5), phase: rand(0, TAU), flutter: rand(10, 35),
+        age: 0, life, maxLife: life
+      });
+    }
+    [-1, 1].forEach(side => {
+      for (let i = 0; i < 28; i++) {
+        const life = rand(3.6, 5.2);
+        const angle = side < 0 ? rand(-1.16, -0.72) : rand(-2.42, -1.98);
+        const speed = rand(520, 930);
+        confetti.push({
+          x: side < 0 ? -8 : w + 8, y: h * rand(0.82, 0.96),
+          vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+          w: rand(6, 11), h: rand(9, 17), color: colors[(i + 2) % colors.length],
+          rot: rand(0, TAU), vr: rand(-7, 7), phase: rand(0, TAU), flutter: rand(8, 24),
+          age: 0, life, maxLife: life
+        });
+      }
+    });
+  }
+
+  function updateConfetti(dt) {
+    if (!confetti.length) return;
+    let w = 0;
+    for (let i = 0; i < confetti.length; i++) {
+      const p = confetti[i];
+      p.life -= dt;
+      p.age += dt;
+      if (p.life <= 0) continue;
+      p.vy += 430 * dt;
+      const drag = Math.exp(-0.5 * dt);
+      p.vx *= drag;
+      p.vy *= drag;
+      p.x += (p.vx + Math.sin(p.age * 7 + p.phase) * p.flutter) * dt;
+      p.y += p.vy * dt;
+      p.rot += p.vr * dt;
+      if (p.y <= ch + 50) confetti[w++] = p;
+    }
+    confetti.length = w;
+  }
+
+  function drawConfetti() {
+    if (!confettiCtx || !cw || !ch) return;
+    confettiCtx.clearRect(0, 0, cw, ch);
+    if (!confetti.length) return;
+    for (let i = 0; i < confetti.length; i++) {
+      const p = confetti[i];
+      confettiCtx.save();
+      confettiCtx.globalAlpha = Math.min(1, p.life / 0.65);
+      confettiCtx.translate(p.x, p.y);
+      confettiCtx.rotate(p.rot);
+      confettiCtx.scale(1, Math.cos(p.age * 8 + p.phase) * 0.72 + (Math.cos(p.age * 8 + p.phase) >= 0 ? 0.18 : -0.18));
+      confettiCtx.fillStyle = p.color;
+      confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      confettiCtx.restore();
+    }
+  }
+
+  function frame(now) {
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+    last = now;
+    if (!document.hidden) {
+      elapsed += dt;
+      if (!reduceMotion.matches) updateSnow(dt, elapsed);
+      updateSparks(dt);
+      updateConfetti(dt);
+      drawSnow();
+      drawFx();
+      drawConfetti();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function init() {
+    resize();
+    if (typeof reduceMotion.addEventListener === 'function') {
+      reduceMotion.addEventListener('change', () => { initSnow(); clearConfetti(); sparks = []; });
+    } else if (typeof reduceMotion.addListener === 'function') {
+      reduceMotion.addListener(() => { initSnow(); clearConfetti(); sparks = []; });
+    }
+    window.addEventListener('resize', () => {
+      if (resizeQueued) return;
+      resizeQueued = true;
+      requestAnimationFrame(() => { resizeQueued = false; resize(); });
+    });
+    document.addEventListener('visibilitychange', () => { last = performance.now(); });
+    requestAnimationFrame(frame);
+  }
+
+  return { init, resize, spawnCorrect, celebrate, clearConfetti, prepareConfetti: resizeConfetti };
+})();
+
+/* ================= STATE & STORAGE ================= */
+function defaultState() {
+  return {
+    v: 1, sound: true, mode: 'practice',
+    practice: { filter: 'all', currentId: 1, answers: {} },
+    exam: { status: 'idle', endsAt: 0, submittedAt: 0, answers: {}, currentId: 1 },
+    wrongIds: [], bestExam: null
+  };
+}
+
+function pickedIsValid(id, value) {
+  const q = BY_ID.get(id);
+  return Boolean(q && typeof value === 'string' && q.options.includes(value));
+}
+
+function loadState() {
+  const fresh = defaultState();
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return fresh;
+    const p = JSON.parse(raw);
+    if (!p || p.v !== 1) return fresh;
+    const s = defaultState();
+    if (typeof p.sound === 'boolean') s.sound = p.sound;
+    s.mode = p.mode === 'exam' ? 'exam' : 'practice';
+    if (p.practice && typeof p.practice === 'object') {
+      if (validFilter(p.practice.filter)) s.practice.filter = p.practice.filter;
+      if (Number.isInteger(p.practice.currentId) && BY_ID.has(p.practice.currentId)) s.practice.currentId = p.practice.currentId;
+      if (p.practice.answers && typeof p.practice.answers === 'object') {
+        Object.keys(p.practice.answers).forEach(key => {
+          const id = Number(key);
+          const value = p.practice.answers[key];
+          if (pickedIsValid(id, value)) s.practice.answers[id] = value;
+        });
+      }
+    }
+    if (p.exam && typeof p.exam === 'object') {
+      if (['idle', 'running', 'submitted'].includes(p.exam.status)) s.exam.status = p.exam.status;
+      if (Number.isFinite(p.exam.endsAt)) s.exam.endsAt = p.exam.endsAt;
+      if (Number.isFinite(p.exam.submittedAt)) s.exam.submittedAt = p.exam.submittedAt;
+      if (Number.isInteger(p.exam.currentId) && BY_ID.has(p.exam.currentId)) s.exam.currentId = p.exam.currentId;
+      if (p.exam.answers && typeof p.exam.answers === 'object') {
+        Object.keys(p.exam.answers).forEach(key => {
+          const id = Number(key);
+          const value = p.exam.answers[key];
+          if (pickedIsValid(id, value)) s.exam.answers[id] = value;
+        });
+      }
+      if (s.exam.status === 'running' && (!Number.isFinite(s.exam.endsAt) || s.exam.endsAt <= 0)) s.exam.status = 'idle';
+      if (s.exam.status === 'submitted' && (!Number.isFinite(s.exam.submittedAt) || s.exam.submittedAt <= 0)) s.exam.status = 'idle';
+      if (s.exam.status === 'running') s.mode = 'exam';
+    }
+    if (Array.isArray(p.wrongIds)) {
+      s.wrongIds = Array.from(new Set(p.wrongIds.filter(id => Number.isInteger(id) && BY_ID.has(id)))).sort((a, b) => a - b);
+    }
+    if (p.bestExam && Number.isFinite(p.bestExam.correct)) {
+      s.bestExam = { correct: p.bestExam.correct, total: TOTAL, pct: Math.round(p.bestExam.correct / TOTAL * 100), at: Number(p.bestExam.at) || 0 };
+    }
+    if (s.practice.filter !== 'review') {
+      const ids = filterIds(s.practice.filter);
+      if (ids.length && !ids.includes(s.practice.currentId)) s.practice.currentId = ids[0];
+    }
+    return s;
+  } catch (err) {
+    return fresh;
+  }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) { /* bộ nhớ trình duyệt có thể bị chặn */ }
+}
+
+validateQuestions();
+let state = loadState();
+let streak = 0;
+let currentQ = null;
+const ui = { keepReviewId: null, drawer: '', warned: {}, summaryCelebrated: false };
+
+/* ================= DOM REFERENCES ================= */
+const els = {
+  sidebar: $('#sidebar'), palettePanel: $('#palettePanel'), quizMain: $('#quizMain'),
+  modePractice: $('#modePractice'), modeExam: $('#modeExam'),
+  timerChip: $('#timerChip'), timerText: $('#timerText'), submitExamBtn: $('#submitExamBtn'),
+  soundToggle: $('#soundToggle'), navMenu: $('#navMenu'), exFilters: $('#exFilters'), reviewNav: $('#reviewNav'),
+  wrongCount: $('#wrongCount'), filterNote: $('#filterNote'),
+  resetPracticeBtn: $('#resetPracticeBtn'), clearWrongBtn: $('#clearWrongBtn'),
+  progressRow: $('#progressRow'), progressScope: $('#progressScope'), progressCount: $('#progressCount'),
+  progressTrack: $('#progressTrack'), progressFill: $('#progressFill'),
+  examResultBanner: $('#examResultBanner'), resultBannerTitle: $('#resultBannerTitle'), resultBannerText: $('#resultBannerText'),
+  viewResultBtn: $('#viewResultBtn'), retakeBtn: $('#retakeBtn'), examIntro: $('#examIntro'), startExamBtn: $('#startExamBtn'),
+  questionCard: $('#questionCard'), qMeta: $('#qMeta'), qHint: $('#qHint'), qCounter: $('#qCounter'),
+  qPrompt: $('#qPrompt'), optionsList: $('#optionsList'), feedback: $('#feedback'),
+  prevBtn: $('#prevBtn'), nextBtn: $('#nextBtn'),
+  emptyState: $('#emptyState'), emptyTitle: $('#emptyTitle'), emptyText: $('#emptyText'), emptyAction: $('#emptyAction'),
+  paletteGroups: $('#paletteGroups'), paletteFoot: $('#paletteFoot'),
+  openNavMobile: $('#openNavMobile'), openPaletteMobile: $('#openPaletteMobile'),
+  closeSidebar: $('#closeSidebar'), closePalette: $('#closePalette'), drawerBackdrop: $('#drawerBackdrop'),
+  ledFrame: $('#ledFrame'), toast: $('#toast'), srLive: $('#srLive'),
+  confirmDialog: $('#confirmDialog'), confirmTitle: $('#confirmTitle'), confirmMessage: $('#confirmMessage'),
+  confirmOk: $('#confirmOk'), confirmCancel: $('#confirmCancel'),
+  summaryDialog: $('#summaryDialog'), summaryCard: $('.summary-card', $('#summaryDialog')),
+  summaryClose: $('#summaryClose'), summaryEyebrow: $('#summaryEyebrow'), summaryTitle: $('#summaryTitle'),
+  scoreRing: $('#scoreRing'), scorePct: $('#scorePct'), scoreTen: $('#scoreTen'), summaryMessage: $('#summaryMessage'),
+  statCorrect: $('#statCorrect'), statWrong: $('#statWrong'), statBlank: $('#statBlank'), statTime: $('#statTime'),
+  summaryReviewBtn: $('#summaryReviewBtn'), summaryPracticeWrongBtn: $('#summaryPracticeWrongBtn'), summaryRetakeBtn: $('#summaryRetakeBtn')
+};
+const paletteCells = new Map();
+let toastTimer = 0;
+let confirmResolver = null;
+
+/* ================= LIGHTS, EX BUTTONS, PALETTE SHELL ================= */
+function buildLeds() {
+  els.ledFrame.replaceChildren();
+  const w = window.innerWidth, h = window.innerHeight;
+  const colors = ['#F6C453', '#D9435A', '#4ED8A0', '#FFE7A3', '#FF8A5B'];
+  let idx = 0;
+  const add = (x, y) => {
+    const led = document.createElement('i');
+    led.className = 'led';
+    led.style.left = `${x}px`;
+    led.style.top = `${y}px`;
+    led.style.setProperty('--c', colors[idx % colors.length]);
+    led.style.setProperty('--dur', `${2.1 + (idx % 5) * 0.27}s`);
+    led.style.setProperty('--delay', `${-(idx % 7) * 0.31}s`);
+    els.ledFrame.append(led);
+    idx++;
+  };
+  const nH = clamp(Math.round(w / 78), 6, 18);
+  const nV = clamp(Math.round(h / 86), 4, 11);
+  for (let i = 0; i < nH; i++) {
+    const x = (i + 0.5) * w / nH;
+    add(x, 6);
+    add(x, h - 6);
+  }
+  for (let i = 0; i < nV; i++) {
+    const y = (i + 0.5) * h / nV;
+    if (y > 20 && y < h - 20) { add(6, y); add(w - 6, y); }
+  }
+}
+
+function buildExFilters() {
+  els.exFilters.replaceChildren();
+  for (let n = 1; n <= 10; n++) {
+    const range = EX_RANGES[`ex${n}`];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ex-chip';
+    btn.dataset.filter = `ex${n}`;
+    btn.textContent = `EX${n}`;
+    btn.title = `EX${n} · câu ${range.start}–${range.end}`;
+    els.exFilters.append(btn);
+  }
+}
+
+function buildPalette() {
+  els.paletteGroups.replaceChildren();
+  paletteCells.clear();
+  const groups = [{ title: 'Phần I', sub: 'Chia động từ · câu 1–40', ids: filterIds('part1') }, { title: 'Phần II', sub: 'Liên từ · câu 41–60', ids: filterIds('part2') }];
+  for (let n = 1; n <= 10; n++) {
+    const range = EX_RANGES[`ex${n}`];
+    groups.push({ title: `EX${n}`, sub: `Từ vựng · câu ${range.start}–${range.end}`, ids: filterIds(`ex${n}`) });
+  }
+  groups.forEach(group => {
+    const wrap = document.createElement('section');
+    wrap.className = 'pal-group';
+    wrap.setAttribute('aria-label', `${group.title}, ${group.sub}`);
+    const title = document.createElement('h3');
+    title.className = 'pal-group-title';
+    const strong = document.createElement('span');
+    strong.textContent = group.title;
+    const small = document.createElement('small');
+    small.textContent = group.sub;
+    title.append(strong, small);
+    const grid = document.createElement('div');
+    grid.className = 'pal-grid';
+    group.ids.forEach(id => {
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = 'pal-cell';
+      cell.dataset.id = String(id);
+      cell.textContent = String(id);
+      grid.append(cell);
+      paletteCells.set(id, cell);
+    });
+    wrap.append(title, grid);
+    els.paletteGroups.append(wrap);
+  });
+}
+
+/* ================= HELPERS: TOAST / ANNOUNCE / FORMAT ================= */
+function toast(message) {
+  els.toast.textContent = message;
+  els.toast.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => els.toast.classList.remove('is-visible'), 2800);
+}
+
+function announce(message) {
+  els.srLive.textContent = '';
+  setTimeout(() => { els.srLive.textContent = message; }, 30);
+}
+
+function formatDuration(totalSeconds) {
+  const sec = clamp(Math.round(totalSeconds), 0, 45 * 60);
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function examStats() {
+  let correct = 0, wrong = 0, blank = 0;
+  QUESTIONS.forEach(q => {
+    const picked = state.exam.answers[q.id];
+    if (picked == null) blank++;
+    else if (picked === q.answer) correct++;
+    else wrong++;
+  });
+  const pct = Math.round(correct / TOTAL * 100);
+  const ten = correct / TOTAL * 10;
+  const start = state.exam.endsAt - DURATION_MS;
+  const usedMs = clamp((state.exam.submittedAt || Date.now()) - start, 0, DURATION_MS);
+  return { correct, wrong, blank, pct, ten, pass: correct / TOTAL >= PASS_RATIO, usedMs, usedSec: Math.round(usedMs / 1000) };
+}
+
+/* ================= CONFIRM DIALOG ================= */
+function resolveConfirm(ok) {
+  const resolve = confirmResolver;
+  confirmResolver = null;
+  if (els.confirmDialog.open) els.confirmDialog.close(ok ? 'confirm' : 'cancel');
+  if (resolve) resolve(Boolean(ok));
+}
+els.confirmDialog.addEventListener('cancel', e => { e.preventDefault(); resolveConfirm(false); });
+els.confirmDialog.addEventListener('close', () => {
+  const resolve = confirmResolver;
+  confirmResolver = null;
+  if (resolve) resolve(els.confirmDialog.returnValue === 'confirm');
+});
+els.confirmOk.addEventListener('click', () => resolveConfirm(true));
+els.confirmCancel.addEventListener('click', () => resolveConfirm(false));
+els.confirmDialog.addEventListener('click', e => { if (e.target === els.confirmDialog) resolveConfirm(false); });
+
+function askConfirm(opts) {
+  if (els.confirmDialog.open) return Promise.resolve(false);
+  return new Promise(resolve => {
+    confirmResolver = resolve;
+    els.confirmTitle.textContent = opts.title || 'Xác nhận';
+    els.confirmMessage.textContent = opts.message || '';
+    els.confirmOk.textContent = opts.confirmLabel || 'Đồng ý';
+    els.confirmCancel.textContent = opts.cancelLabel || 'Hủy';
+    els.confirmOk.className = `btn ${opts.danger ? 'btn-danger' : 'btn-primary'}`;
+    els.confirmDialog.returnValue = '';
+    els.confirmDialog.showModal();
+  });
+}
+
+/* ================= RENDER: UI / CARD / PALETTE ================= */
+const ALL_IDS = QUESTIONS.map(q => q.id);
+
+function isExamLocked() {
+  return state.mode === 'exam' && state.exam.status !== 'idle';
+}
+
+function updateSoundUI() {
+  els.soundToggle.classList.toggle('is-muted', !state.sound);
+  els.soundToggle.setAttribute('aria-pressed', String(state.sound));
+  els.soundToggle.setAttribute('aria-label', state.sound ? 'Tắt âm thanh' : 'Bật âm thanh');
+  els.soundToggle.title = state.sound ? 'Tắt âm thanh' : 'Bật âm thanh';
+}
+
+function setSidebarNote(strongText, restText) {
+  els.filterNote.replaceChildren();
+  const strong = document.createElement('strong');
+  strong.textContent = strongText;
+  els.filterNote.append(strong, document.createTextNode(restText));
+}
+
+function updateSidebar(locked) {
+  const practice = state.mode === 'practice';
+  const activeFilter = practice ? state.practice.filter : '';
+  $$('.nav-item', els.navMenu).forEach(btn => {
+    btn.classList.toggle('is-active', btn.dataset.filter === activeFilter);
+    btn.disabled = locked;
+  });
+  $$('.ex-chip', els.exFilters).forEach(btn => {
+    btn.classList.toggle('is-active', practice && btn.dataset.filter === activeFilter);
+    btn.disabled = locked;
+  });
+  els.sidebar.classList.toggle('is-locked', locked);
+  els.wrongCount.textContent = String(state.wrongIds.length);
+  els.wrongCount.classList.toggle('is-hot', state.wrongIds.length > 0);
+  els.resetPracticeBtn.disabled = locked || Object.keys(state.practice.answers).length === 0;
+  els.clearWrongBtn.disabled = locked || state.wrongIds.length === 0;
+
+  if (locked) {
+    if (state.exam.status === 'running') {
+      setSidebarNote('Đang thi thử. ', 'Bộ lọc tạm khóa; đề gồm đủ 120 câu trong 45 phút. Bảng câu hỏi bên phải vẫn dùng để chuyển câu.');
+    } else {
+      setSidebarNote('Bài thi đã nộp. ', 'Bạn đang xem lại toàn bộ 120 câu. Bấm “Thi lại” khi muốn làm đề mới.');
+    }
+    return;
+  }
+  if (!practice) {
+    setSidebarNote('Thi thử 45 phút. ', 'Bấm bắt đầu khi sẵn sàng. Chọn một bộ lọc bên dưới sẽ chuyển sang Luyện tập.');
+    return;
+  }
+  const filter = state.practice.filter;
+  if (filter === 'all') setSidebarNote('Tất cả 120 câu. ', 'Chọn phần hoặc EX để thu hẹp phạm vi luyện tập.');
+  else if (filter === 'part1') setSidebarNote('Phần I · 40 câu. ', 'Chia động từ: promise/decide + to V và thì quá khứ tiếp diễn.');
+  else if (filter === 'part2') setSidebarNote('Phần II · 20 câu. ', 'Nối hai câu bằng liên từ phù hợp trong ngoặc.');
+  else if (filter === 'part3') setSidebarNote('Phần III · 60 câu. ', 'Từ vựng theo 10 nhóm EX1–EX10, mỗi nhóm 6 câu.');
+  else if (filter === 'review') setSidebarNote('Ôn tập câu sai. ', 'Câu sai được lưu tự động. Trả lời đúng sẽ xóa câu khỏi danh sách.');
+  else {
+    const range = EX_RANGES[filter];
+    const label = filterLabel(filter).replace('Phần III · ', '');
+    setSidebarNote(`${label} · 6 câu. `, range ? `Từ vựng câu ${range.start}–${range.end}; mỗi từ trong hộp được dùng đúng một lần.` : '');
+  }
+}
+
+function updateProgress() {
+  let scopeLabel = '';
+  let countText = '';
+  let pct = 0;
+  if (state.mode === 'practice') {
+    scopeLabel = filterLabel(state.practice.filter);
+    const ids = filterIds(state.practice.filter);
+    const done = ids.filter(id => state.practice.answers[id] != null).length;
+    pct = ids.length ? done / ids.length * 100 : 0;
+    countText = ids.length ? `${done} / ${ids.length} câu` : '0 câu';
+  } else if (state.exam.status === 'idle') {
+    scopeLabel = 'Thi thử 45 phút';
+    countText = `0 / ${TOTAL} câu`;
+  } else if (state.exam.status === 'running') {
+    scopeLabel = 'Thi thử 45 phút';
+    const done = Object.keys(state.exam.answers).length;
+    pct = done / TOTAL * 100;
+    countText = `${done} / ${TOTAL} câu đã chọn`;
+  } else {
+    scopeLabel = 'Kết quả thi thử';
+    const done = Object.keys(state.exam.answers).length;
+    pct = 100;
+    countText = `${done} / ${TOTAL} câu đã chọn`;
+  }
+  const rounded = Math.round(clamp(pct, 0, 100));
+  els.progressScope.textContent = scopeLabel;
+  els.progressCount.textContent = countText;
+  els.progressFill.style.width = `${clamp(pct, 0, 100)}%`;
+  els.progressTrack.setAttribute('aria-valuenow', String(rounded));
+  els.progressTrack.setAttribute('aria-valuetext', countText);
+}
+
+function getPracticeDisplayId(ids) {
+  const cur = state.practice.currentId;
+  if (ids.includes(cur)) return cur;
+  if (state.practice.filter === 'review' && ui.keepReviewId === cur && BY_ID.has(cur)) return cur;
+  return ids.length ? ids[0] : null;
+}
+
+function updatePalette() {
+  const practice = state.mode === 'practice';
+  const examStatus = state.exam.status;
+  const idleExam = !practice && examStatus === 'idle';
+  const runningExam = !practice && examStatus === 'running';
+  const submittedExam = !practice && examStatus === 'submitted';
+  let activeScope = new Set();
+  let currentId = null;
+
+  if (practice) {
+    const ids = filterIds(state.practice.filter);
+    activeScope = new Set(ids);
+    currentId = getPracticeDisplayId(ids);
+  } else if (!idleExam) {
+    activeScope = new Set(ALL_IDS);
+    currentId = state.exam.currentId;
+  }
+
+  paletteCells.forEach((cell, id) => {
+    const q = BY_ID.get(id);
+    const inside = activeScope.has(id);
+    let cls = 'pal-cell';
+    let stateText = '';
+    if (practice) {
+      const picked = state.practice.answers[id];
+      if (picked != null) {
+        const ok = picked === q.answer;
+        cls += ok ? ' is-correct' : ' is-wrong';
+        stateText = ok ? ', đã trả lời đúng' : ', đã trả lời sai';
+      }
+    } else if (runningExam) {
+      if (state.exam.answers[id] != null) {
+        cls += ' is-selected';
+        stateText = ', đã chọn đáp án';
+      }
+    } else if (submittedExam) {
+      const picked = state.exam.answers[id];
+      if (picked == null) {
+        cls += ' is-wrong';
+        stateText = ', bỏ trống, tính là sai';
+      } else if (picked === q.answer) {
+        cls += ' is-correct';
+        stateText = ', trả lời đúng';
+      } else {
+        cls += ' is-wrong';
+        stateText = ', trả lời sai';
+      }
+    }
+    if (!inside) cls += ' is-outside';
+    const isCurrent = inside && id === currentId;
+    if (isCurrent) {
+      cls += ' is-current';
+      stateText += ', đang xem';
+    }
+    cell.className = cls;
+    cell.disabled = !inside;
+    cell.setAttribute('aria-label', `Câu ${id}${stateText}`);
+    if (isCurrent) cell.setAttribute('aria-current', 'true');
+    else cell.removeAttribute('aria-current');
+  });
+
+  if (idleExam) els.paletteFoot.textContent = 'Bảng câu hỏi mở khóa khi bạn bắt đầu bài thi thử.';
+  else if (runningExam) els.paletteFoot.textContent = 'Đang thi thử: ô viền vàng là câu đã chọn đáp án. Bấm số để chuyển nhanh.';
+  else if (submittedExam) els.paletteFoot.textContent = 'Xanh ✓ là đúng, đỏ ✕ là sai hoặc bỏ trống. Bấm số để xem lại câu đó.';
+  else els.paletteFoot.textContent = 'Ô ngoài phạm vi đang lọc được làm mờ. Bấm số để chuyển nhanh đến câu hỏi.';
+}
+
+function renderPrompt(q) {
+  const parts = q.prompt.split('___');
+  els.qPrompt.replaceChildren();
+  parts.forEach((part, i) => {
+    if (part) els.qPrompt.append(document.createTextNode(part));
+    if (i < parts.length - 1) {
+      const blank = document.createElement('span');
+      blank.className = 'blank';
+      blank.setAttribute('role', 'img');
+      blank.setAttribute('aria-label', 'chỗ trống');
+      els.qPrompt.append(blank);
+    }
+  });
+}
+
+function renderOptions(q, kind) {
+  const opts = arrangedOptions(q);
+  const reviewRetry = kind === 'practice' && state.practice.filter === 'review' && ui.keepReviewId !== q.id;
+  const picked = reviewRetry ? null : (kind === 'practice' ? state.practice.answers[q.id] : state.exam.answers[q.id]);
+  const reveal = kind === 'review' || (kind === 'practice' && picked != null);
+  const locked = kind === 'review' || (kind === 'practice' && picked != null);
+  els.optionsList.replaceChildren();
+  opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.dataset.value = opt;
+    btn.dataset.index = String(i);
+    const letter = String.fromCharCode(65 + i);
+    const isCorrect = opt === q.answer;
+    const isPicked = picked === opt;
+    const cls = ['option'];
+    if (reveal) {
+      if (isCorrect) cls.push('is-correct');
+      else if (isPicked) cls.push('is-wrong');
+      else cls.push('is-dim');
+    } else if (isPicked) {
+      cls.push('is-selected');
+    }
+    btn.className = cls.join(' ');
+    btn.disabled = locked;
+    if (!locked) btn.setAttribute('aria-pressed', String(isPicked));
+
+    const letterEl = document.createElement('span');
+    letterEl.className = 'opt-letter';
+    letterEl.setAttribute('aria-hidden', 'true');
+    letterEl.textContent = letter;
+    const textEl = document.createElement('span');
+    textEl.className = 'opt-text';
+    textEl.textContent = opt;
+    const keyEl = document.createElement('span');
+    keyEl.className = 'opt-key';
+    keyEl.setAttribute('aria-hidden', 'true');
+    keyEl.textContent = `Phím ${i + 1}`;
+    btn.append(letterEl, textEl, keyEl);
+
+    let label = `${letter}. ${opt}`;
+    if (reveal) {
+      if (isCorrect) label += ' — đáp án đúng';
+      else if (isPicked) label += ' — bạn đã chọn, chưa đúng';
+      else label += ' — không phải đáp án';
+    } else if (isPicked) label += ' — đang chọn';
+    btn.setAttribute('aria-label', label);
+    els.optionsList.append(btn);
+  });
+  return opts;
+}
+
+function showFeedback(q, picked, note) {
+  const correct = picked === q.answer;
+  const blank = picked == null;
+  els.feedback.hidden = false;
+  els.feedback.className = `feedback ${correct ? 'is-correct' : 'is-wrong'}`;
+  els.feedback.replaceChildren();
+
+  const head = document.createElement('div');
+  head.className = 'feedback-head';
+  const icon = document.createElement('span');
+  icon.className = 'feedback-icon';
+  icon.setAttribute('aria-hidden', 'true');
+  icon.textContent = correct ? '✓' : (blank ? '–' : '✕');
+  const title = document.createElement('strong');
+  title.textContent = correct ? 'Chính xác!' : (blank ? 'Bỏ trống — tính là sai' : 'Chưa chính xác');
+  head.append(icon, title);
+
+  const answer = document.createElement('p');
+  answer.className = 'feedback-answer';
+  answer.append(document.createTextNode('Đáp án đúng: '));
+  const strongAnswer = document.createElement('b');
+  strongAnswer.textContent = q.answer;
+  answer.append(strongAnswer);
+  if (!correct && !blank) answer.append(document.createTextNode(` · Bạn chọn: ${picked}`));
+
+  const explain = document.createElement('p');
+  explain.className = 'feedback-explain';
+  explain.textContent = q.explain;
+
+  els.feedback.append(head, answer, explain);
+  if (note) {
+    const noteEl = document.createElement('p');
+    noteEl.className = 'feedback-note';
+    noteEl.textContent = note;
+    els.feedback.append(noteEl);
+  }
+}
+
+function hideFeedback() {
+  els.feedback.hidden = true;
+  els.feedback.className = 'feedback';
+  els.feedback.replaceChildren();
+}
+
+function findNeighbor(ids, curId, dir) {
+  if (!ids.length) return null;
+  const idx = ids.indexOf(curId);
+  if (idx !== -1) return ids[idx + dir] == null ? null : ids[idx + dir];
+  if (dir > 0) {
+    for (let i = 0; i < ids.length; i++) if (ids[i] > curId) return ids[i];
+  } else {
+    for (let i = ids.length - 1; i >= 0; i--) if (ids[i] < curId) return ids[i];
+  }
+  return null;
+}
+
+function setNavButtons(prevId, nextId, nextPrimary) {
+  els.prevBtn.disabled = prevId == null;
+  els.nextBtn.disabled = nextId == null;
+  els.nextBtn.classList.toggle('is-primary', Boolean(nextPrimary) && nextId != null);
+}
+
+function renderQuestion(q, kind) {
+  currentQ = q;
+  els.qMeta.textContent = partBadge(q);
+  els.qHint.hidden = !q.hint;
+  els.qHint.textContent = q.hint || '';
+  els.qCounter.textContent = `Câu ${q.id} / ${TOTAL}`;
+  renderPrompt(q);
+  renderOptions(q, kind);
+
+  if (kind === 'practice') {
+    const picked = state.practice.answers[q.id];
+    const show = picked != null && (state.practice.filter !== 'review' || ui.keepReviewId === q.id);
+    if (show) {
+      let note = '';
+      if (picked === q.answer) note = state.practice.filter === 'review' ? 'Tuyệt! Câu này đã được xóa khỏi Ôn tập câu sai.' : '';
+      else note = 'Đã thêm câu này vào Ôn tập câu sai.';
+      showFeedback(q, picked, note);
+    } else {
+      hideFeedback();
+    }
+  } else if (kind === 'review') {
+    const picked = state.exam.answers[q.id];
+    let note = '';
+    if (picked == null) note = 'Câu bỏ trống được tính là sai và đã được thêm vào Ôn tập câu sai.';
+    else if (picked !== q.answer) note = state.wrongIds.includes(q.id) ? 'Câu này đang nằm trong Ôn tập câu sai.' : '';
+    showFeedback(q, picked, note);
+  } else {
+    hideFeedback();
+  }
+}
+
+function renderMain() {
+  els.examIntro.hidden = true;
+  els.questionCard.hidden = true;
+  els.emptyState.hidden = true;
+  els.examResultBanner.hidden = true;
+  currentQ = null;
+
+  if (state.mode === 'practice') {
+    const ids = filterIds(state.practice.filter);
+    const displayId = getPracticeDisplayId(ids);
+    if (displayId != null && BY_ID.has(displayId)) {
+      if (state.practice.currentId !== displayId) state.practice.currentId = displayId;
+      const q = BY_ID.get(displayId);
+      els.questionCard.hidden = false;
+      renderQuestion(q, 'practice');
+      const prev = findNeighbor(ids, displayId, -1);
+      const next = findNeighbor(ids, displayId, 1);
+      setNavButtons(prev, next, state.practice.answers[displayId] != null);
+      return;
+    }
+    els.emptyState.hidden = false;
+    els.emptyTitle.textContent = state.practice.filter === 'review' ? 'Chưa có câu sai nào' : 'Không có câu hỏi';
+    els.emptyText.textContent = state.practice.filter === 'review'
+      ? 'Khi bạn trả lời sai hoặc bỏ trống trong bài thi thử, câu hỏi sẽ tự động được thêm vào đây để ôn tập. Hãy luyện tập thật tốt nhé!'
+      : 'Không tìm thấy câu hỏi trong phạm vi này.';
+    els.emptyAction.textContent = 'Luyện tập tất cả';
+    return;
+  }
+
+  if (state.exam.status === 'idle') {
+    els.examIntro.hidden = false;
+    return;
+  }
+
+  const q = BY_ID.get(state.exam.currentId) || BY_ID.get(1);
+  if (state.exam.currentId !== q.id) state.exam.currentId = q.id;
+  els.questionCard.hidden = false;
+  if (state.exam.status === 'submitted') {
+    const stats = examStats();
+    els.examResultBanner.hidden = false;
+    els.resultBannerTitle.textContent = stats.pass ? 'Xuất sắc! Bạn đã vượt mốc 8/10' : 'Bài thi đã nộp';
+    els.resultBannerText.textContent = `Đúng ${stats.correct}/${TOTAL} câu (${stats.pct}%), điểm ${stats.ten.toFixed(1)}/10 · Sai ${stats.wrong}, bỏ trống ${stats.blank}.`;
+    renderQuestion(q, 'review');
+    setNavButtons(findNeighbor(ALL_IDS, q.id, -1), findNeighbor(ALL_IDS, q.id, 1), true);
+  } else {
+    renderQuestion(q, 'exam');
+    setNavButtons(findNeighbor(ALL_IDS, q.id, -1), findNeighbor(ALL_IDS, q.id, 1), false);
+  }
+}
+
+function render() {
+  const locked = isExamLocked();
+  els.modePractice.setAttribute('aria-pressed', String(state.mode === 'practice'));
+  els.modeExam.setAttribute('aria-pressed', String(state.mode === 'exam'));
+  updateSoundUI();
+  updateSidebar(locked);
+  updateProgress();
+  renderMain();
+  updatePalette();
+  updateTimer();
+}
+
+/* ================= ACTIONS: ANSWER / NAVIGATE / EXAM ================= */
+function addWrong(id) {
+  if (!state.wrongIds.includes(id)) {
+    state.wrongIds.push(id);
+    state.wrongIds.sort((a, b) => a - b);
+  }
+}
+
+function removeWrong(id) {
+  const idx = state.wrongIds.indexOf(id);
+  if (idx !== -1) state.wrongIds.splice(idx, 1);
+}
+
+let shakeTimer = 0;
+
+function shakeCard() {
+  if (reduceMotion.matches) return;
+  clearTimeout(shakeTimer);
+  els.questionCard.classList.remove('is-shaking');
+  void els.questionCard.offsetWidth;
+  els.questionCard.classList.add('is-shaking');
+  shakeTimer = setTimeout(() => els.questionCard.classList.remove('is-shaking'), 430);
+}
+
+function optionRect(ballback) {
+  if (ballback && ballback.getBoundingClientRect) {
+    const rect = ballback.getBoundingClientRect();
+    if (rect.width || rect.height) return rect;
+  }
+  return els.optionsList.getBoundingClientRect();
+}
+
+function selectOption(value, sourceEl) {
+  const q = currentQ;
+  if (!q) return;
+  const qOptions = arrangedOptions(q);
+  if (!qOptions.includes(value)) return;
+
+  if (state.mode === 'practice') {
+    const inReview = state.practice.filter === 'review';
+    if (state.practice.answers[q.id] != null && !(inReview && ui.keepReviewId !== q.id)) return;
+    const rect = optionRect(sourceEl);
+    const correct = value === q.answer;
+    state.practice.answers[q.id] = value;
+    if (correct) {
+      streak += 1;
+      removeWrong(q.id);
+      ui.keepReviewId = inReview ? q.id : null;
+    } else {
+      streak = 0;
+      addWrong(q.id);
+      ui.keepReviewId = inReview ? q.id : null;
+    }
+    saveState();
+    render();
+    if (correct) {
+      FX.spawnCorrect(rect);
+      Sound.playCorrect(streak);
+      const rightBtn = els.optionsList.querySelector('.option.is-correct');
+      if (rightBtn) rightBtn.classList.add('is-glow');
+      announce(`Chính xác! Đáp án đúng là ${q.answer}.`);
+    } else {
+      shakeCard();
+      Sound.playWrong();
+      announce(`Chưa chính xác. Đáp án đúng là ${q.answer}.`);
+    }
+    els.feedback.focus({ preventScroll: true });
+    return;
+  }
+
+  if (state.mode === 'exam' && state.exam.status === 'running') {
+    state.exam.answers[q.id] = value;
+    saveState();
+    render();
+    Sound.playClick();
+    const pickedBtn = Array.from(els.optionsList.querySelectorAll('.option')).find(btn => btn.dataset.value === value);
+    if (pickedBtn) pickedBtn.focus({ preventScroll: true });
+    announce(`Đã chọn ${value} cho câu ${q.id}.`);
+  }
+}
+
+function getNavIds() {
+  if (state.mode === 'practice') return filterIds(state.practice.filter);
+  return state.exam.status === 'idle' ? [] : ALL_IDS;
+}
+
+function currentNavId() {
+  if (state.mode === 'practice') return state.practice.currentId;
+  return state.exam.status === 'idle' ? null : state.exam.currentId;
+}
+
+function goToQuestion(id, fromPalette = false) {
+  if (!BY_ID.has(id)) return;
+  if (state.mode === 'practice') {
+    const ids = filterIds(state.practice.filter);
+    if (!ids.includes(id)) return;
+    ui.keepReviewId = null;
+    state.practice.currentId = id;
+  } else {
+    if (state.exam.status === 'idle') return;
+    state.exam.currentId = id;
+  }
+  saveState();
+  render();
+  if (fromPalette) {
+    closeDrawer();
+    els.questionCard.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
+  }
+}
+
+function goPrev() {
+  const id = currentNavId();
+  if (id == null) return false;
+  const target = findNeighbor(getNavIds(), id, -1);
+  if (target == null) return false;
+  Sound.playClick();
+  goToQuestion(target);
+  return true;
+}
+
+function goNext() {
+  const id = currentNavId();
+  if (id == null) return false;
+  const target = findNeighbor(getNavIds(), id, 1);
+  if (target == null) return false;
+  Sound.playClick();
+  goToQuestion(target);
+  return true;
+}
+
+function setPracticeFilter(filter) {
+  if (!validFilter(filter) || isExamLocked()) return;
+  const wasPractice = state.mode === 'practice';
+  if (wasPractice && state.practice.filter === filter) {
+    ui.keepReviewId = null;
+    closeDrawer();
+    render();
+    return;
+  }
+  if (!wasPractice) state.mode = 'practice';
+  state.practice.filter = filter;
+  ui.keepReviewId = null;
+  const ids = filterIds(filter);
+  state.practice.currentId = ids.length ? ids[0] : 1;
+  streak = 0;
+  saveState();
+  closeDrawer();
+  render();
+  Sound.playClick();
+}
+
+async function switchMode(mode) {
+  if (mode !== 'practice' && mode !== 'exam') return;
+  if (mode === state.mode) return;
+  if (mode === 'practice' && state.mode === 'exam' && state.exam.status === 'running') {
+    const ok = await askConfirm({
+      title: 'Thoát bài thi đang làm?',
+      message: 'Bài thi thử chưa nộp sẽ bị hủy và toàn bộ đáp án đã chọn trong bài thi sẽ mất. Tiến độ Luyện tập vẫn được giữ nguyên.',
+      confirmLabel: 'Thoát bài thi',
+      cancelLabel: 'Tiếp tục thi',
+      danger: true
+    });
+    if (!ok) return;
+    state.exam = { status: 'idle', endsAt: 0, submittedAt: 0, answers: {}, currentId: 1 };
+    ui.warned = {};
+  }
+  state.mode = mode;
+  ui.keepReviewId = null;
+  streak = 0;
+  if (mode === 'exam') {
+    if (state.exam.status === 'idle') state.exam.currentId = 1;
+    else if (!BY_ID.has(state.exam.currentId)) state.exam.currentId = 1;
+  }
+  saveState();
+  closeDrawer();
+  render();
+  Sound.playClick();
+}
+
+async function requestStartExam() {
+  if (state.exam.status === 'running') {
+    if (state.mode !== 'exam') { state.mode = 'exam'; render(); }
+    return;
+  }
+  const retake = state.exam.status === 'submitted';
+  const ok = await askConfirm({
+    title: retake ? 'Thi lại từ đầu?' : 'Bắt đầu bài thi thử?',
+    message: retake
+      ? 'Kết quả và đáp án của bài thi trước sẽ được thay bằng bài thi mới. Danh sách Ôn tập câu sai vẫn được giữ nguyên.'
+      : 'Đồng hồ 45 phút sẽ bắt đầu ngay sau khi bạn xác nhận. Bạn có thể chọn hoặc đổi đáp án tự do trước khi nộp bài.',
+    confirmLabel: retake ? 'Thi lại' : 'Bắt đầu',
+    cancelLabel: 'Hủy'
+  });
+  if (!ok) return;
+  startExam();
+}
+
+function startExam() {
+  state.mode = 'exam';
+  state.exam = { status: 'running', endsAt: Date.now() + DURATION_MS, submittedAt: 0, answers: {}, currentId: 1 };
+  ui.warned = {};
+  ui.keepReviewId = null;
+  streak = 0;
+  saveState();
+  closeDrawer();
+  Sound.unlock();
+  render();
+  Sound.playClick();
+  toast('Đã bắt đầu thi thử · 45:00');
+  announce('Bắt đầu bài thi thử 45 phút.');
+}
+
+function updateTimer() {
+  const running = state.mode === 'exam' && state.exam.status === 'running';
+  els.timerChip.hidden = !running;
+  els.submitExamBtn.hidden = !running;
+  if (!running) {
+    els.timerChip.classList.remove('is-warning', 'is-danger');
+    return;
+  }
+  const rem = Math.max(0, state.exam.endsAt - Date.now());
+  els.timerText.textContent = formatDuration(Math.ceil(rem / 1000));
+  const danger = rem <= 60 * 1000;
+  const warning = !danger && rem <= 5 * 60 * 1000;
+  els.timerChip.classList.toggle('is-danger', danger && rem > 0);
+  els.timerChip.classList.toggle('is-warning', warning);
+
+  const key = String(state.exam.endsAt);
+  if (!ui.warned[key]) ui.warned[key] = { five: false, one: false };
+  const flags = ui.warned[key];
+  if (rem <= 60 * 1000 && !flags.one) {
+    flags.one = true;
+    flags.five = true;
+    if (rem > 0) {
+      toast('Chỉ còn 1 phút làm bài!');
+      announce('Chỉ còn 1 phút làm bài.');
+    }
+  } else if (rem <= 5 * 60 * 1000 && !flags.five) {
+    flags.five = true;
+    toast('Còn 5 phút làm bài.');
+    announce('Còn 5 phút làm bài.');
+  }
+  if (rem <= 0) submitExam(true);
+}
+
+function summaryMessage(stats) {
+  if (stats.pct >= 95) return 'Xuất sắc! Ông già Noel sẽ rất tự hào về bạn.';
+  if (stats.pct >= 80) return 'Tuyệt vời! Bạn đã vượt mốc 8/10 — hãy tận hưởng cơn mưa pháo giấy!';
+  if (stats.pct >= 65) return 'Khá tốt! Ôn lại các câu sai để tiến gần hơn tới mốc 8/10 nhé.';
+  if (stats.pct >= 50) return 'Cố lên! Mỗi câu sai đã được lưu vào Ôn tập câu sai để bạn luyện lại.';
+  return 'Đừng nản lòng! Hãy luyện tập thêm rồi thi lại nhé.';
+}
+
+function closeSummary() {
+  if (els.summaryDialog.open) els.summaryDialog.close();
+  FX.clearConfetti();
+}
+
+function openSummary({ auto = false } = {}) {
+  if (els.summaryDialog.open) return;
+  const stats = examStats();
+  els.summaryEyebrow.textContent = auto ? 'Hết giờ · Kết quả bài thi' : 'Kết quả bài thi';
+  els.summaryTitle.textContent = stats.pass ? 'Giáng sinh rực rỡ!' : 'Hoàn thành bài thi!';
+  els.summaryMessage.textContent = summaryMessage(stats);
+  els.scorePct.textContent = `${stats.pct}%`;
+  els.scoreTen.replaceChildren(document.createTextNode(stats.ten.toFixed(1)));
+  const denom = document.createElement('span');
+  denom.textContent = '/10';
+  els.scoreTen.append(denom);
+  els.scoreRing.style.setProperty('--p', String(stats.pct));
+  els.statCorrect.textContent = String(stats.correct);
+  els.statWrong.textContent = String(stats.wrong);
+  els.statBlank.textContent = String(stats.blank);
+  els.statTime.textContent = formatDuration(stats.usedSec);
+  els.summaryPracticeWrongBtn.textContent = state.wrongIds.length ? `Ôn câu sai (${state.wrongIds.length})` : 'Ôn câu sai';
+  els.summaryDialog.showModal();
+  requestAnimationFrame(() => {
+    FX.prepareConfetti();
+    if (stats.pass) FX.celebrate();
+  });
+}
+
+function submitExam(auto) {
+  if (state.exam.status !== 'running') return;
+  state.exam.status = 'submitted';
+  state.exam.submittedAt = auto ? state.exam.endsAt : Math.min(Date.now(), state.exam.endsAt);
+  state.mode = 'exam';
+  streak = 0;
+  QUESTIONS.forEach(q => {
+    const picked = state.exam.answers[q.id];
+    if (picked == null || picked !== q.answer) addWrong(q.id);
+    else removeWrong(q.id);
+  });
+  const stats = examStats();
+  if (!state.bestExam || stats.correct > state.bestExam.correct) {
+    state.bestExam = { correct: stats.correct, total: TOTAL, pct: stats.pct, at: state.exam.submittedAt };
+  }
+  saveState();
+  closeDrawer();
+  if (els.confirmDialog.open) resolveConfirm(false);
+  render();
+  openSummary({ auto });
+  Sound.unlock();
+  Sound.playVictory();
+  announce(auto ? 'Hết giờ làm bài. Bài thi đã được nộp tự động.' : 'Đã nộp bài thi thử.');
+}
+
+async function confirmSubmitExam() {
+  if (state.exam.status !== 'running') return;
+  const blank = TOTAL - Object.keys(state.exam.answers).length;
+  const ok = await askConfirm({
+    title: 'Nộp bài thi thử?',
+    message: blank > 0
+      ? `Bạn còn ${blank} câu chưa trả lời. Hệ thống sẽ chấm điểm ngay và không thể sửa đáp án sau khi nộp.`
+      : 'Bạn đã trả lời đủ 120 câu. Hệ thống sẽ chấm điểm ngay và không thể sửa đáp án sau khi nộp.',
+    confirmLabel: 'Nộp bài',
+    cancelLabel: 'Làm tiếp'
+  });
+  if (!ok) return;
+  submitExam(false);
+}
+
+function startPracticeReview() {
+  state.mode = 'practice';
+  state.practice.filter = 'review';
+  ui.keepReviewId = null;
+  const ids = filterIds('review');
+  state.practice.currentId = ids.length ? ids[0] : 1;
+  streak = 0;
+  saveState();
+  closeDrawer();
+  render();
+  if (ids.length) announce(`Bắt đầu ôn tập ${ids.length} câu sai.`);
+  else toast('Không còn câu sai nào — làm tốt lắm!');
+}
+
+async function resetPractice() {
+  if (Object.keys(state.practice.answers).length === 0) return;
+  const ok = await askConfirm({
+    title: 'Làm lại luyện tập?',
+    message: 'Toàn bộ câu đã trả lời trong chế độ Luyện tập sẽ được xóa. Danh sách Ôn tập câu sai vẫn được giữ nguyên.',
+    confirmLabel: 'Làm lại',
+    cancelLabel: 'Hủy'
+  });
+  if (!ok) return;
+  state.practice.answers = {};
+  ui.keepReviewId = null;
+  const ids = filterIds(state.practice.filter);
+  state.practice.currentId = ids.length ? ids[0] : 1;
+  streak = 0;
+  saveState();
+  render();
+  toast('Đã làm lại luyện tập.');
+  announce('Đã xóa tiến độ luyện tập.');
+}
+
+async function clearWrongList() {
+  if (!state.wrongIds.length) return;
+  const ok = await askConfirm({
+    title: 'Xóa danh sách câu sai?',
+    message: `${state.wrongIds.length} câu trong Ôn tập câu sai sẽ bị xóa khỏi danh sách. Tiến độ Luyện tập và kết quả thi vẫn được giữ nguyên.`,
+    confirmLabel: 'Xóa danh sách',
+    cancelLabel: 'Hủy',
+    danger: true
+  });
+  if (!ok) return;
+  state.wrongIds = [];
+  if (state.mode === 'practice' && state.practice.filter === 'review') {
+    ui.keepReviewId = null;
+    state.practice.currentId = 1;
+  }
+  saveState();
+  render();
+  toast('Đã xóa danh sách câu sai.');
+  announce('Đã xóa toàn bộ danh sách câu sai.');
+}
+
+/* ================= DRAWERS / SOUND / KEYBOARD / EVENTS ================= */
+let drawerTrigger = null;
+let ledResizeTimer = 0;
+
+function openDrawer(name, trigger) {
+  const target = name === 'nav' ? els.sidebar : els.palettePanel;
+  if (ui.drawer) closeDrawer(false);
+  ui.drawer = name;
+  drawerTrigger = trigger || null;
+  target.classList.add('is-open');
+  els.drawerBackdrop.hidden = false;
+  document.body.classList.add('drawer-open');
+  const closeBtn = name === 'nav' ? els.closeSidebar : els.closePalette;
+  requestAnimationFrame(() => closeBtn.focus({ preventScroll: true }));
+}
+
+function closeDrawer(restoreFocus = true) {
+  if (!ui.drawer) return;
+  ui.drawer = '';
+  els.sidebar.classList.remove('is-open');
+  els.palettePanel.classList.remove('is-open');
+  els.drawerBackdrop.hidden = true;
+  document.body.classList.remove('drawer-open');
+  if (restoreFocus && drawerTrigger) drawerTrigger.focus({ preventScroll: true });
+  drawerTrigger = null;
+}
+
+function toggleSound() {
+  const next = !state.sound;
+  if (next) {
+    state.sound = true;
+    Sound.setEnabled(true);
+    Sound.unlock();
+    Sound.playClick();
+  } else {
+    Sound.playClick();
+    state.sound = false;
+    Sound.setEnabled(false);
+  }
+  saveState();
+  updateSoundUI();
+  toast(next ? 'Đã bật âm thanh' : 'Đã tắt âm thanh');
+}
+
+function isTypingTarget(target) {
+  if (!target || !target.tagName) return false;
+  const tag = target.tagName;
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable;
+}
+
+function handleKeydown(e) {
+  if (e.defaultPrevented || e.isComposing) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (isTypingTarget(e.target)) return;
+  if (els.confirmDialog.open) {
+    if (e.key === 'Escape') { e.preventDefault(); resolveConfirm(false); }
+    return;
+  }
+  if (els.summaryDialog.open) {
+    if (e.key === 'Escape') { e.preventDefault(); closeSummary(); }
+    return;
+  }
+
+  if (e.key === 'Escape') {
+    if (ui.drawer) {
+      e.preventDefault();
+      closeDrawer();
+    }
+    return;
+  }
+
+  if (state.sound) Sound.unlock();
+
+  const interactive = e.target && e.target.closest
+    ? e.target.closest('button, a, input, textarea, select, summary, [contenteditable="true"], [role="button"]')
+    : null;
+
+  if (e.key === 'Enter') {
+    if (interactive || e.repeat) return;
+    const id = currentNavId();
+    if (id == null || !currentQ) return;
+    let canAdvance = false;
+    if (state.mode === 'practice') canAdvance = state.practice.answers[id] != null;
+    else if (state.exam.status === 'running') canAdvance = state.exam.answers[id] != null;
+    else if (state.exam.status === 'submitted') canAdvance = true;
+    if (canAdvance && !els.nextBtn.disabled) {
+      e.preventDefault();
+      goNext();
+    }
+    return;
+  }
+
+  if (e.repeat) return;
+
+  if (e.key === 'ArrowRight') {
+    if (!currentQ || els.nextBtn.disabled) return;
+    e.preventDefault();
+    goNext();
+    return;
+  }
+  if (e.key === 'ArrowLeft') {
+    if (!currentQ || els.prevBtn.disabled) return;
+    e.preventDefault();
+    goPrev();
+    return;
+  }
+
+  if (!currentQ) return;
+  const key = e.key.toLowerCase();
+  let idx = -1;
+  if (key >= '1' && key <= '4') idx = Number(key) - 1;
+  else if (key.length === 1 && key >= 'a' && key <= 'd') idx = key.charCodeAt(0) - 97;
+  if (idx < 0) return;
+  const buttons = Array.from(els.optionsList.querySelectorAll('.option'));
+  if (idx >= buttons.length) return;
+  const btn = buttons[idx];
+  if (btn.disabled) return;
+  e.preventDefault();
+  selectOption(btn.dataset.value, btn);
+}
+
+function handleHoverSound(e) {
+  if (!state.sound || !e.target || !e.target.closest) return;
+  const el = e.target.closest('button, .option');
+  if (!el || el.disabled) return;
+  if (e.relatedTarget && el.contains(e.relatedTarget)) return;
+  Sound.playHover();
+}
+
+function handleResize() {
+  if (ui.drawer === 'palette' && window.innerWidth > 1180) closeDrawer(false);
+  if (ui.drawer === 'nav' && window.innerWidth > 900) closeDrawer(false);
+  clearTimeout(ledResizeTimer);
+  ledResizeTimer = setTimeout(buildLeds, 160);
+}
+
+function bindEvents() {
+  els.modePractice.addEventListener('click', () => switchMode('practice'));
+  els.modeExam.addEventListener('click', () => switchMode('exam'));
+  els.soundToggle.addEventListener('click', toggleSound);
+  els.submitExamBtn.addEventListener('click', confirmSubmitExam);
+  els.startExamBtn.addEventListener('click', requestStartExam);
+  els.viewResultBtn.addEventListener('click', () => openSummary());
+  els.retakeBtn.addEventListener('click', requestStartExam);
+  els.prevBtn.addEventListener('click', goPrev);
+  els.nextBtn.addEventListener('click', goNext);
+  els.emptyAction.addEventListener('click', () => setPracticeFilter('all'));
+
+  els.navMenu.addEventListener('click', e => {
+    const btn = e.target.closest('.nav-item');
+    if (!btn || btn.disabled) return;
+    setPracticeFilter(btn.dataset.filter);
+  });
+  els.exFilters.addEventListener('click', e => {
+    const btn = e.target.closest('.ex-chip');
+    if (!btn || btn.disabled) return;
+    setPracticeFilter(btn.dataset.filter);
+  });
+  els.resetPracticeBtn.addEventListener('click', resetPractice);
+  els.clearWrongBtn.addEventListener('click', clearWrongList);
+
+  els.optionsList.addEventListener('click', e => {
+    const btn = e.target.closest('.option');
+    if (!btn || btn.disabled) return;
+    Sound.unlock();
+    selectOption(btn.dataset.value, btn);
+  });
+
+  els.paletteGroups.addEventListener('click', e => {
+    const cell = e.target.closest('.pal-cell');
+    if (!cell || cell.disabled) return;
+    goToQuestion(Number(cell.dataset.id), true);
+  });
+
+  els.openNavMobile.addEventListener('click', () => openDrawer('nav', els.openNavMobile));
+  els.openPaletteMobile.addEventListener('click', () => openDrawer('palette', els.openPaletteMobile));
+  els.closeSidebar.addEventListener('click', () => closeDrawer());
+  els.closePalette.addEventListener('click', () => closeDrawer());
+  els.drawerBackdrop.addEventListener('click', () => closeDrawer());
+
+  els.summaryClose.addEventListener('click', closeSummary);
+  els.summaryDialog.addEventListener('close', () => FX.clearConfetti());
+  els.summaryDialog.addEventListener('cancel', e => { e.preventDefault(); closeSummary(); });
+  els.summaryDialog.addEventListener('click', e => {
+    if (e.target === els.summaryDialog) closeSummary();
+  });
+  els.summaryReviewBtn.addEventListener('click', () => {
+    closeSummary();
+    state.mode = 'exam';
+    if (state.exam.status === 'submitted') {
+      if (!BY_ID.has(state.exam.currentId)) state.exam.currentId = 1;
+      render();
+    }
+  });
+  els.summaryPracticeWrongBtn.addEventListener('click', () => {
+    closeSummary();
+    startPracticeReview();
+  });
+  els.summaryRetakeBtn.addEventListener('click', () => {
+    closeSummary();
+    requestStartExam();
+  });
+
+  document.addEventListener('keydown', handleKeydown);
+  document.addEventListener('pointerdown', () => {
+    if (state.sound) Sound.unlock();
+  }, { passive: true });
+  document.addEventListener('pointerover', handleHoverSound);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) updateTimer();
+  });
+  window.addEventListener('resize', handleResize);
+}
+
+function init() {
+  Sound.setEnabled(state.sound);
+  buildLeds();
+  buildExFilters();
+  buildPalette();
+  bindEvents();
+  FX.init();
+  const expired = state.mode === 'exam' && state.exam.status === 'running' && state.exam.endsAt <= Date.now();
+  if (expired) submitExam(true);
+  else render();
+  setInterval(updateTimer, 250);
+}
+
+init();
+})();
+</script>
+</body>
+</html>
