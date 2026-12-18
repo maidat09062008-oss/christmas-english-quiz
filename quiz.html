@@ -1,0 +1,2224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ôn tập Hóa học 10 với 160 câu trắc nghiệm, chế độ luyện tập và thi thử tính điểm xếp hạng.">
+<title>Hóa 10 · Ôn tập 160 câu trắc nghiệm</title>
+<style>
+:root{
+  --bg:#f3f7fb;--surface:#fff;--surface-soft:#f7fafc;--ink:#14233e;--ink-2:#2d3f58;
+  --muted:#64748b;--muted-2:#7b8a9f;--line:#dbe4ef;--line-soft:#e8eff6;
+  --primary:#0f766e;--primary-strong:#0b5f59;--primary-bright:#0d9488;--primary-soft:#e6f6f2;
+  --accent:#4f46e5;--accent-strong:#4338ca;--accent-soft:#eef0ff;
+  --ok:#15803d;--ok-bg:#eaf8ef;--ok-line:#86d3a3;--bad:#b91c1c;--bad-bg:#fdf0f0;--bad-line:#f2b0b0;
+  --warn:#b45309;--warn-bg:#fff8e8;--warn-line:#f3d08b;
+  --shadow-card:0 18px 50px rgba(20,33,61,.08);--shadow-soft:0 10px 28px rgba(20,33,61,.055);
+  --radius:22px;--font:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;font-family:var(--font);color:var(--ink);
+  background:radial-gradient(circle at 10% 0%,rgba(204,238,232,.75) 0,transparent 34%),radial-gradient(circle at 94% 8%,rgba(224,226,255,.8) 0,transparent 32%),var(--bg);
+  line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body.modal-open{overflow:hidden}
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed}
+[hidden]{display:none!important}
+::selection{background:rgba(13,148,136,.2)}
+:focus-visible{outline:3px solid rgba(79,70,229,.42);outline-offset:2px}
+.skip-link{position:fixed;left:14px;top:-70px;z-index:200;background:#14233e;color:#fff;padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .2s}
+.skip-link:focus{top:12px}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:110}
+
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(243,247,251,.84);backdrop-filter:blur(14px);border-bottom:1px solid rgba(203,213,225,.65)}
+.topbar-inner{max-width:1240px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#0f766e,#0d9488 55%,#4f46e5);color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(15,118,110,.25);flex:none}
+.brand-logo svg{width:25px;height:25px}
+.brand-title{font-size:12.5px;font-weight:850;letter-spacing:.12em;color:#0f3d3a;line-height:1.3}
+.brand-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px}
+.tabs{margin-left:auto;display:flex;gap:4px;background:#e9eff6;padding:4px;border-radius:999px;border:1px solid #dbe4ef}
+.tab-btn{border:0;background:transparent;border-radius:999px;padding:9px 15px;font-weight:750;font-size:14px;color:#52627a;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .18s,color .18s,box-shadow .18s;min-height:40px;white-space:nowrap}
+.tab-btn:hover{color:#17253f}
+.tab-btn svg{width:17px;height:17px;flex:none}
+.tab-btn.is-active{background:#fff;color:var(--ink);box-shadow:0 2px 10px rgba(15,23,42,.09)}
+.tab-badge{min-width:22px;height:22px;border-radius:999px;background:#dbe4ef;color:#475569;font-size:11px;display:grid;place-items:center;padding:0 6px;font-variant-numeric:tabular-nums}
+.tab-btn.is-active .tab-badge{background:var(--primary-soft);color:var(--primary-strong)}
+.sound-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;color:#334155;transition:background .18s,border-color .18s,color .18s;min-height:40px}
+.sound-btn:hover{background:#fbfdff;border-color:#bfd0e2}
+.sound-btn svg{width:18px;height:18px;flex:none}
+.sound-btn.is-muted{color:#8492a6;background:#f1f5f9}
+
+/* Shared layout & controls */
+.shell{max-width:1240px;margin:0 auto;padding:28px 20px 54px}
+.tab-view{min-height:60vh}
+.screen{animation:screenIn .34s cubic-bezier(.22,.8,.32,1) both}
+@keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{background:rgba(255,255,255,.94);border:1px solid rgba(219,228,239,.95);border-radius:var(--radius);box-shadow:var(--shadow-card)}
+.btn{border:1px solid transparent;border-radius:14px;padding:12px 18px;font-weight:750;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .18s,box-shadow .18s,background .18s,border-color .18s;min-height:46px;line-height:1.25;text-decoration:none}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(0)}
+.btn:disabled{opacity:.45;box-shadow:none}
+.btn-primary{background:linear-gradient(135deg,#0f766e,#0d8a7f);color:#fff;box-shadow:0 10px 24px rgba(15,118,110,.22)}
+.btn-primary:hover:not(:disabled){box-shadow:0 14px 28px rgba(15,118,110,.28)}
+.btn-accent{background:linear-gradient(135deg,#4338ca,#5b52e8);color:#fff;box-shadow:0 10px 24px rgba(79,70,229,.22)}
+.btn-accent:hover:not(:disabled){box-shadow:0 14px 28px rgba(79,70,229,.28)}
+.btn-secondary{background:#fff;border-color:#cfdbe8;color:#23334d;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.btn-secondary:hover:not(:disabled){border-color:#a9bdd4;background:#fbfdff}
+.btn-ghost{background:transparent;color:#51627a}
+.btn-ghost:hover:not(:disabled){background:#eef3f9}
+.btn-sm{min-height:40px;padding:9px 14px;border-radius:12px;font-size:13px}
+.btn-block{width:100%}
+.link-btn{border:0;background:none;color:var(--primary-strong);font-weight:700;font-size:13px;padding:8px 4px;text-decoration:underline;text-decoration-color:rgba(15,118,110,.3);text-underline-offset:3px;min-height:40px}
+.link-btn:hover{text-decoration-color:currentColor}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;line-height:1.2}
+.pill-mode-practice{background:#e6f6f2;color:#0f5f59;border:1px solid #c3e7e0}
+.pill-mode-exam{background:#eef0ff;color:#3730a3;border:1px solid #cdd1fb}
+.pill-soft{background:#eef3f8;color:#4a5b73;border:1px solid #dbe5ef}
+.pill-topic{background:#fff;color:#3b4d65;border:1px solid #d9e4ef;box-shadow:0 2px 6px rgba(15,23,42,.03)}
+.pill-success{background:#e7f7ed;color:#166534;border:1px solid #b8e4c8}
+.pill-warn{background:#fff5e5;color:#92400e;border:1px solid #f5d391}
+
+/* Name screen */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(350px,.78fr);gap:36px;align-items:center;padding-top:12px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#e9f7f4;border:1px solid #c3e9e2;color:#0f5f59;border-radius:999px;padding:7px 12px;font-size:11.5px;font-weight:850;letter-spacing:.05em;text-transform:uppercase}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px rgba(13,148,136,.15)}
+.hero-copy h1{font-size:clamp(34px,4vw,54px);line-height:1.08;letter-spacing:-.035em;margin:18px 0 16px;font-weight:850;color:#11203b}
+.hero-copy h1 .highlight{color:var(--primary);position:relative;white-space:nowrap;z-index:0}
+.hero-copy h1 .highlight::after{content:"";position:absolute;left:-2px;right:-2px;bottom:4px;height:11px;background:rgba(13,148,136,.16);border-radius:6px;z-index:-1}
+.hero-lead{font-size:16px;line-height:1.7;color:#51627a;max-width:630px;margin:0 0 22px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.hero-chip{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #dce6f0;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:650;color:#34445e;box-shadow:0 4px 12px rgba(15,23,42,.03)}
+.hero-chip svg{width:15px;height:15px;color:var(--primary);flex:none}
+.coverage-card{background:rgba(255,255,255,.72);border:1px solid #dbe5f0;border-radius:18px;padding:16px 18px;backdrop-filter:blur(6px)}
+.coverage-title{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:13px;font-weight:800;color:#23334d;margin-bottom:10px}
+.coverage-title span{font-weight:600;color:#7a889c;font-size:12px}
+.coverage-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.coverage-item{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#4a5b73;background:#f7fafc;border:1px solid #e4ecf4;border-radius:10px;padding:7px 9px;line-height:1.35}
+.coverage-item b{color:var(--primary-strong);font-size:14px;min-width:22px;text-align:right;font-variant-numeric:tabular-nums}
+.name-card{padding:28px;position:relative;overflow:hidden}
+.name-card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,#0f766e,#2dd4bf,#6366f1)}
+.step-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.step-pill{font-size:11px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:#0f5f59;background:#e7f5f2;border:1px solid #c8e8e2;padding:5px 10px;border-radius:999px}
+.step-hint{font-size:12px;color:#8492a6}
+.name-card h2{font-size:26px;line-height:1.2;letter-spacing:-.02em;margin:0 0 8px;color:#15243f}
+.name-card p{font-size:14px;color:#607089;margin:0 0 20px;line-height:1.65}
+.field-label{display:block;font-size:13px;font-weight:750;color:#2b3b54;margin-bottom:7px}
+.text-input{width:100%;height:52px;border:1.5px solid #cfdbe8;border-radius:14px;padding:0 15px;background:#fbfdff;color:#15243f;font-size:16px;font-weight:600;transition:border-color .18s,box-shadow .18s,background .18s}
+.text-input::placeholder{color:#9aa7b8;font-weight:500}
+.text-input:focus{outline:none;border-color:#0d9488;background:#fff;box-shadow:0 0 0 4px rgba(13,148,136,.12)}
+.text-input.has-error{border-color:#dc2626;box-shadow:0 0 0 4px rgba(220,38,38,.1)}
+.field-error{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:650;color:#b91c1c;margin-top:7px}
+.field-hint{font-size:12px;color:#7b8a9f;margin:7px 0 16px}
+.name-card .link-btn{display:block;margin:10px auto 0}
+.step-link{border:0;background:none;color:var(--primary-strong);font-weight:750;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;padding:4px 2px;min-height:32px}
+
+/* Mode screen */
+.mode-wrap{max-width:940px;margin:16px auto 0}
+.mode-panel{padding:30px}
+.mode-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.avatar{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#0f766e,#4f46e5);color:#fff;font-weight:850;font-size:22px;display:grid;place-items:center;flex:none;text-transform:uppercase;box-shadow:0 8px 20px rgba(79,70,229,.2)}
+.mode-head .muted-small{font-size:11.5px;color:#7b8a9f;font-weight:800;text-transform:uppercase;letter-spacing:.07em}
+.mode-head h1{margin:2px 0 0;font-size:28px;line-height:1.2;letter-spacing:-.02em;word-break:break-word}
+.mode-lead{color:#5b6c84;margin:0 0 22px;font-size:15px;line-height:1.65;max-width:730px}
+.mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
+.mode-card{appearance:none;border:1.5px solid #d7e2ee;background:#fff;border-radius:20px;padding:22px;text-align:left;display:flex;flex-direction:column;gap:10px;color:var(--ink);position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s;min-height:286px}
+.mode-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(20,33,61,.1);border-color:#a8cdc7}
+.mode-card.exam:hover{border-color:#b7b3ef;box-shadow:0 18px 40px rgba(79,70,229,.11)}
+.mode-card::after{content:"";position:absolute;right:-36px;top:-36px;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle,rgba(13,148,136,.11),transparent 68%);pointer-events:none}
+.mode-card.exam::after{background:radial-gradient(circle,rgba(79,70,229,.12),transparent 68%)}
+.mode-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#e6f6f2;color:#0f766e;margin-bottom:2px}
+.mode-card.exam .mode-icon{background:#eef0ff;color:#4338ca}
+.mode-icon svg{width:25px;height:25px}
+.mode-kicker{font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.08em;color:#0f766e}
+.mode-card.exam .mode-kicker{color:#4338ca}
+.mode-card strong{font-size:22px;line-height:1.2;letter-spacing:-.015em;display:block}
+.mode-desc{font-size:14px;line-height:1.6;color:#5c6e86;flex:1;display:block}
+.mode-meta{font-size:12.5px;font-weight:650;color:#465872;background:#f5f8fb;border:1px solid #e5edf5;border-radius:10px;padding:8px 10px;display:block}
+.mode-cta{font-size:14px;font-weight:800;color:#0f766e;display:flex;align-items:center;gap:6px;margin-top:2px}
+.mode-card.exam .mode-cta{color:#4338ca}
+.mode-panel>.btn-ghost{align-self:flex-start;padding-left:4px}
+
+/* Quiz */
+.quiz-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.quiz-context{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.quiz-player{font-size:13px;font-weight:750;color:#42536b;display:inline-flex;align-items:center;gap:6px;word-break:break-word}
+.quiz-player::before{content:"";width:7px;height:7px;border-radius:50%;background:#0d9488;flex:none}
+.quiz-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.timer{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #d9e4ef;border-radius:12px;padding:8px 12px;box-shadow:0 3px 10px rgba(15,23,42,.04);min-height:40px}
+.timer svg{width:16px;height:16px;color:#0f766e;flex:none}
+.timer-label{font-size:10.5px;font-weight:800;color:#7b8a9f;text-transform:uppercase;letter-spacing:.06em}
+.timer strong{font-variant-numeric:tabular-nums;font-size:15px;color:#17253f;min-width:46px;text-align:right}
+.progress-card{background:rgba(255,255,255,.82);border:1px solid #dce6f0;border-radius:16px;padding:12px 16px;margin-bottom:16px}
+.progress-top{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:700;color:#52627a;margin-bottom:8px}
+.progress-track{height:8px;border-radius:999px;background:#e5edf5;overflow:hidden}
+.progress-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#0f766e,#2dd4bf);transition:width .4s cubic-bezier(.22,.8,.32,1)}
+.quiz-layout{display:grid;grid-template-columns:minmax(0,1fr) 344px;gap:20px;align-items:start}
+.question-card{padding:28px 30px 24px;min-height:560px;display:flex;flex-direction:column;position:relative}
+.question-card:focus{outline:none}
+.q-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.q-pos{font-size:13px;font-weight:800;color:#1d2d48;font-variant-numeric:tabular-nums}
+.q-meta-spacer{flex:1;min-width:0}
+.q-source{font-size:12px;color:#8a97a9;white-space:nowrap}
+.q-review-badge{font-size:10.5px;font-weight:850;text-transform:uppercase;letter-spacing:.06em;color:#4338ca;background:#eef0ff;border:1px solid #d3d7fc;border-radius:999px;padding:5px 9px;white-space:nowrap}
+.q-stem{font-size:21px;line-height:1.55;letter-spacing:-.012em;color:#14233e;margin:0 0 22px;font-weight:760;white-space:pre-line;overflow-wrap:anywhere}
+.options{display:grid;gap:11px;margin-bottom:18px}
+.option{width:100%;min-height:58px;display:flex;align-items:center;gap:13px;text-align:left;padding:12px 15px;border-radius:15px;border:1.5px solid #d7e2ee;background:#fff;color:#1e2e47;font-size:15.5px;font-weight:600;line-height:1.45;transition:border-color .16s,background .16s,transform .16s,box-shadow .16s;position:relative}
+.option:hover:not(:disabled){border-color:#85c7bf;background:#f7fcfb;transform:translateY(-1px);box-shadow:0 6px 16px rgba(15,118,110,.08)}
+.option:disabled{cursor:default;opacity:1}
+.option-key{width:34px;height:34px;border-radius:10px;background:#f0f4f8;border:1px solid #dbe5ef;color:#4e6078;display:grid;place-items:center;font-size:13px;font-weight:850;flex:none;transition:background .16s,border-color .16s,color .16s}
+.option-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.option-mark{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:13px;font-weight:900;opacity:0;transform:scale(.7);transition:opacity .16s,transform .16s;line-height:1}
+.option.is-selected{border-color:#0d9488;background:#edf9f7;box-shadow:0 0 0 3px rgba(13,148,136,.11)}
+.option.is-selected .option-key{background:#0f766e;border-color:#0f766e;color:#fff}
+.option.is-selected .option-mark{opacity:1;transform:none;color:#0f766e;background:#ccece6}
+.option.is-correct{border-color:#22a35a;background:#eaf8ef;box-shadow:0 0 0 3px rgba(34,163,90,.1)}
+.option.is-correct .option-key{background:#15803d;border-color:#15803d;color:#fff}
+.option.is-correct .option-mark{opacity:1;transform:none;color:#15803d;background:#d6f2e1}
+.option.is-wrong{border-color:#dc2626;background:#fdf0f0;box-shadow:0 0 0 3px rgba(220,38,38,.09)}
+.option.is-wrong .option-key{background:#b91c1c;border-color:#b91c1c;color:#fff}
+.option.is-wrong .option-mark{opacity:1;transform:none;color:#b91c1c;background:#f9dada}
+.option.is-dim{opacity:.56}
+.option.shake{animation:shake .38s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.feedback{display:flex;gap:12px;align-items:flex-start;border-radius:15px;padding:13px 15px;margin-bottom:16px;border:1px solid transparent;font-size:14px;line-height:1.55}
+.feedback:focus{outline:none}
+.feedback.is-correct{background:#ebf8ef;border-color:#b9e5c8;color:#14532d}
+.feedback.is-wrong{background:#fdf0f0;border-color:#f5c2c2;color:#7f1d1d}
+.feedback.is-warn{background:#fff8e8;border-color:#f3d08b;color:#78350f}
+.feedback-icon{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:900;flex:none;background:#fff;font-size:14px;line-height:1}
+.feedback.is-correct .feedback-icon{color:#15803d}
+.feedback.is-wrong .feedback-icon{color:#b91c1c}
+.feedback.is-warn .feedback-icon{color:#b45309}
+.feedback strong{display:block;font-size:14.5px;margin-bottom:2px}
+.feedback-text{opacity:.94}
+.source-note{margin-top:6px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.58);border:1px dashed rgba(100,116,139,.36);border-radius:9px;padding:6px 9px;color:#4b5c74}
+.q-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid #edf2f7}
+.nav-hint{font-size:12px;color:#8694a7;text-align:center;flex:1;line-height:1.45}
+.filter-empty{padding:48px 18px;text-align:center;margin:auto 0}
+.filter-empty-icon{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#e6f6f2,#eef3f8);display:grid;place-items:center;margin:0 auto 16px;color:#0f766e}
+.filter-empty-icon svg{width:30px;height:30px}
+.filter-empty h3{margin:0 0 7px;font-size:20px;letter-spacing:-.015em;color:#17253f}
+.filter-empty p{margin:0 auto 18px;max-width:410px;color:#6a7a91;font-size:14px;line-height:1.65}
+
+/* Sidebar */
+.quiz-side{display:grid;gap:14px;position:sticky;top:86px}
+.side-card{padding:17px 18px;border-radius:18px;background:rgba(255,255,255,.92);box-shadow:var(--shadow-soft)}
+.side-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.side-head h3{margin:0;font-size:14px;font-weight:800;color:#1c2c46;letter-spacing:-.005em}
+.side-note{margin:10px 0 0;font-size:12px;line-height:1.5;color:#7b8a9f}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat-row>div{background:#f6f9fc;border:1px solid #e6edf5;border-radius:12px;padding:9px 8px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.stat-num{font-size:20px;font-weight:850;color:#17253f;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat-label{font-size:11px;font-weight:700;color:#7a899e}
+.filter-group{display:grid;grid-template-columns:1fr;gap:7px}
+.filter-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #dce6f0;background:#fff;border-radius:11px;padding:9px 11px;font-size:13px;font-weight:700;color:#40516a;text-align:left;min-height:42px;transition:background .16s,border-color .16s,color .16s;white-space:nowrap}
+.filter-btn:hover:not(:disabled){border-color:#9ecbc4;background:#f8fdfc}
+.filter-btn.is-active{background:#e8f6f3;border-color:#93cfc6;color:#0f5f59;box-shadow:inset 3px 0 0 #0f766e}
+.filter-btn:disabled{opacity:.52;background:#f5f7fa}
+.filter-btn .count{font-size:11.5px;font-weight:800;background:#edf2f7;color:#52627a;border-radius:999px;padding:2px 8px;min-width:30px;text-align:center;font-variant-numeric:tabular-nums}
+.filter-btn.is-active .count{background:#ccece6;color:#0b5f59}
+.lock-note{font-size:10.5px;font-weight:750;color:#7b8a9f;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.lock-note svg{width:12px;height:12px}
+.grid-legend{display:flex;flex-wrap:wrap;gap:8px 12px;margin-bottom:11px;font-size:11.5px;color:#64748b;font-weight:600}
+.legend-item{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.legend-dot{width:11px;height:11px;border-radius:3px;border:1px solid transparent;flex:none}
+.legend-dot.todo{background:#fff;border-color:#cbd8e6}
+.legend-dot.done{background:#dbeafe;border-color:#93c5fd}
+.legend-dot.ok{background:#dcfce7;border-color:#86efac}
+.legend-dot.bad{background:#fee2e2;border-color:#fca5a5}
+.legend-dot.skip{background:#fef3c7;border-color:#fcd34d}
+.q-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.grid-btn{aspect-ratio:1/1;min-height:32px;border:1px solid #d4e0ec;background:#fff;border-radius:9px;color:#41536c;font-size:12px;font-weight:750;display:grid;place-items:center;padding:0;transition:transform .12s,border-color .12s,background .12s;font-variant-numeric:tabular-nums}
+.grid-btn:hover{border-color:#7db8c9;transform:translateY(-1px)}
+.grid-btn.is-done{background:#e3efff;border-color:#9dc4fa;color:#1d4ed8}
+.grid-btn.is-ok{background:#dcfce7;border-color:#86efac;color:#166534}
+.grid-btn.is-bad{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
+.grid-btn.is-skip{background:#fef3c7;border-color:#fcd34d;color:#92400e}
+.grid-btn.is-current{box-shadow:0 0 0 3px rgba(15,118,110,.28);border-color:#0f766e;font-weight:900;transform:scale(1.04)}
+.grid-btn.is-out{opacity:.34}
+.grid-btn.is-current.is-out{opacity:.78}
+.open-grid-btn{display:none;margin-top:4px}
+
+/* Grid drawer & confirm modal */
+.overlay{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;padding:16px 0 0}
+.drawer-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.5);backdrop-filter:blur(3px)}
+.drawer-panel{position:relative;background:#fff;width:min(580px,100%);max-height:86vh;border-radius:24px 24px 0 0;padding:20px;overflow-y:auto;box-shadow:0 -20px 60px rgba(15,23,42,.2);animation:sheetUp .26s cubic-bezier(.22,.8,.32,1) both}
+@keyframes sheetUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;position:sticky;top:-20px;background:#fff;padding:4px 0 10px;z-index:1}
+.drawer-head h3{margin:0 0 2px;font-size:20px;letter-spacing:-.02em;color:#15243f}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid #dbe5ef;background:#f8fafc;color:#334155;font-size:18px;display:grid;place-items:center;flex:none;transition:background .15s}
+.icon-btn:hover{background:#eef3f8}
+.grid-drawer-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.grid-drawer-grid .grid-btn{min-height:44px;font-size:13px;border-radius:11px}
+.modal-overlay{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:18px}
+.modal-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.54);backdrop-filter:blur(4px)}
+.modal-card{position:relative;width:min(480px,100%);background:#fff;border-radius:24px;padding:26px;box-shadow:0 30px 80px rgba(15,23,42,.28);animation:modalIn .22s cubic-bezier(.22,.8,.32,1) both}
+@keyframes modalIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.modal-icon{width:52px;height:52px;border-radius:16px;background:#eef0ff;color:#4338ca;display:grid;place-items:center;margin-bottom:14px}
+.modal-icon svg{width:26px;height:26px}
+.modal-card h2{margin:0 0 8px;font-size:22px;letter-spacing:-.02em;color:#15243f}
+.modal-card p{margin:0;color:#5d6e86;font-size:14.5px;line-height:1.65}
+.modal-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.modal-stat{background:#f5f8fb;border:1px solid #e3ebf3;border-radius:10px;padding:7px 10px;font-size:12.5px;font-weight:700;color:#45566e}
+.modal-stat strong{color:#15243f}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.modal-actions .btn{flex:1 1 140px}
+
+/* Result */
+.result-hero{padding:32px;overflow:hidden;position:relative;background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(246,251,255,.94))}
+.result-hero::before{content:"";position:absolute;right:-100px;top:-100px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(13,148,136,.12),transparent 66%);pointer-events:none}
+.result-badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;position:relative}
+.result-main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center;position:relative}
+.result-score-wrap{min-width:230px;padding:22px 24px;border-radius:22px;background:linear-gradient(145deg,#0f3d3a,#0f766e);color:#fff;box-shadow:0 18px 40px rgba(15,118,110,.25);text-align:center}
+.result-score-label{display:block;font-size:10.5px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin-bottom:5px}
+.result-score{font-size:58px;font-weight:850;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.result-score .score-denom{font-size:20px;font-weight:700;opacity:.68;letter-spacing:0;margin-left:4px}
+.result-sub{font-size:12.5px;opacity:.82;margin-top:8px;font-weight:600}
+.result-copy h1{font-size:clamp(26px,3vw,38px);letter-spacing:-.03em;line-height:1.15;margin:0 0 10px;color:#12213a}
+.result-copy p{margin:0 0 14px;color:#596b83;font-size:15px;line-height:1.7;max-width:620px}
+.result-rank{display:inline-flex;align-items:center;gap:8px;background:#eef0ff;border:1px solid #cdd1fb;color:#3730a3;border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:800;margin-bottom:16px}
+.result-rank svg{width:17px;height:17px;flex:none}
+.result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.result-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px;position:relative}
+.stat-box{background:#fff;border:1px solid #e0e9f2;border-radius:16px;padding:15px 16px;display:flex;flex-direction:column;gap:2px;box-shadow:0 4px 14px rgba(15,23,42,.03)}
+.stat-box span{font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.07em;color:#7a899e}
+.stat-box strong{font-size:27px;font-weight:850;line-height:1.2;color:#17253f;font-variant-numeric:tabular-nums}
+.stat-box small{font-size:12px;color:#7d8ca0;font-weight:600}
+.stat-box.ok{border-top:3px solid #22a35a}
+.stat-box.bad{border-top:3px solid #dc2626}
+.stat-box.skip{border-top:3px solid #d97706}
+.stat-box.time{border-top:3px solid #4f46e5}
+
+/* Leaderboard */
+.board-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:6px 0 18px}
+.board-head>div{min-width:0}
+.board-head h1{font-size:clamp(28px,3.3vw,42px);letter-spacing:-.03em;line-height:1.1;margin:8px 0 8px;color:#13223b}
+.board-head p{margin:0;color:#5f7088;font-size:14.5px;line-height:1.6;max-width:720px}
+.board-summary{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.summary-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #dbe5ef;border-radius:12px;padding:9px 13px;font-size:13px;font-weight:700;color:#42536a;box-shadow:0 4px 12px rgba(15,23,42,.035)}
+.summary-chip strong{color:#0f5f59;font-size:15px;font-variant-numeric:tabular-nums}
+.board-card{padding:8px 8px 4px;overflow:hidden}
+.table-wrap{overflow-x:auto;border-radius:16px}
+.lb-table{width:100%;border-collapse:separate;border-spacing:0;min-width:820px;font-size:14px}
+.lb-table th{text-align:left;font-size:11.5px;font-weight:850;text-transform:uppercase;letter-spacing:.07em;color:#7b8a9f;padding:13px 14px;background:#f7fafc;border-bottom:1px solid #e6edf5;white-space:nowrap}
+.lb-table th:first-child{border-radius:12px 0 0 12px}
+.lb-table th:last-child{border-radius:0 12px 12px 0}
+.lb-table td{padding:14px;border-bottom:1px solid #edf2f7;color:#2e3f57;vertical-align:middle}
+.lb-table tbody tr:last-child td{border-bottom:none}
+.lb-table tbody tr:hover td{background:#fbfdff}
+.lb-table tr.is-new td{background:#f0fbf8}
+.lb-rank{font-weight:850;font-size:15px;color:#31435d;white-space:nowrap}
+.rank-badge{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#eef3f8;color:#42536a;font-weight:850;font-size:13px;border:1px solid #dce6f0;font-variant-numeric:tabular-nums}
+.rank-badge.rank-1{background:linear-gradient(135deg,#fef3c7,#fde68a);border-color:#f6cc64;color:#854d0e}
+.rank-badge.rank-2{background:linear-gradient(135deg,#f1f5f9,#e2e8f0);border-color:#cbd5e1;color:#475569}
+.rank-badge.rank-3{background:linear-gradient(135deg,#ffedd5,#fed7aa);border-color:#fdba74;color:#9a3412}
+.lb-name{font-weight:750;color:#15243f;word-break:break-word}
+.new-tag{display:inline-block;margin-left:7px;font-size:10px;font-weight:850;letter-spacing:.05em;text-transform:uppercase;color:#0f5f59;background:#d9f3ed;border:1px solid #b4e4da;border-radius:999px;padding:2px 6px;vertical-align:middle}
+.lb-score{font-weight:850;color:#0f5f59;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lb-correct,.lb-time{white-space:nowrap;font-variant-numeric:tabular-nums;color:#4d5f77}
+.lb-date{color:#718096;font-size:13px;white-space:nowrap}
+.lb-empty{padding:52px 24px;text-align:center}
+.lb-empty-icon{width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,#e6f6f2,#eef0ff);display:grid;place-items:center;margin:0 auto 16px;color:#0f766e}
+.lb-empty-icon svg{width:34px;height:34px}
+.lb-empty h2{margin:0 0 8px;font-size:22px;letter-spacing:-.02em;color:#15243f}
+.lb-empty p{margin:0 auto 18px;max-width:430px;color:#687990;font-size:14.5px;line-height:1.65}
+.board-foot{margin:14px 4px 0;font-size:12px;color:#8492a6;line-height:1.55}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:120;background:#17253f;color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:600;box-shadow:0 16px 40px rgba(15,23,42,.3);max-width:min(92vw,480px);text-align:center;animation:toastIn .25s ease both}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+.page-foot{text-align:center;color:#8a98aa;font-size:12px;margin-top:30px;line-height:1.6;padding:0 10px}
+
+@media(min-width:700px){
+  .overlay{align-items:center;padding:20px}
+  .drawer-panel{border-radius:24px;max-height:82vh}
+}
+@media(max-width:1100px){
+  .hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(330px,.9fr);gap:26px}
+  .quiz-layout{grid-template-columns:minmax(0,1fr) 320px;gap:16px}
+  .question-card{padding:24px 22px 22px}
+  .q-stem{font-size:19.5px}
+}
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:24px;padding-top:4px}
+  .hero-copy{padding:0}
+  .name-card{max-width:580px}
+  .quiz-layout{grid-template-columns:1fr}
+  .quiz-side{position:static;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .quiz-side .side-card:nth-child(3){grid-column:1/-1}
+  .q-grid{grid-template-columns:repeat(10,minmax(0,1fr))}
+  .q-stem{font-size:20px}
+  .question-card{min-height:480px}
+}
+@media(max-width:760px){
+  .topbar-inner{padding:10px 14px;gap:9px}
+  .brand-sub{display:none}
+  .brand-logo{width:40px;height:40px;border-radius:12px}
+  .brand-title{font-size:11.5px}
+  .tabs{order:3;width:100%;margin-left:0}
+  .tab-btn{flex:1;padding:9px 8px;font-size:13px}
+  .sound-btn{margin-left:auto;padding:8px;width:40px;height:40px}
+  .sound-label{display:none}
+  .shell{padding:20px 14px 44px}
+  .board-head{margin-top:0}
+  .board-head .btn{width:100%}
+}
+@media(max-width:700px){
+  .table-wrap{overflow:visible}
+  .lb-table{min-width:0;display:block}
+  .lb-table thead{display:none}
+  .lb-table tbody{display:grid;gap:10px;padding:4px}
+  .lb-table tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;padding:14px;border:1px solid #e1eaf2;border-radius:16px;background:#fff;align-items:center}
+  .lb-table td{padding:0;border:none;background:transparent!important}
+  .lb-table td::before{content:attr(data-label);display:block;font-size:10px;font-weight:850;text-transform:uppercase;letter-spacing:.06em;color:#8795a8;margin-bottom:2px}
+  .lb-table td.lb-rank-cell{grid-row:1/4;align-self:start;padding-top:1px}
+  .lb-table td.lb-rank-cell::before{display:none}
+  .lb-table td.lb-name-cell{grid-column:2;grid-row:1}
+  .lb-table td.lb-score-cell{grid-column:3;grid-row:1;text-align:right;align-self:start}
+  .lb-table td.lb-correct-cell{grid-column:2;grid-row:2}
+  .lb-table td.lb-time-cell{grid-column:3;grid-row:2;text-align:right}
+  .lb-table td.lb-date-cell{grid-column:2/4;grid-row:3;padding-top:7px;margin-top:3px;border-top:1px dashed #e8eef5}
+  .lb-table td.lb-name-cell::before,.lb-table td.lb-score-cell::before{display:none}
+  .lb-table tr.is-new{box-shadow:0 0 0 2px rgba(13,148,136,.22)}
+  .lb-table tr.is-new td{background:transparent!important}
+}
+@media(max-width:680px){
+  .mode-panel{padding:22px 18px}
+  .mode-grid{grid-template-columns:1fr}
+  .mode-card{min-height:0;padding:20px}
+  .mode-head h1{font-size:23px}
+  .mode-panel>.btn-ghost{padding-left:0}
+  .result-hero{padding:22px 18px}
+  .result-main{grid-template-columns:1fr;gap:20px}
+  .result-score-wrap{min-width:0;width:100%;padding:20px}
+  .result-score{font-size:52px}
+  .result-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+  .result-actions .btn{flex:1 1 100%}
+  .quiz-topbar{align-items:flex-start}
+  .quiz-actions{width:100%}
+  .quiz-actions .timer{flex:1}
+  .quiz-actions .btn{flex:1}
+  .question-card{padding:20px 16px 18px;border-radius:18px;min-height:0}
+  .q-meta{gap:7px;margin-bottom:14px}
+  .q-source{width:100%;margin-top:-2px}
+  .q-stem{font-size:18.5px;line-height:1.55;margin-bottom:17px}
+  .option{font-size:15px;padding:11px 12px;gap:10px;min-height:56px;align-items:flex-start}
+  .option-key{width:32px;height:32px;border-radius:9px;margin-top:-1px}
+  .option-mark{width:22px;height:22px;margin-top:5px}
+  .options{gap:9px}
+  .q-nav{flex-wrap:wrap;gap:9px}
+  .q-nav .btn{flex:1 1 0;padding-left:10px;padding-right:10px}
+  .nav-hint{order:3;flex-basis:100%;text-align:left;font-size:11.5px}
+  .quiz-side{grid-template-columns:1fr}
+  .quiz-side .side-card:nth-child(3){grid-column:auto}
+  .filter-group{display:flex;overflow-x:auto;gap:8px;padding:1px 1px 4px;scrollbar-width:none}
+  .filter-group::-webkit-scrollbar{display:none}
+  .filter-btn{flex:0 0 auto;min-height:44px;border-radius:999px;padding:9px 12px;gap:7px}
+  .filter-btn.is-active{box-shadow:inset 0 0 0 1px #0f766e}
+  .grid-inline,.grid-legend-inline{display:none}
+  .open-grid-btn{display:inline-flex}
+  .progress-card{padding:11px 13px}
+  .progress-top{font-size:12px}
+  .modal-card{padding:22px 18px}
+  .modal-actions{flex-direction:column-reverse}
+  .modal-actions .btn{width:100%;flex:none}
+}
+@media(max-width:540px){
+  .hero-copy h1{font-size:35px}
+  .hero-lead{font-size:15px}
+  .coverage-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .coverage-title{flex-direction:column;gap:2px}
+  .name-card{padding:22px 18px}
+  .name-card h2{font-size:23px}
+  .board-head h1{font-size:30px}
+  .toast{bottom:16px}
+  .result-score{font-size:48px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5.4L5.6 17.2A2.2 2.2 0 0 0 7.6 20.5h8.8a2.2 2.2 0 0 0 2-3.3L14 8.4V3"/><path d="M7.6 14.6h8.8"/><circle cx="10.7" cy="17" r=".7" fill="currentColor" stroke="none"/><circle cx="13.8" cy="16.1" r=".5" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <div>
+        <div class="brand-title">HÓA 10 · ÔN TẬP</div>
+        <div class="brand-sub">Nguyên tử &amp; Liên kết hóa học · 160 câu trắc nghiệm</div>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Điều hướng chính">
+      <button class="tab-btn is-active" id="tab-play" type="button" role="tab" aria-selected="true" aria-controls="view-play" data-tab="play" tabindex="0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M8 7h8M8 11h6"/></svg>
+        Làm bài
+      </button>
+      <button class="tab-btn" id="tab-board" type="button" role="tab" aria-selected="false" aria-controls="view-board" data-tab="board" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>
+        Bảng xếp hạng <span class="tab-badge" id="board-count-badge">0</span>
+      </button>
+    </nav>
+
+    <button class="sound-btn" id="sound-toggle" type="button" aria-pressed="true" aria-label="Tắt âm thanh" title="Bật/tắt âm thanh">
+      <svg id="sound-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      <svg id="sound-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
+      <span class="sound-label" id="sound-label">Âm thanh: Bật</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="shell" tabindex="-1">
+  <!-- ================= PLAY TAB ================= -->
+  <section id="view-play" class="tab-view" role="tabpanel" aria-labelledby="tab-play">
+    <!-- STEP 1: NAME -->
+    <div id="screen-name" class="screen">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="dot"></span> Đề cương ôn tập Hóa học 10</span>
+          <h1>Ôn trọn <span class="highlight">160 câu</span> trắc nghiệm, tự tin chinh phục kì thi.</h1>
+          <p class="hero-lead">Bộ câu hỏi bám sát 8 trang đề cương: xu hướng tuần hoàn, bảng tuần hoàn, quy tắc octet, liên kết ion và liên kết cộng hóa trị. Luyện tập phản hồi tức thì hoặc thi thử để leo bảng xếp hạng.</p>
+          <div class="hero-chips">
+            <span class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> Phản hồi đúng/sai tức thì</span>
+            <span class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Thi thử tính điểm, đếm thời gian</span>
+            <span class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/></svg> Bảng xếp hạng trên thiết bị</span>
+          </div>
+          <div class="coverage-card" aria-label="Phân bổ 160 câu theo bài">
+            <div class="coverage-title"><span>Phạm vi 160 câu · 8 trang đề cương</span><span>Phân bổ theo bài</span></div>
+            <div class="coverage-list">
+              <div class="coverage-item"><b>24</b><span> Bài 6 · Xu hướng tuần hoàn</span></div>
+              <div class="coverage-item"><b>19</b><span> Bài 7 · Oxide &amp; hydroxide</span></div>
+              <div class="coverage-item"><b>16</b><span> Bài 8 · Bảng tuần hoàn</span></div>
+              <div class="coverage-item"><b>27</b><span> Bài 10 · Quy tắc octet</span></div>
+              <div class="coverage-item"><b>41</b><span> Bài 11 · Liên kết ion</span></div>
+              <div class="coverage-item"><b>33</b><span> Bài 12 · Liên kết cộng hóa trị</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card name-card">
+          <div class="step-row">
+            <span class="step-pill">Bước 1 / 3</span>
+            <span class="step-hint">Bắt đầu lượt mới</span>
+          </div>
+          <h2>Nhập tên người làm bài</h2>
+          <p>Mỗi lượt làm bài đều cần nhập tên. Ở chế độ Thi thử, tên này sẽ được ghi nhận trên bảng xếp hạng.</p>
+          <form id="name-form" novalidate autocomplete="off">
+            <label class="field-label" for="player-name">Tên hiển thị</label>
+            <input class="text-input" id="player-name" name="player-name" type="text" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Ví dụ: Minh Anh" aria-describedby="name-error name-hint" aria-invalid="false">
+            <div class="field-error" id="name-error" role="alert" hidden></div>
+            <div class="field-hint" id="name-hint">Tối đa 24 ký tự. Không cần đăng nhập, dữ liệu lưu ngay trên trình duyệt này.</div>
+            <button type="submit" class="btn btn-primary btn-block">Tiếp tục chọn chế độ <span aria-hidden="true">→</span></button>
+          </form>
+          <button type="button" class="link-btn" id="name-view-board">Xem bảng xếp hạng trước</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: MODE -->
+    <div id="screen-mode" class="screen" hidden>
+      <div class="mode-wrap">
+        <div class="card mode-panel">
+          <div class="step-row">
+            <span class="step-pill">Bước 2 / 3</span>
+            <button type="button" class="step-link" id="btn-change-name">Đổi tên</button>
+          </div>
+          <div class="mode-head">
+            <div class="avatar" id="mode-avatar" aria-hidden="true">?</div>
+            <div>
+              <div class="muted-small">Người làm bài</div>
+              <h1 id="mode-greeting">Xin chào!</h1>
+            </div>
+          </div>
+          <p class="mode-lead">Chọn hình thức làm bài. Cả hai chế độ đều gồm đủ <strong>160 câu</strong>, dùng chung bộ câu hỏi và <strong>không giới hạn thời gian cứng</strong> — thời gian chỉ đếm tăng dần để xếp hạng.</p>
+
+          <div class="mode-grid">
+            <button type="button" class="mode-card practice" id="mode-practice">
+              <span class="mode-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="m8.5 11 2 2 4-4"/></svg>
+              </span>
+              <span class="mode-kicker">Không tính bảng xếp hạng</span>
+              <strong>Luyện tập</strong>
+              <span class="mode-desc">Chọn đáp án nào sẽ biết đúng/sai ngay lập tức. Bộ lọc “Câu làm sai” và “Chưa làm” hoạt động ngay trong lúc làm bài.</span>
+              <span class="mode-meta">Phản hồi tức thì · Xem lại đầy đủ · Không lưu BXH</span>
+              <span class="mode-cta">Bắt đầu luyện tập <span aria-hidden="true">→</span></span>
+            </button>
+
+            <button type="button" class="mode-card exam" id="mode-exam">
+              <span class="mode-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6M12 2v3"/></svg>
+              </span>
+              <span class="mode-kicker">Tính điểm · Ghi bảng xếp hạng</span>
+              <strong>Thi thử tính điểm BXH</strong>
+              <span class="mode-desc">Làm đủ 160 câu, đáp án được ẩn đến khi nộp. Điểm tính theo thang 10; thời gian hoàn thành càng ngắn càng có lợi khi bằng điểm.</span>
+              <span class="mode-meta">Thang điểm 10 · Đếm thời gian · Lưu kết quả cục bộ</span>
+              <span class="mode-cta">Bắt đầu thi thử <span aria-hidden="true">→</span></span>
+            </button>
+          </div>
+
+          <button type="button" class="btn btn-ghost" id="mode-back"><span aria-hidden="true">←</span> Quay lại nhập tên</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: QUIZ / REVIEW -->
+    <div id="screen-quiz" class="screen" hidden>
+      <div class="quiz-topbar">
+        <div class="quiz-context">
+          <span class="pill" id="quiz-mode-badge">Luyện tập</span>
+          <span class="quiz-player" id="quiz-player"></span>
+        </div>
+        <div class="quiz-actions">
+          <div class="timer" title="Thời gian làm bài">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span class="timer-label">Thời gian</span>
+            <strong id="timer-display" role="timer" aria-label="Thời gian đã làm">00:00</strong>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-submit-top">Nộp bài</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-back-result" hidden><span aria-hidden="true">←</span> Quay lại kết quả</button>
+        </div>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-top">
+          <span id="progress-label">Đã làm 0 / 160 câu</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track" id="progressbar" role="progressbar" aria-label="Tiến độ làm bài" aria-valuemin="0" aria-valuemax="160" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <section class="card question-card" id="question-card" tabindex="-1" aria-label="Nội dung câu hỏi">
+          <div id="question-content">
+            <div class="q-meta">
+              <span class="pill pill-topic" id="q-topic"></span>
+              <span class="q-pos" id="q-pos"></span>
+              <span class="q-meta-spacer"></span>
+              <span class="q-review-badge" id="q-review-badge" hidden>Đang xem lại</span>
+              <span class="q-source" id="q-source"></span>
+            </div>
+            <h2 class="q-stem" id="q-stem"></h2>
+            <div class="options" id="q-options" aria-labelledby="q-stem"></div>
+            <div class="feedback" id="q-feedback" tabindex="-1" aria-live="polite" hidden>
+              <div class="feedback-icon" id="feedback-icon" aria-hidden="true"></div>
+              <div>
+                <strong id="feedback-title"></strong>
+                <div class="feedback-text" id="feedback-text"></div>
+                <div class="source-note" id="source-note" hidden></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-empty" id="filter-empty" hidden>
+            <div class="filter-empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+            </div>
+            <h3>Không có câu nào trong mục này</h3>
+            <p id="filter-empty-text">Hiện chưa có câu hỏi nào phù hợp với bộ lọc đã chọn.</p>
+            <button type="button" class="btn btn-primary" id="btn-empty-all">Xem tất cả câu hỏi</button>
+          </div>
+
+          <div class="q-nav" id="q-nav">
+            <button type="button" class="btn btn-secondary" id="btn-prev"><span aria-hidden="true">←</span> Câu trước</button>
+            <span class="nav-hint" id="nav-hint">Phím tắt: A–D hoặc 1–4 để chọn · Enter để tiếp tục</span>
+            <button type="button" class="btn btn-primary" id="btn-next">Câu tiếp <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <aside class="quiz-side" aria-label="Thông tin và điều hướng bài làm">
+          <section class="side-card card">
+            <div class="side-head">
+              <h3>Tiến độ</h3>
+              <span class="pill pill-soft" id="side-mode-label">Luyện tập</span>
+            </div>
+            <div class="stat-row">
+              <div><span class="stat-num" id="side-answered">0</span><span class="stat-label">Đã làm</span></div>
+              <div><span class="stat-num" id="side-correct">0</span><span class="stat-label">Đúng</span></div>
+              <div><span class="stat-num" id="side-wrong">0</span><span class="stat-label">Sai</span></div>
+            </div>
+            <p class="side-note" id="side-note">Chọn đáp án để nhận phản hồi ngay. Bộ lọc cập nhật liên tục.</p>
+          </section>
+
+          <section class="side-card card">
+            <div class="side-head">
+              <h3>Bộ lọc câu hỏi</h3>
+              <span class="lock-note" id="filter-lock" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                Khóa khi đang thi
+              </span>
+            </div>
+            <div class="filter-group" id="filter-group" role="group" aria-label="Lọc câu hỏi">
+              <button type="button" class="filter-btn is-active" data-filter="all">Tất cả <span class="count" id="count-all">160</span></button>
+              <button type="button" class="filter-btn" data-filter="wrong">Câu làm sai <span class="count" id="count-wrong">0</span></button>
+              <button type="button" class="filter-btn" data-filter="unanswered">Chưa làm <span class="count" id="count-unanswered">160</span></button>
+            </div>
+            <p class="side-note" id="filter-note">Dùng bộ lọc để tập trung vào câu làm sai hoặc câu chưa làm.</p>
+          </section>
+
+          <section class="side-card card">
+            <div class="side-head">
+              <h3>Bảng câu hỏi</h3>
+              <span class="stat-label" id="grid-summary">Đã làm 0/160</span>
+            </div>
+            <div class="grid-legend grid-legend-inline" id="grid-legend"></div>
+            <div class="q-grid grid-inline" id="q-grid" aria-label="Danh sách 160 câu hỏi"></div>
+            <button type="button" class="btn btn-secondary btn-block open-grid-btn" id="open-grid-btn">Mở bảng câu hỏi (160)</button>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="screen-result" class="screen" hidden>
+      <div class="card result-hero">
+        <div class="result-badge-row">
+          <span class="pill" id="result-mode-pill">Thi thử tính điểm BXH</span>
+          <span class="pill" id="result-save-pill">Đã lưu vào bảng xếp hạng</span>
+        </div>
+        <div class="result-main">
+          <div class="result-score-wrap">
+            <span class="result-score-label" id="result-score-label">Điểm thi thử</span>
+            <div class="result-score"><span id="result-score-value">0.00</span><span class="score-denom">/10</span></div>
+            <div class="result-sub" id="result-score-sub">0/160 câu đúng</div>
+          </div>
+          <div class="result-copy">
+            <h1 id="result-title">Hoàn thành bài thi thử!</h1>
+            <p id="result-message"></p>
+            <div class="result-rank" id="result-rank" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>
+              <span id="result-rank-text"></span>
+            </div>
+            <div class="result-actions">
+              <button type="button" class="btn btn-primary" id="btn-review">Xem lại bài làm</button>
+              <button type="button" class="btn btn-accent" id="btn-result-board" hidden>Xem bảng xếp hạng</button>
+              <button type="button" class="btn btn-secondary" id="btn-retry">Làm lượt mới</button>
+            </div>
+          </div>
+        </div>
+        <div class="result-stats">
+          <div class="stat-box ok"><span>Đúng</span><strong id="res-correct">0</strong><small id="res-correct-pct">0% tỉ lệ đúng</small></div>
+          <div class="stat-box bad"><span>Sai</span><strong id="res-wrong">0</strong><small id="res-wrong-pct">0% tổng số câu</small></div>
+          <div class="stat-box skip"><span>Chưa làm</span><strong id="res-unanswered">0</strong><small id="res-unanswered-pct">câu bỏ trống</small></div>
+          <div class="stat-box time"><span>Thời gian</span><strong id="res-time">00:00</strong><small id="res-time-sub">thời gian hoàn thành</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LEADERBOARD TAB ================= -->
+  <section id="view-board" class="tab-view" role="tabpanel" aria-labelledby="tab-board" hidden>
+    <div class="board-head">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Chỉ tính chế độ Thi thử</span>
+        <h1>Bảng xếp hạng</h1>
+        <p>Điểm cao nhất đứng trước; nếu bằng điểm, thời gian hoàn thành ngắn hơn sẽ xếp trên. Mỗi lượt nộp bài được lưu thành một dòng riêng trên trình duyệt này.</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="board-cta">Bắt đầu lượt mới</button>
+    </div>
+
+    <div class="board-summary" id="board-summary" hidden>
+      <span class="summary-chip">Tổng lượt thi: <strong id="summary-total">0</strong></span>
+      <span class="summary-chip">Điểm cao nhất: <strong id="summary-best">0.00</strong>/10</span>
+    </div>
+
+    <div class="card board-card">
+      <div class="table-wrap" id="lb-table-wrap" hidden>
+        <table class="lb-table" aria-label="Bảng xếp hạng thi thử">
+          <thead>
+            <tr>
+              <th scope="col">Hạng</th>
+              <th scope="col">Người làm</th>
+              <th scope="col">Điểm</th>
+              <th scope="col">Số câu đúng</th>
+              <th scope="col">Thời gian</th>
+              <th scope="col">Ngày giờ</th>
+            </tr>
+          </thead>
+          <tbody id="lb-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="lb-empty" id="lb-empty">
+        <div class="lb-empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>
+        </div>
+        <h2>Chưa có lượt thi nào</h2>
+        <p>Hoàn thành một lượt <strong>Thi thử tính điểm BXH</strong> để tên của bạn xuất hiện tại đây. Kết quả luyện tập sẽ không được ghi vào bảng xếp hạng.</p>
+        <button type="button" class="btn btn-primary" id="empty-cta">Bắt đầu làm bài</button>
+      </div>
+    </div>
+    <p class="board-foot">Dữ liệu bảng xếp hạng được lưu cục bộ bằng <code>localStorage</code> trên chính trình duyệt và thiết bị này.</p>
+  </section>
+
+  <p class="page-foot">Hóa học 10 · 160 câu trắc nghiệm · Học tập hiệu quả mỗi ngày</p>
+</main>
+
+<!-- Grid drawer (mobile) -->
+<div class="overlay" id="grid-drawer" hidden>
+  <div class="drawer-backdrop" data-close="grid-drawer"></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="grid-drawer-title">
+    <div class="drawer-head">
+      <div>
+        <h3 id="grid-drawer-title">Bảng câu hỏi</h3>
+        <span class="stat-label" id="grid-drawer-summary">Đã làm 0/160</span>
+      </div>
+      <button type="button" class="icon-btn" id="close-grid-btn" aria-label="Đóng bảng câu hỏi">✕</button>
+    </div>
+    <div class="grid-legend" id="grid-drawer-legend"></div>
+    <div class="q-grid grid-drawer-grid" id="q-grid-drawer" aria-label="Danh sách 160 câu hỏi"></div>
+  </div>
+</div>
+
+<!-- Confirm submit modal -->
+<div class="overlay modal-overlay" id="confirm-modal" hidden>
+  <div class="modal-backdrop" data-confirm-cancel></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <div class="modal-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V7a3 3 0 0 1 6 0v4"/><rect x="5" y="11" width="14" height="10" rx="2"/><path d="m9.5 16 1.8 1.8 3.4-3.6"/></svg>
+    </div>
+    <h2 id="confirm-title">Nộp bài thi thử?</h2>
+    <p id="confirm-message"></p>
+    <div class="modal-stats" id="confirm-stats"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" id="confirm-cancel">Làm tiếp</button>
+      <button type="button" class="btn btn-primary" id="confirm-ok">Nộp bài &amp; tính điểm</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+"use strict";
+const RAW_QUESTIONS = [
+  { n: 1, q: "Trong một chu kì, từ trái sang phải thì điện tích hạt nhân:", o: ["tăng dần.", "giảm dần.", "không thay đổi.", "biến đổi không theo quy luật."], a: ["A"] },
+  { n: 2, q: "Trong một chu kì, từ trái sang phải thì số lớp electron:", o: ["tăng dần.", "giảm dần.", "không thay đổi.", "biến đổi không theo quy luật."], a: ["C"] },
+  { n: 3, q: "Trong một nhóm, từ trên xuống dưới thì số lớp electron:", o: ["tăng dần.", "giảm dần.", "không thay đổi.", "biến đổi không theo quy luật."], a: ["A"] },
+  { n: 4, q: "Trong một chu kì, theo chiều từ trái sang phải, bán kính nguyên tử của các nguyên tố thuộc nhóm A:", o: ["tăng dần.", "giảm dần.", "không thay đổi.", "biến đổi không theo quy luật."], a: ["B"] },
+  { n: 5, q: "Trong một nhóm, theo chiều từ trên xuống dưới, bán kính nguyên tử của các nguyên tố thuộc nhóm A:", o: ["tăng dần.", "giảm dần.", "không thay đổi.", "biến đổi không theo quy luật."], a: ["A"] },
+  { n: 6, q: "Độ âm điện đặc trưng cho khả năng:", o: ["hút electron của nguyên tử trong phân tử.", "nhường electron của nguyên tử này cho nguyên tử khác.", "tham gia phản ứng mạnh hay yếu.", "nhường proton của nguyên tử này cho nguyên tử khác."], a: ["A"] },
+  { n: 7, q: "Trong một chu kì, theo chiều tăng của điện tích hạt nhân, độ âm điện thường:", o: ["giảm xuống.", "tăng lên.", "biến đổi không theo quy luật.", "không thay đổi."], a: ["B"] },
+  { n: 8, q: "Trong cùng một nhóm A, theo chiều tăng của điện tích hạt nhân, độ âm điện thường:", o: ["giảm xuống.", "tăng lên.", "biến đổi không theo quy luật.", "không thay đổi."], a: ["A"] },
+  { n: 9, q: "Trong mỗi chu kì, theo chiều tăng của điện tích hạt nhân, tính kim loại của các nguyên tố:", o: ["giảm dần.", "tăng dần.", "không thay đổi.", "biến đổi không theo quy luật."], a: ["A"] },
+  { n: 10, q: "Trong cùng một nhóm A, theo chiều tăng của điện tích hạt nhân, tính phi kim của các nguyên tố:", o: ["giảm dần.", "tăng dần.", "biến đổi không theo quy luật.", "không thay đổi."], a: ["A"] },
+  { n: 11, q: "Cho các nguyên tố ⁸O, ⁹F, ¹⁴Si, ¹⁶S. Nguyên tố có tính phi kim lớn nhất là:", o: ["O.", "F.", "S.", "Si."], a: ["B"] },
+  { n: 12, q: "Bán kính nguyên tử của các nguyên tố ³Li, ⁸O, ⁹F, ¹⁰Ne được xếp theo thứ tự tăng dần từ trái sang phải là:", o: ["Li, O, F, Ne.", "Ne, Li, O, F.", "Ne, F, O, Li.", "O, F, Ne, Li."], a: ["C"] },
+  { n: 13, q: "Trong cùng một nhóm A, theo chiều tăng của điện tích hạt nhân, những yếu tố tăng dần là:", o: ["bán kính nguyên tử và tính phi kim.", "độ âm điện và tính phi kim.", "bán kính nguyên tử và tính kim loại.", "độ âm điện và tính kim loại."], a: ["C"] },
+  { n: 14, q: "Trong cùng một nhóm A, theo chiều tăng của điện tích hạt nhân thì:", o: ["bán kính nguyên tử tăng lên, tính phi kim giảm xuống.", "bán kính nguyên tử và tính phi kim tăng lên.", "bán kính nguyên tử giảm xuống, tính phi kim tăng lên.", "bán kính nguyên tử và tính phi kim giảm xuống."], a: ["A"] },
+  { n: 15, q: "Trong một chu kì, theo chiều tăng của điện tích hạt nhân nguyên tử:", o: ["bán kính nguyên tử và độ âm điện đều giảm.", "bán kính nguyên tử và độ âm điện đều tăng.", "bán kính nguyên tử tăng, độ âm điện giảm.", "bán kính nguyên tử giảm, độ âm điện tăng."], a: ["D"] },
+  { n: 16, q: "Trong một nhóm A (trừ nhóm VIIIA), theo chiều tăng của điện tích hạt nhân nguyên tử thì:", o: ["tính kim loại tăng dần, độ âm điện tăng dần.", "tính phi kim giảm dần, bán kính nguyên tử tăng dần.", "độ âm điện giảm dần, tính phi kim tăng dần.", "tính kim loại tăng dần, bán kính nguyên tử giảm dần."], a: ["B"] },
+  { n: 17, q: "Công thức oxide cao nhất của nguyên tố R (Z = 17) là:", o: ["R₂O.", "R₂O₃.", "R₂O₅.", "R₂O₇."], a: ["D"] },
+  { n: 18, q: "X là nguyên tố nhóm IIIA. Công thức oxide ứng với hóa trị cao nhất của X là:", o: ["XO.", "XO₂.", "X₂O.", "X₂O₃."], a: ["D"] },
+  { n: 19, q: "Cho X, Y, Z, T là các nguyên tố khác nhau trong số bốn nguyên tố ¹¹Na, ¹²Mg, ¹³Al, ¹⁹K; bán kính nguyên tử (nm) lần lượt: X 0,125; Y 0,203; Z 0,136; T 0,157. Nhận xét đúng:", o: ["X là Na, Z là Al.", "Z là Al, T là Mg.", "X là Na, Y là K.", "Y là K, T là Na."], a: ["D"] },
+  { n: 20, q: "Dãy các ion nào sau đây có bán kính tăng dần?", o: ["S²⁻ < Cl⁻ < K⁺ < Ca²⁺.", "K⁺ < Ca²⁺ < S²⁻ < Cl⁻.", "Cl⁻ < S²⁻ < Ca²⁺ < K⁺.", "Ca²⁺ < K⁺ < Cl⁻ < S²⁻."], a: ["D"] },
+  { n: 21, q: "Dãy các ion nào sau đây có bán kính tăng dần?", o: ["S²⁻ < Cl⁻ < K⁺ < Ca²⁺.", "K⁺ < Ca²⁺ < S²⁻ < Cl⁻.", "Cl⁻ < S²⁻ < Ca²⁺ < K⁺.", "Ca²⁺ < K⁺ < Cl⁻ < S²⁻."], a: ["D"], note: "Câu 21 trùng nguyên văn câu 20 trong đề gốc." },
+  { n: 22, q: "Các ion S²⁻, Cl⁻, K⁺, Ca²⁺ đều có cấu hình electron chung là 3s²3p⁶. Hãy sắp xếp theo thứ tự bán kính ion giảm dần:", o: ["S²⁻ > Cl⁻ > K⁺ > Ca²⁺.", "K⁺ > Ca²⁺ > S²⁻ > Cl⁻.", "Ca²⁺ > K⁺ > Cl⁻ > S²⁻.", "S²⁻ > K⁺ > Cl⁻ > Ca²⁺."], a: ["A"] },
+  { n: 23, q: "Lưu huỳnh (S) thuộc nhóm VIA. Công thức của sulfuric acid (tương ứng với oxide cao nhất của S) là:", o: ["H₂S.", "SO₃.", "H₂SO₃.", "H₂SO₄."], a: ["D"] },
+  { n: 24, q: "Cho các oxide sau: Na₂O, Al₂O₃, SiO₂. Thứ tự giảm dần tính base là:", o: ["Na₂O > Al₂O₃ > MgO > SiO₂.", "Al₂O₃ > SiO₂ > MgO > Na₂O.", "Na₂O > MgO > Al₂O₃ > SiO₂.", "MgO > Na₂O > Al₂O₃ > SiO₂."], a: ["C"], note: "Dòng liệt kê oxide trong đề gốc thiếu MgO, nhưng cả bốn phương án đều có MgO; đáp án đúng theo chiều giảm tính base là C." },
+  { n: 25, q: "Lưu huỳnh (S) thuộc nhóm VIA. Công thức của sulfuric acid (tương ứng với oxide cao nhất của S) là:", o: ["H₂S.", "SO₃.", "H₂SO₃.", "H₂SO₄."], a: ["D"], note: "Câu 25 trùng nguyên văn câu 23 trong đề gốc." },
+  { n: 26, q: "Công thức oxide cao nhất của nguyên tố R (Z = 17) là:", o: ["R₂O.", "R₂O₃.", "R₂O₅.", "R₂O₇."], a: ["D"], note: "Câu 26 trùng nội dung câu 17 trong đề gốc." },
+  { n: 27, q: "Nguyên tố X ở chu kì 3, nhóm IIA. Cấu hình electron của nguyên tử X là:", o: ["1s²2s²2p⁶.", "1s²2s²2p⁶3s²3p¹.", "1s²2s²2p⁶3s³.", "1s²2s²2p⁶3s²."], a: ["D"] },
+  { n: 28, q: "Nguyên tố X thuộc chu kì 3, nhóm IIA. Nguyên tử của X có cấu hình electron là:", o: ["1s²2s²2p⁶3s¹.", "1s²2s²2p⁶.", "1s²2s²2p⁵3s⁴.", "1s²2s²2p⁶3s²."], a: ["D"] },
+  { n: 29, q: "Nguyên tử X có Z = 15. Trong bảng tuần hoàn, nguyên tố X thuộc chu kì:", o: ["4.", "2.", "5.", "3."], a: ["D"] },
+  { n: 30, q: "Nguyên tố X thuộc chu kì 3, nhóm IIIA. Cấu hình electron của nguyên tử X là:", o: ["1s²2s²2p⁶3s¹.", "1s²2s²2p⁶.", "1s²2s²2p⁵.", "1s²2s²2p⁶3s²3p¹."], a: ["D"] },
+  { n: 31, q: "Nguyên tố X thuộc chu kì 2, nhóm IVA. Cấu hình electron của nguyên tử X là:", o: ["1s²2s²2p².", "1s²2s²2p⁶.", "1s²2s²2p⁵.", "1s²2s²2p⁶3s²3p¹."], a: ["A"] },
+  { n: 32, q: "Nguyên tố X có số hiệu nguyên tử là 8. Cấu hình electron của X là:", o: ["1s²2s²2p³.", "1s²2s¹2p⁵.", "1s¹2s²2p⁵.", "1s²2s²2p⁴."], a: ["D"] },
+  { n: 33, q: "Nguyên tố X có Z = 8. X thuộc chu kì:", o: ["1.", "2.", "3.", "4."], a: ["B"] },
+  { n: 34, q: "Nguyên tố X có Z = 8. X thuộc nhóm:", o: ["VIIIB.", "VIB.", "VIIA.", "VIA."], a: ["D"] },
+  { n: 35, q: "Nguyên tố X ở chu kì 3, nhóm VA. Cấu hình electron của X là:", o: ["1s²2s²2p⁶.", "1s²2s²2p⁶3s²3p³.", "1s²2s²2p⁶3s³.", "1s²2s²2p⁶3s²."], a: ["B"] },
+  { n: 36, q: "Cấu hình electron nguyên tử iron (Fe): [Ar]3d⁶4s². Iron ở:", o: ["ô 26, chu kì 4, nhóm VIIIA.", "ô 26, chu kì 4, nhóm VIIIB.", "ô 26, chu kì 4, nhóm IIA.", "ô 26, chu kì 4, nhóm IIB."], a: ["B"] },
+  { n: 37, q: "Nguyên tử X có Z = 7. Trong bảng tuần hoàn, X thuộc chu kì:", o: ["4.", "2.", "5.", "3."], a: ["B"] },
+  { n: 38, q: "Nguyên tử X có cấu hình electron 1s²2s²2p⁶3s²3p¹. Số electron lớp ngoài cùng của X là:", o: ["3.", "2.", "6.", "5."], a: ["A"], note: "Cấu hình 3s²3p¹ có 3 electron lớp ngoài cùng nên đáp án đúng là A." },
+  { n: 39, q: "Nguyên tử X có cấu hình electron 1s²2s²2p⁶3s²3p⁵. X thuộc chu kì:", o: ["1.", "2.", "3.", "4."], a: ["C"] },
+  { n: 40, q: "Nguyên tố R thuộc nhóm IIIA. Công thức oxide cao nhất của R là:", o: ["R₂O.", "R₂O₃.", "R₂O₇.", "RO₃."], a: ["B"] },
+  { n: 41, q: "Nguyên tố R thuộc chu kì 3, nhóm VIIA. Công thức oxide cao nhất của R là:", o: ["R₂O.", "R₂O₃.", "R₂O₇.", "RO₃."], a: ["C"] },
+  { n: 42, q: "Nguyên tố R thuộc nhóm VA. Công thức hợp chất khí với H của R là:", o: ["RH.", "RH₂.", "RH₃.", "RH₄."], a: ["C"] },
+  { n: 43, q: "Nguyên tố R thuộc nhóm VIA. Công thức hợp chất khí với H của R là:", o: ["RH.", "RH₂.", "RH₃.", "RH₄."], a: ["B"] },
+  { n: 44, q: "Oxide cao nhất của R có dạng R₂O₅. Hợp chất khí với hydrogen của R có dạng:", o: ["RH.", "RH₂.", "RH₃.", "RH₄."], a: ["C"] },
+  { n: 45, q: "Oxide cao nhất của R có dạng RO₃. Hợp chất khí với hydrogen của R có dạng:", o: ["RH.", "RH₂.", "RH₃.", "RH₄."], a: ["B"] },
+  { n: 46, q: "Hợp chất khí với H của R có dạng RH₄. Công thức oxide cao nhất của R có dạng:", o: ["R₂O.", "RO₂.", "R₂O₃.", "R₂O₇."], a: ["B"] },
+  { n: 47, q: "Nguyên tố nào sau đây có công thức oxide cao nhất ứng với R₂O₃?", o: ["Mg.", "Al.", "Si.", "P."], a: ["B"] },
+  { n: 48, q: "Nguyên tố X thuộc nhóm IIA. Công thức hydroxide của X có dạng:", o: ["XOH.", "X(OH)₂.", "X(OH)₃.", "X(OH)₄."], a: ["B"] },
+  { n: 49, q: "Nguyên tố X thuộc nhóm VA. Công thức hydroxide của X có dạng:", o: ["HXO.", "HXO₃.", "H₂XO₄.", "H₃XO₄."], a: ["D"] },
+  { n: 50, q: "Cho cấu hình electron: X (1s²2s²2p⁶3s¹); Y (1s²2s²2p⁶3s²); Z (1s²2s²2p⁶3s²3p¹). Dãy các nguyên tố xếp theo chiều tăng dần tính kim loại từ trái sang phải là:", o: ["Z, Y, X.", "X, Y, Z.", "Y, Z, X.", "Z, X, Y."], a: ["A"] },
+  { n: 51, q: "Nguyên tố X thuộc nhóm IA, Z thuộc nhóm VIIA. Cấu hình electron lớp ngoài cùng của X, Z lần lượt là:", o: ["ns¹ và ns²np⁵.", "ns¹ và ns²np⁷.", "ns¹ và ns²np⁶.", "ns² và ns²np⁵."], a: ["A"] },
+  { n: 52, q: "Dãy nào sau đây được xếp theo thứ tự tăng dần tính base?", o: ["K₂O, Al₂O₃; MgO; CaO.", "Al₂O₃; MgO; CaO; K₂O.", "MgO; CaO; Al₂O₃; K₂O.", "CaO; Al₂O₃; K₂O; MgO."], a: ["B"] },
+  { n: 53, q: "Anion X²⁻ có cấu hình electron [Ne]3s²3p⁶. Nguyên tố X có tính chất nào sau đây?", o: ["Kim loại.", "Phi kim.", "Trơ của khí hiếm.", "Lưỡng tính."], a: ["B"] },
+  { n: 54, q: "Các nguyên tố X, Y, Z có cấu hình electron lần lượt: [He]2s²2p⁵; [Ar]3d¹⁰4s²4p⁵; [Ne]3s²3p⁵. Dãy xếp theo thứ tự tăng dần tính phi kim là:", o: ["X, Y, Z.", "Y, Z, X.", "X, Z, Y.", "Y, Z, X."], a: ["B", "D"], note: "Đề gốc in trùng phương án B và D (cùng là Y, Z, X); cả B và D đều được chấp nhận." },
+  { n: 55, q: "Dãy các nguyên tố sắp xếp theo chiều tăng dần tính phi kim từ trái sang phải là:", o: ["P, N, F, O.", "N, P, F, O.", "P, N, O, F.", "N, P, O, F."], a: ["C"] },
+  { n: 56, q: "Cation R²⁺ có cấu hình electron phân lớp ngoài cùng là 2p⁶. Công thức oxide ứng với hóa trị cao nhất, hydroxide tương ứng của R và tính acid–base là:", o: ["R₂O₃, R(OH)₃ (đều lưỡng tính).", "RO₃ (acidic oxide), H₂RO₄ (acid).", "RO₂ (acidic oxide), H₂RO₃ (acid).", "RO (basic oxide), R(OH)₂ (base)."], a: ["D"] },
+  { n: 57, q: "Cho cấu hình electron: X (1s²2s²2p⁶3s¹); Y (1s²2s²2p⁶3s²); Z (1s²2s²2p⁶3s²3p¹). Chiều tăng dần tính kim loại là:", o: ["Z, Y, X.", "X, Y, Z.", "Y, Z, X.", "Z, X, Y."], a: ["A"], note: "Câu 57 trùng nội dung câu 50 trong đề gốc." },
+  { n: 58, q: "Cho các nguyên tố ¹³Al, ⁶C, ¹⁶S, ¹¹Na, ¹²Mg. Chiều giảm tính base và tăng tính acid của các oxide là:", o: ["Na₂O, MgO, CO₂, Al₂O₃, SO₂.", "MgO, Na₂O, Al₂O₃, CO₂, SO₂.", "Na₂O, MgO, Al₂O₃, CO₂, SO₂.", "SO₂, CO₂, Al₂O₃, MgO, Na₂O."], a: ["C"] },
+  { n: 59, q: "Nguyên tố X thuộc nhóm IIA, Z thuộc nhóm VIA. Cấu hình electron lớp ngoài cùng của X, Z lần lượt là:", o: ["ns¹ và ns²np⁵.", "ns¹ và ns²np³.", "ns¹ và ns²np⁴.", "ns² và ns²np⁴."], a: ["D"] },
+  { n: 60, q: "Quy tắc octet phát biểu rằng nguyên tử các nguyên tố có xu hướng tạo thành lớp vỏ ngoài cùng có:", o: ["2 electron.", "4 electron.", "6 electron.", "8 electron."], a: ["D"] },
+  { n: 61, q: "Khí hiếm nào sau đây không tuân theo quy tắc octet (có 2 electron lớp ngoài cùng)?", o: ["Helium (He).", "Neon (Ne).", "Argon (Ar).", "Krypton (Kr)."], a: ["A"] },
+  { n: 62, q: "Các nguyên tử khí hiếm thường bền vững vì chúng có:", o: ["Số proton trong hạt nhân lớn.", "Cấu hình electron lớp ngoài cùng bão hòa (ns²np⁶ hoặc 1s²).", "Khối lượng nguyên tử rất nhỏ.", "Khả năng nhường electron rất mạnh."], a: ["B"] },
+  { n: 63, q: "Trong các hợp chất ion, các nguyên tử thường có xu hướng:", o: ["Góp chung electron.", "Nhường hoặc nhận electron để đạt cấu hình electron bền vững.", "Luôn luôn nhường electron.", "Luôn luôn nhận electron."], a: ["B"] },
+  { n: 64, q: "Liên kết cộng hóa trị được hình thành giữa các nguyên tử thông qua việc:", o: ["Nhường electron.", "Nhận electron.", "Góp chung electron.", "Trao đổi electron."], a: ["C"] },
+  { n: 65, q: "Để đạt cấu hình electron bền vững của khí hiếm, nguyên tử Chlorine (Z = 17) có xu hướng:", o: ["Nhường 1 electron.", "Nhận 1 electron.", "Nhường 7 electron.", "Góp chung 2 electron."], a: ["B"] },
+  { n: 66, q: "Nguyên tử của nguyên tố nào sau đây có xu hướng nhường 2 electron để đạt cấu hình octet?", o: ["Na (Z = 11).", "Mg (Z = 12).", "Al (Z = 13).", "F (Z = 9)."], a: ["B"] },
+  { n: 67, q: "Quy tắc octet chủ yếu áp dụng cho các nguyên tố thuộc nhóm nào sau đây?", o: ["Nhóm kim loại chuyển tiếp.", "Nhóm nguyên tố chính (s và p).", "Nhóm lanthanoid.", "Nhóm actinoid."], a: ["B"] },
+  { n: 68, q: "Liên kết hóa học trong phân tử N₂ được hình thành bằng cách:", o: ["Góp chung 3 cặp electron.", "Góp chung 1 cặp electron.", "Nhường 3 electron.", "Nhận 3 electron."], a: ["A"] },
+  { n: 69, q: "Số electron lớp ngoài cùng của các nguyên tử khí hiếm (trừ He) là:", o: ["2.", "4.", "6.", "8."], a: ["D"] },
+  { n: 70, q: "Ion nào sau đây có cấu hình electron của khí hiếm Neon (Ne)?", o: ["K⁺.", "Na⁺.", "Ca²⁺.", "Cl⁻."], a: ["B"] },
+  { n: 71, q: "Tại sao các nguyên tử cần liên kết với nhau?", o: ["Để làm giảm năng lượng của chính nó.", "Để đạt trạng thái bền vững.", "Để đạt cấu hình electron lớp ngoài cùng giống khí hiếm.", "Tất cả các phương án trên."], a: ["D"] },
+  { n: 72, q: "Nhận định nào sau đây là sai khi nói về quy tắc octet?", o: ["Quy tắc octet là công cụ hữu ích để giải thích sự hình thành liên kết.", "Mọi nguyên tử trong các hợp chất đều phải tuân theo quy tắc octet.", "Quy tắc octet chỉ áp dụng đúng cho các nguyên tố chu kỳ 2 và 3.", "Một số nguyên tử có thể không đạt đủ 8 electron."], a: ["B"] },
+  { n: 73, q: "Phân tử nào sau đây nguyên tử trung tâm không tuân theo quy tắc octet?", o: ["BF₃.", "CH₄.", "NH₃.", "H₂O."], a: ["A"] },
+  { n: 74, q: "Khi hình thành phân tử NaCl, ion Na⁺ có cấu hình giống khí hiếm nào?", o: ["Ne.", "Ar.", "He.", "Kr."], a: ["A"] },
+  { n: 75, q: "Trong phân tử H₂O, nguyên tử O có bao nhiêu electron lớp ngoài cùng sau khi tạo liên kết?", o: ["6.", "7.", "8.", "2."], a: ["C"] },
+  { n: 76, q: "Các nguyên tử có số electron lớp ngoài cùng là 1, 2, 3 thường có xu hướng:", o: ["Nhường electron để tạo thành ion dương.", "Nhận electron để tạo thành ion âm.", "Góp chung electron để tạo liên kết ion.", "Không tham gia phản ứng hóa học."], a: ["A"] },
+  { n: 77, q: "Trong phân tử NH₃, mỗi nguyên tử H đã đạt cấu hình bền vững của khí hiếm nào?", o: ["He.", "Ne.", "Ar.", "Không đạt cấu hình khí hiếm."], a: ["A"] },
+  { n: 78, q: "Liên kết trong phân tử CO₂ tuân theo quy tắc octet như thế nào?", o: ["C góp chung 2e, O góp chung 2e.", "C góp chung 4e, mỗi O góp chung 2e.", "C góp chung 4e, mỗi O góp chung 2e để tạo thành 2 liên kết đôi.", "C nhận 4e, O nhường 2e."], a: ["C"] },
+  { n: 79, q: "Nguyên tử X có cấu hình electron 1s²2s²2p⁵. Để đạt cấu hình bền vững, X sẽ:", o: ["Nhường 1 electron.", "Nhận 1 electron.", "Nhường 7 electron.", "Nhận 7 electron."], a: ["B"] },
+  { n: 80, q: "Phân tử PCl₅ không tuân theo quy tắc octet vì:", o: ["P có quá ít electron.", "Nguyên tử P có hơn 8 electron ở lớp ngoài cùng.", "Các nguyên tử Cl không tuân theo quy tắc octet.", "P tạo liên kết ion với Cl."], a: ["B"] },
+  { n: 81, q: "Ion X²⁻ có cấu hình electron lớp ngoài cùng là 3s²3p⁶. Nguyên tử X là:", o: ["O (Z = 8).", "S (Z = 16).", "P (Z = 15).", "Cl (Z = 17)."], a: ["B"] },
+  { n: 82, q: "Nguyên tử có cấu hình 1s²2s²2p⁵ khi tham gia liên kết hóa học thường:", o: ["Nhường 5 electron.", "Nhận 1 electron để đạt cấu hình octet.", "Nhường 1 electron để đạt cấu hình octet.", "Nhận 2 electron."], a: ["B"] },
+  { n: 83, q: "Xét phân tử BeCl₂, nguyên tử Be có bao nhiêu electron lớp ngoài cùng?", o: ["8.", "6.", "4.", "2."], a: ["C"], note: "Trong BeCl₂, Be tạo 2 liên kết đơn nên có 4 electron ở lớp ngoài cùng." },
+  { n: 84, q: "Trong phân tử SF₆, nguyên tử S có bao nhiêu electron lớp ngoài cùng?", o: ["8.", "10.", "12.", "6."], a: ["C"] },
+  { n: 85, q: "Nguyên tử A có 6 electron lớp ngoài cùng, B có 7 electron lớp ngoài cùng. Công thức phân tử hợp chất giữa A và B thường gặp là:", o: ["AB₂.", "A₂B.", "AB₂.", "A₂B₂."], a: ["A", "C"], note: "Đề gốc in trùng phương án A và C (cùng là AB₂); cả A và C đều được chấp nhận." },
+  { n: 86, q: "Nguyên tử X có tổng số electron trên các phân lớp p là 9. X là nguyên tố nào?", o: ["Al.", "Si.", "P.", "S."], a: ["C"] },
+  { n: 87, q: "Liên kết ion được hình thành giữa:", o: ["Hai nguyên tử kim loại.", "Hai nguyên tử phi kim.", "Một nguyên tử kim loại và một nguyên tử phi kim.", "Các nguyên tử khí hiếm."], a: ["C"] },
+  { n: 88, q: "Bản chất của liên kết ion là lực hút tĩnh điện giữa:", o: ["Các hạt nhân nguyên tử.", "Các ion mang điện tích trái dấu.", "Các electron dùng chung.", "Các ion mang điện tích cùng dấu."], a: ["B"] },
+  { n: 89, q: "Nguyên tố nào sau đây có khả năng tạo thành liên kết ion?", o: ["C và H.", "Na và Cl.", "O và H.", "N và O."], a: ["B"] },
+  { n: 90, q: "Hợp chất ion thường có trạng thái nào ở điều kiện thường?", o: ["Khí.", "Lỏng.", "Rắn.", "Rắn hoặc lỏng."], a: ["C"] },
+  { n: 91, q: "Đặc điểm nào sau đây là đặc điểm của hợp chất ion?", o: ["Nhiệt độ nóng chảy thấp.", "Dễ bay hơi.", "Dẫn điện khi ở trạng thái rắn.", "Dẫn điện khi nóng chảy hoặc hòa tan trong nước."], a: ["D"] },
+  { n: 92, q: "Trong mạng lưới tinh thể NaCl, các ion Na⁺ và Cl⁻ được sắp xếp như thế nào?", o: ["Ngẫu nhiên.", "Theo hàng ngang.", "Xen kẽ nhau đều đặn.", "Theo chiều dọc."], a: ["C"] },
+  { n: 93, q: "Liên kết ion được tạo thành khi nguyên tử kim loại nhường electron và phi kim nhận electron để tạo thành:", o: ["Phân tử.", "Ion.", "Nguyên tử trung hòa.", "Khí hiếm."], a: ["B"] },
+  { n: 94, q: "Hợp chất nào sau đây là hợp chất ion?", o: ["HCl.", "CO₂.", "MgO.", "CH₄."], a: ["C"] },
+  { n: 95, q: "Ion dương (cation) được hình thành khi nguyên tử kim loại:", o: ["Nhận thêm electron.", "Nhường bớt electron.", "Góp chung electron.", "Chia sẻ electron."], a: ["B"] },
+  { n: 96, q: "Ion âm (anion) được hình thành khi nguyên tử phi kim:", o: ["Nhường electron.", "Nhận thêm electron.", "Góp chung electron.", "Không thay đổi số electron."], a: ["B"] },
+  { n: 97, q: "Khả năng dẫn điện của hợp chất ion được thể hiện khi:", o: ["Ở trạng thái rắn.", "Ở trạng thái nóng chảy hoặc dung dịch.", "Khi ở trạng thái hơi.", "Không bao giờ dẫn điện."], a: ["B"] },
+  { n: 98, q: "Liên kết ion thường được hình thành giữa nguyên tử của nguyên tố có độ âm điện lớn và nguyên tử của nguyên tố có độ âm điện:", o: ["Lớn.", "Nhỏ.", "Bằng nhau.", "Rất lớn."], a: ["B"], note: "Ảnh gốc bị khuất một phần phương án A/B; nội dung được đối chiếu theo nghĩa hóa học: nguyên tố có độ âm điện nhỏ." },
+  { n: 99, q: "Cấu tạo của tinh thể muối ăn (NaCl) là tinh thể:", o: ["Nguyên tử.", "Phân tử.", "Ion.", "Kim loại."], a: ["C"] },
+  { n: 100, q: "Trong quá trình hình thành liên kết ion, nguyên tử Cl (Z = 17) trở thành ion Cl⁻ bằng cách:", o: ["Nhường 1e.", "Nhận 1e.", "Nhường 7e.", "Nhận 2e."], a: ["B"] },
+  { n: 101, q: "Công thức hóa học nào sau đây biểu diễn hợp chất ion?", o: ["H₂O.", "NH₃.", "KBr.", "CH₄."], a: ["C"] },
+  { n: 102, q: "Tại sao các hợp chất ion thường có nhiệt độ nóng chảy cao?", o: ["Do các liên kết ion rất bền vững.", "Do các hợp chất ion nhẹ.", "Do các hợp chất ion dễ tan trong nước.", "Do các phân tử hợp chất ion nhỏ."], a: ["A"] },
+  { n: 103, q: "Trong tinh thể NaCl, mỗi ion Na⁺ được bao quanh bởi bao nhiêu ion Cl⁻?", o: ["2.", "4.", "6.", "8."], a: ["C"] },
+  { n: 104, q: "Sự hình thành liên kết ion giữa Na (Z = 11) và Cl (Z = 17) chủ yếu dựa trên:", o: ["Sự góp chung 1e.", "Sự nhường nhận electron để đạt cấu hình khí hiếm.", "Sự chia sẻ 1 cặp e.", "Lực đẩy tĩnh điện."], a: ["B"] },
+  { n: 105, q: "Hợp chất ion có đặc điểm dẫn điện vì:", o: ["Chứa các ion tự do di chuyển.", "Chứa các electron tự do.", "Có tính chất kim loại.", "Có liên kết cộng hóa trị."], a: ["A"] },
+  { n: 106, q: "Quá trình nào sau đây tạo ra cation?", o: ["Cl + e → Cl⁻.", "Na → Na⁺ + e.", "O + 2e → O²⁻.", "N + 3e → N³⁻."], a: ["B"] },
+  { n: 107, q: "Tại sao muối NaCl tan được trong nước?", o: ["Do nước là dung môi phân cực.", "Do muối NaCl dẫn điện tốt.", "Do muối NaCl có liên kết cộng hóa trị.", "Do muối NaCl ở trạng thái rắn."], a: ["A"] },
+  { n: 108, q: "Điện hóa trị của Ca trong hợp chất CaCl₂ là:", o: ["+1.", "+2.", "-1.", "-2."], a: ["B"] },
+  { n: 109, q: "Điện hóa trị của O trong hợp chất MgO là:", o: ["+2.", "-1.", "-2.", "+1."], a: ["C"] },
+  { n: 110, q: "Trong hợp chất ion, tổng đại số điện tích của các ion là:", o: ["Luôn dương.", "Luôn âm.", "Luôn bằng 0.", "Không xác định."], a: ["C"] },
+  { n: 111, q: "Liên kết ion được coi là trường hợp đặc biệt của:", o: ["Liên kết kim loại.", "Liên kết cộng hóa trị phân cực.", "Liên kết hydrogen.", "Liên kết Van der Waals."], a: ["B"] },
+  { n: 112, q: "Chất nào sau đây không thể dẫn điện khi nóng chảy?", o: ["NaCl.", "MgO.", "CCl₄.", "KCl."], a: ["C"] },
+  { n: 113, q: "Cho X (Z = 11), Y (Z = 17). Hợp chất tạo bởi X và Y có công thức là:", o: ["XY.", "XY₂.", "X₂Y.", "X₂Y₂."], a: ["A"] },
+  { n: 114, q: "Cho Ca (Z = 20), O (Z = 8). Hợp chất tạo bởi Ca và O là:", o: ["CaO.", "CaO₂.", "Ca₂O.", "Ca₂O₂."], a: ["A"] },
+  { n: 115, q: "Tổng số electron trong ion Mg²⁺ là:", o: ["10.", "12.", "8.", "14."], a: ["A"] },
+  { n: 116, q: "Nguyên tử A (Z = 20) và B (Z = 9) tạo thành hợp chất có công thức:", o: ["AB.", "A₂B.", "AB₂.", "A₂B₂."], a: ["C"] },
+  { n: 117, q: "Hợp chất nào dưới đây có chứa ion K⁺ và O²⁻?", o: ["KO.", "K₂O.", "KO₂.", "K₂O₂."], a: ["B"] },
+  { n: 118, q: "Một hợp chất ion được tạo bởi cation A⁺ và anion B²⁻. Công thức hợp chất là:", o: ["AB.", "A₂B.", "AB₂.", "A₂B₂."], a: ["B"] },
+  { n: 119, q: "Ion Al³⁺ có cùng số electron với:", o: ["Ion Mg²⁺.", "Nguyên tử Ne.", "Ion Na⁺.", "Nguyên tử Ar."], a: ["A", "B", "C"], note: "Al³⁺, Mg²⁺, Ne và Na⁺ đều có 10 electron nên đề gốc có ba phương án đúng A, B, C; cả ba đều được chấp nhận." },
+  { n: 120, q: "Nguyên tử X có cấu hình electron [Ne]3s². Để tạo hợp chất ion bền, X có khuynh hướng:", o: ["Nhận 2e.", "Nhường 2e.", "Nhường 1e.", "Nhận 6e."], a: ["B"] },
+  { n: 121, q: "Hợp chất nào tạo thành từ ion Na⁺ và ion SO₄²⁻?", o: ["NaSO₄.", "Na₂SO₄.", "Na(SO₄)₂.", "Na₂(SO₄)₂."], a: ["B"] },
+  { n: 122, q: "Liên kết trong phân tử MgO mạnh hơn NaCl vì:", o: ["Mg²⁺ và O²⁻ có điện tích lớn hơn Na⁺ và Cl⁻.", "Mg là kim loại hoạt động mạnh hơn Na.", "O là phi kim mạnh hơn Cl.", "MgO có khối lượng phân tử lớn hơn."], a: ["A"] },
+  { n: 123, q: "Trong các cặp chất sau, cặp nào đều là hợp chất ion?", o: ["NaCl và HCl.", "KCl và CaO.", "CO₂ và MgO.", "CH₄ và KBr."], a: ["B"] },
+  { n: 124, q: "Liên kết tạo thành do sự góp chung electron thuộc loại liên kết:", o: ["ion.", "cộng hóa trị.", "kim loại.", "hydrogen."], a: ["B"] },
+  { n: 125, q: "Liên kết cộng hóa trị là liên kết hóa học được hình thành giữa hai nguyên tử bằng:", o: ["một electron chung.", "sự cho – nhận electron.", "một cặp electron góp chung.", "một hay nhiều cặp electron dùng chung."], a: ["D"] },
+  { n: 126, q: "Liên kết cộng hóa trị phân cực thường là liên kết giữa:", o: ["hai phi kim khác nhau.", "kim loại điển hình với phi kim yếu.", "hai phi kim giống nhau.", "hai kim loại."], a: ["A"] },
+  { n: 127, q: "Liên kết cộng hóa trị không phân cực thường là liên kết giữa:", o: ["hai kim loại giống nhau.", "hai phi kim giống nhau.", "một kim loại mạnh và một phi kim mạnh.", "một kim loại yếu và một phi kim yếu."], a: ["B"] },
+  { n: 128, q: "Dựa vào giá trị hiệu độ âm điện ta biết được điều gì?", o: ["Tính chất của liên kết.", "Loại liên kết.", "Liên kết lệch về nguyên tử nào.", "Độ dài liên kết."], a: ["B"] },
+  { n: 129, q: "Hợp chất nào sau đây có liên kết cộng hóa trị không phân cực?", o: ["LiCl.", "CF₂Cl₂.", "CCl₄.", "N₂."], a: ["D"] },
+  { n: 130, q: "Liên kết hóa học giữa các nguyên tử trong phân tử CH₄ là loại liên kết nào (độ âm điện H = 2,2; C = 2,55)?", o: ["Liên kết ion.", "Liên kết cộng hóa trị phân cực.", "Liên kết hydrogen.", "Liên kết cộng hóa trị không phân cực."], a: ["D"] },
+  { n: 131, q: "Hình biểu diễn sự hình thành liên kết giữa hai nguyên tử A, B (mỗi nguyên tử góp 1 electron tạo cặp chung). Loại liên kết được tạo thành là:", o: ["Liên kết ion.", "Liên kết hydrogen.", "Liên kết cho nhận.", "Liên kết cộng hóa trị."], a: ["D"] },
+  { n: 132, q: "Phân tử chất nào sau đây chứa liên kết cộng hóa trị không phân cực?", o: ["Cl₂.", "NaCl.", "Al₂O₃.", "HCl."], a: ["A"] },
+  { n: 133, q: "Hiệu độ âm điện trong khoảng nào là liên kết cộng hóa trị?", o: ["0 ≤ Δχ ≤ 0,4.", "0 ≤ Δχ < 1,7.", "0 ≤ Δχ < 0,4.", "0,4 ≤ Δχ < 1,7."], a: ["B"] },
+  { n: 134, q: "Liên kết hóa học giữa các nguyên tử trong phân tử HCl thuộc loại liên kết:", o: ["cộng hóa trị có cực.", "hydrogen.", "cộng hóa trị không cực.", "ion."], a: ["A"] },
+  { n: 135, q: "Liên kết hóa học trong phân tử Br₂ thuộc loại liên kết:", o: ["ion.", "hydrogen.", "cộng hóa trị không cực.", "cộng hóa trị có cực."], a: ["C"] },
+  { n: 136, q: "Phân tử nào sau đây có chứa liên kết cộng hóa trị?", o: ["NaCl.", "K₂O.", "Cl₂.", "Fe₃O₄."], a: ["C"] },
+  { n: 137, q: "Liên kết σ là liên kết được hình thành do:", o: ["sự xen phủ bên của 2 orbital.", "cặp electron chung.", "lực hút tĩnh điện giữa hai ion.", "sự xen phủ trục của hai orbital."], a: ["D"] },
+  { n: 138, q: "Sự xen phủ của hai orbital theo cách xen phủ bên sẽ tạo nên liên kết nào?", o: ["Liên kết π.", "Liên kết σ.", "Liên kết tĩnh điện.", "Liên kết đơn."], a: ["A"] },
+  { n: 139, q: "Liên kết cộng hoá trị thường được hình thành giữa:", o: ["các nguyên tử nguyên tố kim loại với nhau.", "các nguyên tử nguyên tố phi kim với nhau.", "các nguyên tử nguyên tố kim loại với các nguyên tử nguyên tố phi kim.", "các nguyên tử khí hiếm với nhau."], a: ["B"] },
+  { n: 140, q: "Dãy nào sau đây gồm các chất chỉ có liên kết cộng hóa trị?", o: ["BaCl₂, NaCl, NO₂.", "SO₂, CO₂, Na₂O₂.", "SO₃, H₂S, H₂O.", "CaCl₂, F₂O, HCl."], a: ["C"] },
+  { n: 141, q: "Dãy gồm các chất chỉ có liên kết cộng hóa trị không phân cực là:", o: ["Cl₂, O₂, H₂O.", "K₂O, Cl₂, O₂.", "O₂, O₃, H₂O.", "O₂, O₃, H₂."], a: ["D"] },
+  { n: 142, q: "Trong phân tử chlorine (Cl₂), mỗi nguyên tử chlorine góp một electron để tạo cặp electron chung; nhờ đó mỗi nguyên tử đạt cấu hình electron bền vững của khí hiếm nào?", o: ["Xe.", "Ne.", "Ar.", "Kr."], a: ["C"] },
+  { n: 143, q: "Công thức cấu tạo nào sau đây là của phân tử O₂?", o: ["O–O.", "O=O.", "O≡O.", "O→O."], a: ["B"] },
+  { n: 144, q: "Công thức cấu tạo của phân tử HCl nào sau đây là đúng?", o: ["H–Cl.", "H=Cl.", "H→Cl.", "H←Cl."], a: ["A"] },
+  { n: 145, q: "Trong phân tử CO₂ có chứa loại liên kết nào (độ âm điện C = 2,55; O = 3,44)?", o: ["Liên kết ion.", "Liên kết cộng hóa trị phân cực.", "Liên kết cho – nhận.", "Liên kết cộng hóa trị không phân cực."], a: ["B"] },
+  { n: 146, q: "Các liên kết trong phân tử oxygen gồm:", o: ["2 liên kết π.", "2 liên kết σ.", "1 liên kết σ và 1 liên kết π.", "1 liên kết σ."], a: ["C"] },
+  { n: 147, q: "Số liên kết σ và π có trong phân tử C₂H₂ lần lượt là:", o: ["2 và 3.", "3 và 1.", "2 và 2.", "3 và 2."], a: ["D"] },
+  { n: 148, q: "Số lượng electron tham gia hình thành liên kết đơn, đôi, ba lần lượt là:", o: ["1, 2 và 3.", "2, 4 và 6.", "1, 3 và 5.", "2, 3 và 4."], a: ["B"] },
+  { n: 149, q: "Cấu hình electron ở lớp ngoài cùng của các nguyên tử là ns²np⁵. Liên kết của các nguyên tử này với hydrogen thuộc loại liên kết nào?", o: ["Liên kết cộng hóa trị không cực.", "Liên kết cộng hóa trị có cực.", "Liên kết ion.", "Liên kết kim loại."], a: ["B"] },
+  { n: 150, q: "Trong phân tử HF, số cặp electron dùng chung và cặp electron hóa trị riêng của nguyên tử F lần lượt là:", o: ["1 và 3.", "2 và 2.", "3 và 1.", "1 và 4."], a: ["A"] },
+  { n: 151, q: "Số lượng cặp electron dùng chung trong các phân tử H₂, O₂, N₂, F₂ lần lượt là:", o: ["1, 2, 3, 4.", "1, 2, 3, 1.", "2, 2, 2, 2.", "1, 2, 2, 1."], a: ["B"] },
+  { n: 152, q: "Độ âm điện của B là 2,04; của Cl là 3,16. Phân tử BCl₃ có liên kết thuộc loại nào?", o: ["Liên kết ion.", "Liên kết cộng hóa trị có cực.", "Liên kết cộng hóa trị không cực.", "Liên kết hydrogen."], a: ["B"] },
+  { n: 153, q: "Độ âm điện của C là 2,55; của H là 2,20. Phân tử CH₄ có liên kết thuộc loại nào?", o: ["Liên kết ion.", "Liên kết cộng hóa trị có cực.", "Liên kết cộng hóa trị không cực.", "Liên kết hydrogen."], a: ["C"] },
+  { n: 154, q: "X, Y có đơn vị điện tích hạt nhân lần lượt là 6 và 17. Công thức và liên kết hợp chất tạo thành từ X và Y là:", o: ["XY và liên kết cộng hóa trị.", "X₄Y và liên kết ion.", "XY₂ và liên kết ion.", "XY₄ và liên kết cộng hóa trị."], a: ["D"] },
+  { n: 155, q: "Nguyên tử X có số hiệu nguyên tử là 6; Y có số hiệu nguyên tử là 8. Công thức hóa học của hợp chất giữa X và Y có thể là:", o: ["XY₂.", "X₂Y.", "XY₃.", "X₂Y."], a: ["A"] },
+  { n: 156, q: "Anion X²⁻ có cấu hình electron phân lớp ngoài cùng là 3p⁶. Nguyên tử X tạo với hydrogen hợp chất chứa liên kết:", o: ["Cộng hóa trị phân cực.", "Cộng hóa trị không phân cực.", "Cho – nhận.", "Ion."], a: ["A"] },
+  { n: 157, q: "Độ âm điện: Al 1,61; H 2,20; Cl 3,16; O 3,44. Có bao nhiêu hợp chất cộng hóa trị trong số AlCl₃, HCl, Al₂O₃, H₂O?", o: ["1.", "3.", "2.", "4."], a: ["B"] },
+  { n: 158, q: "X (Z = 20), Y (Z = 17). Công thức hợp chất tạo thành và liên kết trong phân tử là:", o: ["XY: liên kết cộng hóa trị.", "X₂Y: liên kết ion.", "XY₂: liên kết cộng hóa trị.", "XY₂: liên kết ion."], a: ["D"] },
+  { n: 159, q: "Cho mô hình cấu tạo nguyên tử của 4 nguyên tố X, Y, Z, T (X là kim loại kiềm; Y, Z, T là các nguyên tố phi kim). Những nguyên tố có khả năng tham gia hình thành liên kết cộng hóa trị là:", o: ["X và Y.", "X, Y và Z.", "X và T.", "Y, Z và T."], a: ["D"] },
+  { n: 160, q: "Xét phân tử H₂O:\n(a) Liên kết H–O là liên kết cộng hoá trị không phân cực;\n(b) Liên kết H–O là liên kết cộng hoá trị phân cực;\n(c) Cặp electron dùng chung trong liên kết H–O lệch về phía nguyên tử O;\n(d) Cặp electron dùng chung trong liên kết H–O lệch về phía nguyên tử H.\nSố phát biểu đúng là:", o: ["2.", "3.", "4.", "5."], a: ["A"], note: "Hai phát biểu đúng là (b) và (c)." }
+];
+
+const LETTERS = ["A", "B", "C", "D"];
+const TOTAL = RAW_QUESTIONS.length;
+const LB_KEY = "h10_quiz_leaderboard_v1";
+const SOUND_KEY = "h10_quiz_sound_v1";
+const TOPICS = {
+  "Bài 6": "Bài 6 · Xu hướng tuần hoàn",
+  "Bài 7": "Bài 7 · Oxide – Hydroxide",
+  "Bài 8": "Bài 8 · Bảng tuần hoàn",
+  "Bài 10": "Bài 10 · Quy tắc octet",
+  "Bài 11": "Bài 11 · Liên kết ion",
+  "Bài 12": "Bài 12 · Liên kết cộng hóa trị"
+};
+
+function pageFor(n) {
+  if (n <= 6) return 1;
+  if (n <= 31) return 2;
+  if (n <= 61) return 3;
+  if (n <= 79) return 4;
+  if (n <= 98) return 5;
+  if (n <= 117) return 6;
+  if (n <= 140) return 7;
+  return 8;
+}
+function lessonFor(n) {
+  if (n <= 16 || (n >= 19 && n <= 22) || [50, 54, 55, 57].includes(n)) return "Bài 6";
+  if ([17, 18, 23, 24, 25, 26].includes(n) || (n >= 40 && n <= 49) || [52, 56, 58].includes(n)) return "Bài 7";
+  if ((n >= 27 && n <= 39) || [51, 53, 59].includes(n)) return "Bài 8";
+  if (n >= 60 && n <= 86) return "Bài 10";
+  if (n >= 87 && n <= 127) return "Bài 11";
+  return "Bài 12";
+}
+
+const QUESTIONS = RAW_QUESTIONS.map((item) => {
+  const lesson = lessonFor(item.n);
+  return {
+    id: item.n,
+    page: pageFor(item.n),
+    lesson,
+    topic: TOPICS[lesson],
+    stem: item.q,
+    options: item.o.map((text, index) => ({ key: LETTERS[index], text })),
+    correct: item.a.slice(),
+    note: item.note || ""
+  };
+});
+
+(function validateQuestions() {
+  if (QUESTIONS.length !== 160) throw new Error("Dữ liệu phải có đủ 160 câu hỏi.");
+  QUESTIONS.forEach((q, index) => {
+    if (q.id !== index + 1) throw new Error("Thứ tự câu hỏi không hợp lệ tại vị trí " + (index + 1));
+    if (q.options.length !== 4) throw new Error("Câu " + q.id + " phải có đúng 4 phương án.");
+    if (!q.correct.length || q.correct.some((k) => !LETTERS.includes(k))) throw new Error("Đáp án không hợp lệ ở câu " + q.id);
+  });
+})();
+
+const $ = (id) => document.getElementById(id);
+const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const prefersReduced = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+
+const state = {
+  tab: "play",
+  screen: "name",
+  playerName: "",
+  mode: null,
+  answers: Array(TOTAL).fill(null),
+  current: 0,
+  filter: "all",
+  showEmptyFilter: false,
+  reviewing: false,
+  startedAt: null,
+  elapsedSec: 0,
+  finishedAt: null,
+  lastRecordId: null,
+  lastRecordRank: null,
+  lastSaveFailed: false,
+  records: []
+};
+
+/* ---------- Data helpers ---------- */
+function isCorrect(index, answer) {
+  const ans = answer === undefined ? state.answers[index] : answer;
+  return ans !== null && ans !== undefined && QUESTIONS[index].correct.includes(ans);
+}
+function getStats() {
+  let correct = 0, wrong = 0, unanswered = 0;
+  for (let i = 0; i < TOTAL; i++) {
+    const ans = state.answers[i];
+    if (ans === null) unanswered++;
+    else if (isCorrect(i, ans)) correct++;
+    else wrong++;
+  }
+  return { answered: TOTAL - unanswered, correct, wrong, unanswered };
+}
+function matchesFilter(index, filter) {
+  const f = filter || state.filter;
+  if (f === "all") return true;
+  const ans = state.answers[index];
+  if (f === "unanswered") return ans === null;
+  if (f === "wrong") return ans !== null && !isCorrect(index, ans);
+  return true;
+}
+function filteredIndices(filter) {
+  const f = filter || state.filter;
+  const list = [];
+  for (let i = 0; i < TOTAL; i++) if (matchesFilter(i, f)) list.push(i);
+  return list;
+}
+function prevCandidate(list, current) {
+  let best = null;
+  for (const i of list) if (i < current) best = i;
+  return best;
+}
+function nextCandidate(list, current) {
+  for (const i of list) if (i > current) return i;
+  return null;
+}
+function isExamActive() {
+  return state.mode === "exam" && state.screen === "quiz" && !state.reviewing;
+}
+function modeLabel() {
+  return state.mode === "exam" ? "Thi thử tính điểm BXH" : "Luyện tập";
+}
+
+/* ---------- Storage & leaderboard helpers ---------- */
+function computeScore(correct, total) {
+  const t = total || TOTAL;
+  return Math.round((correct / t * 10) * 100) / 100;
+}
+function formatTime(sec) {
+  const s = Math.max(0, Math.round(Number(sec) || 0));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+}
+function formatDateTime(ts) {
+  const d = new Date(Number(ts));
+  if (Number.isNaN(d.getTime())) return "—";
+  const p = (n) => String(n).padStart(2, "0");
+  return p(d.getHours()) + ":" + p(d.getMinutes()) + " " + p(d.getDate()) + "/" + p(d.getMonth() + 1) + "/" + d.getFullYear();
+}
+function normalizeRecord(r) {
+  if (!r || typeof r !== "object") return null;
+  const name = typeof r.name === "string" ? r.name.replace(/\s+/g, " ").trim().slice(0, 24) : "";
+  const score = Number(r.score);
+  const correct = Number(r.correct);
+  const total = Number(r.total);
+  const timeSec = Number(r.timeSec);
+  const submittedAt = Number(r.submittedAt);
+  if (!name) return null;
+  if (!Number.isFinite(score) || !Number.isFinite(correct) || !Number.isFinite(total) || !Number.isFinite(timeSec) || !Number.isFinite(submittedAt)) return null;
+  if (total !== TOTAL) return null;
+  if (correct < 0 || correct > TOTAL || !Number.isInteger(correct)) return null;
+  if (score < 0 || score > 10) return null;
+  if (timeSec < 0 || submittedAt <= 0) return null;
+  const id = (typeof r.id === "string" && r.id.trim()) ? r.id : "legacy_" + Math.round(submittedAt) + "_" + Math.random().toString(36).slice(2, 8);
+  return {
+    id,
+    name,
+    score: Math.round(score * 100) / 100,
+    correct,
+    total: TOTAL,
+    timeSec: Math.max(0, Math.round(timeSec)),
+    submittedAt: Math.round(submittedAt)
+  };
+}
+function loadRecords() {
+  try {
+    const raw = localStorage.getItem(LB_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.map(normalizeRecord).filter(Boolean);
+  } catch (err) {
+    return [];
+  }
+}
+function saveRecords() {
+  try {
+    localStorage.setItem(LB_KEY, JSON.stringify(state.records));
+    return true;
+  } catch (err) {
+    return false;
+  }
+}
+function sortRecords(records) {
+  return records.slice().sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    if (a.timeSec !== b.timeSec) return a.timeSec - b.timeSec;
+    if (a.submittedAt !== b.submittedAt) return a.submittedAt - b.submittedAt;
+    return String(a.id).localeCompare(String(b.id));
+  });
+}
+function showToast(message) {
+  const t = $("toast");
+  if (!t) return;
+  t.textContent = message;
+  t.hidden = false;
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => { t.hidden = true; }, 4200);
+}
+
+/* ---------- Timer ---------- */
+function elapsedNow() {
+  if (!state.startedAt) return 0;
+  const end = state.finishedAt || Date.now();
+  return Math.max(0, Math.round((end - state.startedAt) / 1000));
+}
+function updateTimerDisplay(sec) {
+  const el = $("timer-display");
+  if (el) el.textContent = formatTime(sec);
+}
+function tickTimer() {
+  if (state.screen === "quiz" && state.startedAt && !state.finishedAt && !state.reviewing) {
+    updateTimerDisplay(elapsedNow());
+  }
+}
+
+/* ---------- Sound (Web Audio API) ---------- */
+let audioCtx = null;
+let soundEnabled = true;
+function ensureAudio() {
+  if (!soundEnabled) return null;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === "suspended") {
+      const p = audioCtx.resume();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    }
+    return audioCtx;
+  } catch (err) {
+    return null;
+  }
+}
+function tone(freq, delay, duration, type, gain, endFreq) {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  try {
+    const t0 = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type || "sine";
+    osc.frequency.setValueAtTime(freq, t0);
+    if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, t0 + duration);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain || 0.05, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + duration + 0.03);
+  } catch (err) { /* audio is optional */ }
+}
+function playSelect() { tone(540, 0, 0.055, "triangle", 0.035); }
+function playCorrect() {
+  ensureAudio();
+  tone(659.25, 0, 0.14, "sine", 0.055);
+  tone(880, 0.09, 0.2, "sine", 0.06);
+}
+function playWrong() {
+  ensureAudio();
+  tone(196, 0, 0.16, "sawtooth", 0.035, 160);
+  tone(146.83, 0.13, 0.2, "sawtooth", 0.03, 110);
+}
+function playFinish() {
+  ensureAudio();
+  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i * 0.105, 0.28, "triangle", 0.05));
+}
+function updateSoundButton() {
+  const btn = $("sound-toggle");
+  if (!btn) return;
+  btn.classList.toggle("is-muted", !soundEnabled);
+  btn.setAttribute("aria-pressed", String(soundEnabled));
+  btn.setAttribute("aria-label", soundEnabled ? "Tắt âm thanh" : "Bật âm thanh");
+  $("sound-label").textContent = soundEnabled ? "Âm thanh: Bật" : "Âm thanh: Tắt";
+  $("sound-icon-on").hidden = !soundEnabled;
+  $("sound-icon-off").hidden = soundEnabled;
+}
+function initSoundPref() {
+  try {
+    if (localStorage.getItem(SOUND_KEY) === "off") soundEnabled = false;
+  } catch (err) { /* ignore */ }
+  updateSoundButton();
+}
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  updateSoundButton();
+  try { localStorage.setItem(SOUND_KEY, soundEnabled ? "on" : "off"); } catch (err) { /* ignore */ }
+  if (soundEnabled) { ensureAudio(); playSelect(); }
+}
+
+/* ---------- Confetti ---------- */
+let confettiRaf = 0;
+function launchConfetti() {
+  if (prefersReduced.matches) return;
+  const canvas = $("confetti");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = window.innerWidth, h = window.innerHeight;
+  canvas.width = Math.floor(w * dpr);
+  canvas.height = Math.floor(h * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const colors = ["#0f766e", "#2dd4bf", "#4f46e5", "#f59e0b", "#ef4444", "#22a35a", "#fbbf24"];
+  const count = Math.min(130, Math.max(70, Math.round(w / 10)));
+  const parts = Array.from({ length: count }, () => ({
+    x: w / 2 + (Math.random() - 0.5) * w * 0.35,
+    y: h * 0.22 + (Math.random() - 0.5) * 60,
+    vx: (Math.random() - 0.5) * 9,
+    vy: -Math.random() * 10 - 3,
+    g: 0.24 + Math.random() * 0.12,
+    size: 5 + Math.random() * 7,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    rot: Math.random() * Math.PI,
+    vr: (Math.random() - 0.5) * 0.25,
+    shape: Math.random() < 0.28 ? "circle" : "rect"
+  }));
+  const start = performance.now();
+  cancelAnimationFrame(confettiRaf);
+  function frame(now) {
+    const elapsed = now - start;
+    ctx.clearRect(0, 0, w, h);
+    let alive = false;
+    for (const p of parts) {
+      p.vy += p.g; p.x += p.vx; p.y += p.vy; p.vx *= 0.992; p.rot += p.vr;
+      const alpha = Math.max(0, 1 - Math.max(0, elapsed - 1900) / 900);
+      if (alpha <= 0) continue;
+      if (p.y < h + 40) alive = true;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      if (p.shape === "circle") {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size * 0.42, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillRect(-p.size / 2, -p.size * 0.32, p.size, p.size * 0.64);
+      }
+      ctx.restore();
+    }
+    if (alive && elapsed < 2900) {
+      confettiRaf = requestAnimationFrame(frame);
+    } else {
+      ctx.clearRect(0, 0, w, h);
+      canvas.width = 0;
+      canvas.height = 0;
+    }
+  }
+  confettiRaf = requestAnimationFrame(frame);
+}
+
+/* ---------- Screen & flow ---------- */
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: prefersReduced.matches ? "auto" : "smooth" });
+}
+function scrollQuizIntoView() {
+  const el = $("screen-quiz");
+  if (!el) return;
+  const top = el.getBoundingClientRect().top + window.scrollY - 84;
+  if (window.scrollY > top + 30) {
+    window.scrollTo({ top: Math.max(0, top), behavior: prefersReduced.matches ? "auto" : "smooth" });
+  }
+}
+function switchScreen(name) {
+  ["name", "mode", "quiz", "result"].forEach((s) => {
+    const el = $("screen-" + s);
+    if (!el) return;
+    const active = s === name;
+    el.hidden = !active;
+    if (active) {
+      el.classList.remove("screen");
+      void el.offsetWidth;
+      el.classList.add("screen");
+    }
+  });
+  state.screen = name;
+}
+function showNameError(message) {
+  const err = $("name-error");
+  const input = $("player-name");
+  err.textContent = message;
+  err.hidden = false;
+  input.classList.add("has-error");
+  input.setAttribute("aria-invalid", "true");
+}
+function clearNameError() {
+  const err = $("name-error");
+  const input = $("player-name");
+  if (err) { err.textContent = ""; err.hidden = true; }
+  if (input) { input.classList.remove("has-error"); input.setAttribute("aria-invalid", "false"); }
+}
+function resetToName(focusInput) {
+  state.playerName = "";
+  state.mode = null;
+  state.answers = Array(TOTAL).fill(null);
+  state.current = 0;
+  state.filter = "all";
+  state.showEmptyFilter = false;
+  state.reviewing = false;
+  state.startedAt = null;
+  state.elapsedSec = 0;
+  state.finishedAt = null;
+  state.lastRecordId = null;
+  state.lastRecordRank = null;
+  state.lastSaveFailed = false;
+  state.shakeIndex = null;
+  state.nextIsFinish = false;
+  const input = $("player-name");
+  if (input) input.value = "";
+  clearNameError();
+  updateTimerDisplay(0);
+  switchScreen("name");
+  if (focusInput) {
+    setTimeout(() => { if (state.screen === "name") input.focus(); }, 70);
+  }
+}
+function handleNameSubmit(e) {
+  e.preventDefault();
+  const input = $("player-name");
+  const name = input.value.replace(/\s+/g, " ").trim();
+  if (!name) {
+    showNameError("Vui lòng nhập tên trước khi bắt đầu.");
+    input.focus();
+    return;
+  }
+  if (name.length > 24) {
+    showNameError("Tên tối đa 24 ký tự.");
+    input.focus();
+    return;
+  }
+  state.playerName = name;
+  input.value = name;
+  clearNameError();
+  renderModeScreen();
+  switchScreen("mode");
+  scrollToTop();
+  setTimeout(() => { if (state.screen === "mode") $("mode-practice").focus({ preventScroll: true }); }, 80);
+}
+function renderModeScreen() {
+  const name = state.playerName || "Bạn";
+  $("mode-greeting").textContent = "Xin chào, " + name + "!";
+  const first = Array.from(name.trim())[0] || "?";
+  $("mode-avatar").textContent = first.toLocaleUpperCase("vi-VN");
+}
+function startQuiz(mode) {
+  ensureAudio();
+  playSelect();
+  state.mode = mode === "exam" ? "exam" : "practice";
+  state.answers = Array(TOTAL).fill(null);
+  state.current = 0;
+  state.filter = "all";
+  state.showEmptyFilter = false;
+  state.reviewing = false;
+  state.startedAt = Date.now();
+  state.elapsedSec = 0;
+  state.finishedAt = null;
+  state.lastRecordId = null;
+  state.lastRecordRank = null;
+  state.lastSaveFailed = false;
+  state.shakeIndex = null;
+  state.nextIsFinish = false;
+  switchScreen("quiz");
+  updateTimerDisplay(0);
+  renderQuiz();
+  scrollToTop();
+}
+function enterReview() {
+  if (!state.mode || !state.startedAt) return;
+  state.reviewing = true;
+  state.current = 0;
+  state.filter = "all";
+  state.showEmptyFilter = false;
+  state.nextIsFinish = false;
+  switchScreen("quiz");
+  renderQuiz();
+  scrollToTop();
+}
+function exitReview() {
+  state.reviewing = false;
+  switchScreen("result");
+  renderResult();
+  scrollToTop();
+  setTimeout(() => { if (state.screen === "result") $("btn-review").focus({ preventScroll: true }); }, 80);
+}
+
+/* ---------- Quiz rendering ---------- */
+function getLegendItems(examActive, isReview) {
+  if (examActive) return [["done", "Đã chọn"], ["todo", "Chưa làm"]];
+  if (isReview) return [["ok", "Đúng"], ["bad", "Sai"], ["skip", "Chưa làm"]];
+  return [["ok", "Đúng"], ["bad", "Sai"], ["todo", "Chưa làm"]];
+}
+function renderLegend(container, items) {
+  if (!container) return;
+  const frag = document.createDocumentFragment();
+  items.forEach(([cls, label]) => {
+    const span = document.createElement("span");
+    span.className = "legend-item";
+    const dot = document.createElement("span");
+    dot.className = "legend-dot " + cls;
+    span.append(dot, document.createTextNode(label));
+    frag.appendChild(span);
+  });
+  container.replaceChildren(frag);
+}
+function gridInfo(index, examActive, isReview) {
+  const ans = state.answers[index];
+  if (examActive) {
+    if (ans !== null) return { cls: "is-done", label: "đã chọn " + ans };
+    return { cls: "", label: "chưa làm" };
+  }
+  const reviewLike = isReview || state.mode === "exam";
+  if (ans === null) {
+    return { cls: reviewLike ? "is-skip" : "", label: "chưa làm" };
+  }
+  if (isCorrect(index, ans)) return { cls: "is-ok", label: "đúng" };
+  return { cls: "is-bad", label: "sai" };
+}
+function renderGrid(container, examActive, isReview) {
+  if (!container) return;
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < TOTAL; i++) {
+    const info = gridInfo(i, examActive, isReview);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    let cls = "grid-btn";
+    if (info.cls) cls += " " + info.cls;
+    if (!state.showEmptyFilter && i === state.current) cls += " is-current";
+    if (!examActive && !matchesFilter(i, state.filter)) cls += " is-out";
+    btn.className = cls;
+    btn.textContent = String(i + 1);
+    btn.dataset.index = String(i);
+    btn.setAttribute("aria-label", "Câu " + (i + 1) + ": " + info.label + (i === state.current ? ", đang xem" : ""));
+    if (i === state.current) btn.setAttribute("aria-current", "true");
+    frag.appendChild(btn);
+  }
+  container.replaceChildren(frag);
+}
+function renderQuiz() {
+  const isReview = state.reviewing;
+  const exam = state.mode === "exam";
+  const examActive = exam && !isReview;
+  if (examActive) state.filter = "all";
+  const q = QUESTIONS[state.current];
+  const s = getStats();
+
+  const badge = $("quiz-mode-badge");
+  badge.textContent = isReview ? "Xem lại · " + modeLabel() : modeLabel();
+  badge.className = "pill " + (exam ? "pill-mode-exam" : "pill-mode-practice");
+  $("quiz-player").textContent = state.playerName;
+  $("btn-submit-top").hidden = isReview;
+  $("btn-submit-top").textContent = exam ? "Nộp bài" : "Kết thúc";
+  $("btn-back-result").hidden = !isReview;
+  updateTimerDisplay(state.finishedAt ? state.elapsedSec : elapsedNow());
+
+  const pct = Math.round(s.answered / TOTAL * 100);
+  $("progress-label").textContent = isReview
+    ? "Đã làm " + s.answered + "/" + TOTAL + " câu · Đúng " + s.correct + "/" + TOTAL
+    : "Đã làm " + s.answered + "/" + TOTAL + " câu";
+  $("progress-percent").textContent = pct + "%";
+  $("progress-fill").style.width = pct + "%";
+  $("progressbar").setAttribute("aria-valuenow", String(s.answered));
+
+  $("side-mode-label").textContent = isReview ? "Xem lại" : modeLabel();
+  $("side-answered").textContent = String(s.answered);
+  if (examActive) {
+    $("side-correct").textContent = "–";
+    $("side-wrong").textContent = "–";
+    $("side-note").textContent = "Đáp án và số câu đúng sẽ được công bố sau khi nộp bài.";
+  } else {
+    $("side-correct").textContent = String(s.correct);
+    $("side-wrong").textContent = String(s.wrong);
+    $("side-note").textContent = isReview
+      ? "Đang xem lại bài làm. Dùng bộ lọc để xem nhanh câu làm sai hoặc chưa làm."
+      : "Chọn đáp án để nhận phản hồi ngay. Bộ lọc cập nhật liên tục.";
+  }
+
+  const locked = examActive;
+  $$("#filter-group .filter-btn").forEach((btn) => {
+    const f = btn.dataset.filter;
+    btn.disabled = locked;
+    btn.classList.toggle("is-active", f === state.filter);
+    btn.setAttribute("aria-pressed", f === state.filter ? "true" : "false");
+  });
+  $("count-all").textContent = String(TOTAL);
+  $("count-wrong").textContent = locked ? "–" : String(s.wrong);
+  $("count-unanswered").textContent = locked ? "–" : String(s.unanswered);
+  $("filter-lock").hidden = !locked;
+  $("filter-note").textContent = locked
+    ? "Bộ lọc được khóa trong lúc thi thử để không lộ đáp án; sẽ mở sau khi bạn nộp bài."
+    : (isReview ? "Đã mở khóa xem lại: lọc nhanh câu làm sai hoặc câu chưa làm." : "Dùng bộ lọc để tập trung vào câu làm sai hoặc câu chưa làm.");
+
+  const legendItems = getLegendItems(examActive, isReview);
+  renderLegend($("grid-legend"), legendItems);
+  renderLegend($("grid-drawer-legend"), legendItems);
+  renderGrid($("q-grid"), examActive, isReview);
+  renderGrid($("q-grid-drawer"), examActive, isReview);
+  const summaryText = (examActive ? "Đã chọn " : "Đã làm ") + s.answered + "/" + TOTAL;
+  $("grid-summary").textContent = summaryText;
+  $("grid-drawer-summary").textContent = summaryText;
+
+  const empty = state.showEmptyFilter;
+  $("question-content").hidden = empty;
+  $("filter-empty").hidden = !empty;
+  $("q-nav").hidden = empty;
+  if (empty) {
+    if (state.filter === "wrong") {
+      $("filter-empty-text").textContent = "Bạn chưa có câu nào làm sai trong lượt này. Hãy tiếp tục làm bài hoặc xem tất cả câu hỏi.";
+    } else if (state.filter === "unanswered") {
+      $("filter-empty-text").textContent = "Bạn đã hoàn thành tất cả 160 câu. Không còn câu nào chưa làm.";
+    } else {
+      $("filter-empty-text").textContent = "Hiện chưa có câu hỏi nào phù hợp với bộ lọc đã chọn.";
+    }
+    return;
+  }
+
+  $("q-topic").textContent = q.topic;
+  $("q-pos").textContent = "Câu " + q.id + " / " + TOTAL;
+  $("q-review-badge").hidden = !isReview;
+  $("q-source").textContent = "Trang " + q.page + "/8";
+  $("q-stem").textContent = q.stem;
+  renderOptions(q, isReview, examActive);
+  renderFeedback(q, isReview, examActive);
+  renderNav(isReview);
+}
+function renderOptions(q, isReview, examActive) {
+  const wrap = $("q-options");
+  const idx = state.current;
+  const ans = state.answers[idx];
+  const locked = isReview || (state.mode === "practice" && ans !== null);
+  const frag = document.createDocumentFragment();
+  q.options.forEach((opt) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "option";
+    btn.dataset.key = opt.key;
+    const selected = ans === opt.key;
+    const isKeyCorrect = q.correct.includes(opt.key);
+    const keySpan = document.createElement("span");
+    keySpan.className = "option-key";
+    keySpan.textContent = opt.key;
+    keySpan.setAttribute("aria-hidden", "true");
+    const textSpan = document.createElement("span");
+    textSpan.className = "option-text";
+    textSpan.textContent = opt.text;
+    const mark = document.createElement("span");
+    mark.className = "option-mark";
+    mark.setAttribute("aria-hidden", "true");
+    btn.append(keySpan, textSpan, mark);
+    btn.setAttribute("aria-pressed", selected ? "true" : "false");
+    if (locked) {
+      btn.disabled = true;
+      btn.classList.add("is-locked");
+      if (isKeyCorrect) {
+        btn.classList.add("is-correct");
+        mark.textContent = "✓";
+      } else if (selected) {
+        btn.classList.add("is-wrong");
+        mark.textContent = "✕";
+      } else {
+        btn.classList.add("is-dim");
+      }
+      if (state.shakeIndex === idx && selected && !isKeyCorrect) btn.classList.add("shake");
+      const parts = [opt.key + ". " + opt.text];
+      if (isKeyCorrect) parts.push("đáp án đúng");
+      if (selected) parts.push("bạn đã chọn");
+      btn.setAttribute("aria-label", parts.join(" — "));
+    } else {
+      if (selected) {
+        btn.classList.add("is-selected");
+        mark.textContent = "✓";
+      }
+      btn.addEventListener("click", () => chooseOption(idx, opt.key, { keyboard: false }));
+    }
+    frag.appendChild(btn);
+  });
+  wrap.replaceChildren(frag);
+  state.shakeIndex = null;
+}
+function renderFeedback(q, isReview, examActive) {
+  const fb = $("q-feedback");
+  const ans = state.answers[state.current];
+  if (examActive || (!isReview && ans === null)) {
+    fb.hidden = true;
+    fb.className = "feedback";
+    return;
+  }
+  const ok = isCorrect(state.current, ans);
+  const accepted = q.correct.join(", ");
+  let cls, icon, title, text;
+  if (ans === null) {
+    cls = "is-warn"; icon = "!"; title = "Chưa làm câu này";
+    text = "Đáp án đúng là " + accepted + ".";
+  } else if (ok) {
+    cls = "is-correct"; icon = "✓"; title = "Chính xác!";
+    text = q.correct.length > 1
+      ? "Bạn chọn " + ans + ". Đáp án được chấp nhận: " + accepted + "."
+      : "Bạn chọn " + ans + ". Đáp án đúng là " + accepted + ".";
+  } else {
+    cls = "is-wrong"; icon = "✕"; title = "Chưa đúng";
+    text = "Bạn chọn " + ans + ". Đáp án đúng là " + accepted + ".";
+  }
+  fb.hidden = false;
+  fb.className = "feedback " + cls;
+  $("feedback-icon").textContent = icon;
+  $("feedback-title").textContent = title;
+  $("feedback-text").textContent = text;
+  const note = $("source-note");
+  if (q.note) {
+    note.hidden = false;
+    note.textContent = "Ghi chú: " + q.note;
+  } else {
+    note.hidden = true;
+    note.textContent = "";
+  }
+}
+function renderNav(isReview) {
+  const list = filteredIndices(state.filter);
+  const prev = prevCandidate(list, state.current);
+  const next = nextCandidate(list, state.current);
+  const btnPrev = $("btn-prev");
+  const btnNext = $("btn-next");
+  btnPrev.disabled = prev === null;
+  let finishAction = false;
+  if (next === null) {
+    if (!isReview && state.current === TOTAL - 1) {
+      finishAction = true;
+      btnNext.disabled = false;
+      btnNext.innerHTML = (state.mode === "exam" ? "Nộp bài" : "Xem kết quả") + ' <span aria-hidden="true">→</span>';
+    } else {
+      btnNext.disabled = true;
+      btnNext.innerHTML = 'Câu tiếp <span aria-hidden="true">→</span>';
+    }
+  } else {
+    btnNext.disabled = false;
+    btnNext.innerHTML = 'Câu tiếp <span aria-hidden="true">→</span>';
+  }
+  state.nextIsFinish = finishAction;
+  $("nav-hint").textContent = isReview
+    ? "Đang xem lại bài · Chọn bộ lọc để xem nhanh câu sai hoặc chưa làm."
+    : "Phím tắt: A–D hoặc 1–4 để chọn đáp án · Enter chuyển câu sau khi trả lời.";
+}
+function goToQuestion(index) {
+  if (index < 0 || index >= TOTAL) return;
+  const list = filteredIndices(state.filter);
+  if (state.filter !== "all" && !list.includes(index)) state.filter = "all";
+  state.showEmptyFilter = false;
+  state.current = index;
+  renderQuiz();
+  scrollQuizIntoView();
+  const card = $("question-card");
+  if (card) card.focus({ preventScroll: true });
+}
+function navigatePrev() {
+  const idx = prevCandidate(filteredIndices(state.filter), state.current);
+  if (idx !== null) goToQuestion(idx);
+}
+function navigateNext() {
+  if (state.nextIsFinish && !state.reviewing) {
+    openFinishConfirm();
+    return;
+  }
+  const idx = nextCandidate(filteredIndices(state.filter), state.current);
+  if (idx !== null) goToQuestion(idx);
+}
+function setFilter(filter) {
+  if (isExamActive()) return;
+  if (!["all", "wrong", "unanswered"].includes(filter)) return;
+  state.filter = filter;
+  const list = filteredIndices(filter);
+  if (list.length === 0) {
+    state.showEmptyFilter = true;
+    renderQuiz();
+    return;
+  }
+  state.showEmptyFilter = false;
+  if (!list.includes(state.current)) state.current = list[0];
+  renderQuiz();
+  scrollQuizIntoView();
+}
+function chooseOption(index, key, meta) {
+  if (state.screen !== "quiz" || state.reviewing || index !== state.current) return;
+  const currentAns = state.answers[index];
+  if (state.mode === "practice" && currentAns !== null) return;
+  if (!QUESTIONS[index].options.some((o) => o.key === key)) return;
+  state.answers[index] = key;
+  if (state.mode === "practice") {
+    const ok = isCorrect(index, key);
+    state.shakeIndex = ok ? null : index;
+    if (ok) playCorrect(); else playWrong();
+    renderQuiz();
+    const fb = $("q-feedback");
+    if (fb && !fb.hidden) fb.focus({ preventScroll: true });
+  } else {
+    ensureAudio();
+    playSelect();
+    renderQuiz();
+    const btn = document.querySelector('#q-options .option[data-key="' + key + '"]');
+    if (btn) btn.focus({ preventScroll: true });
+  }
+}
+function handleGridClick(e) {
+  const btn = e.target.closest(".grid-btn");
+  if (!btn) return;
+  const index = Number(btn.dataset.index);
+  if (!Number.isInteger(index)) return;
+  if (!$("grid-drawer").hidden) closeGridDrawer(false);
+  if (state.screen !== "quiz") return;
+  goToQuestion(index);
+}
+
+/* ---------- Finish & result ---------- */
+function openFinishConfirm() {
+  if (state.screen !== "quiz" || state.reviewing || !state.mode) return;
+  const isExam = state.mode === "exam";
+  const s = getStats();
+  const remaining = TOTAL - s.answered;
+  $("confirm-title").textContent = isExam ? "Nộp bài thi thử?" : "Kết thúc luyện tập?";
+  if (isExam) {
+    $("confirm-message").textContent = remaining > 0
+      ? "Bạn còn " + remaining + " câu chưa trả lời. Câu chưa làm không được tính điểm; kết quả sẽ được lưu vào bảng xếp hạng."
+      : "Bạn đã trả lời đủ " + TOTAL + "/" + TOTAL + " câu. Kết quả sẽ được tính theo thang điểm 10 và lưu vào bảng xếp hạng.";
+    $("confirm-ok").textContent = "Nộp bài & tính điểm";
+  } else {
+    $("confirm-message").textContent = remaining > 0
+      ? "Bạn còn " + remaining + " câu chưa làm. Bạn vẫn có thể xem kết quả và xem lại các câu sai hoặc chưa làm."
+      : "Bạn đã trả lời đủ " + TOTAL + "/" + TOTAL + " câu. Xem kết quả luyện tập ngay?";
+    $("confirm-ok").textContent = "Xem kết quả";
+  }
+  const statsBox = $("confirm-stats");
+  const frag = document.createDocumentFragment();
+  [["Đã làm", s.answered + "/" + TOTAL], ["Chưa làm", String(remaining)], ["Thời gian", formatTime(elapsedNow())]].forEach(([label, value]) => {
+    const span = document.createElement("span");
+    span.className = "modal-stat";
+    span.append(label + ": ");
+    const strong = document.createElement("strong");
+    strong.textContent = value;
+    span.appendChild(strong);
+    frag.appendChild(span);
+  });
+  statsBox.replaceChildren(frag);
+  confirmPrimaryAction = finishQuiz;
+  openConfirmModal();
+}
+function finishQuiz() {
+  if (!state.mode || state.reviewing) return;
+  if (!state.startedAt) state.startedAt = Date.now();
+  const now = Date.now();
+  state.finishedAt = now;
+  state.elapsedSec = Math.max(0, Math.round((now - state.startedAt) / 1000));
+  const s = getStats();
+  const score = computeScore(s.correct, TOTAL);
+  const isExam = state.mode === "exam";
+  state.lastRecordId = null;
+  state.lastRecordRank = null;
+  state.lastSaveFailed = false;
+  if (isExam) {
+    const rec = {
+      id: "rec_" + now + "_" + Math.random().toString(36).slice(2, 8),
+      name: state.playerName,
+      score,
+      correct: s.correct,
+      total: TOTAL,
+      timeSec: state.elapsedSec,
+      submittedAt: now
+    };
+    state.records.push(rec);
+    const saved = saveRecords();
+    state.lastSaveFailed = !saved;
+    state.lastRecordId = rec.id;
+    const sorted = sortRecords(state.records);
+    state.lastRecordRank = sorted.findIndex((r) => r.id === rec.id) + 1;
+    if (!saved) showToast("Không thể lưu vào bộ nhớ trình duyệt. Kết quả vẫn được giữ trong phiên này.");
+  }
+  state.reviewing = false;
+  state.filter = "all";
+  state.showEmptyFilter = false;
+  state.shakeIndex = null;
+  state.nextIsFinish = false;
+  switchScreen("result");
+  renderResult();
+  updateBoardBadge();
+  updateTimerDisplay(state.elapsedSec);
+  scrollToTop();
+  playFinish();
+  const accuracy = s.correct / TOTAL;
+  if ((isExam && score >= 8) || (!isExam && accuracy >= 0.8)) launchConfetti();
+  setTimeout(() => { if (state.screen === "result") $("btn-review").focus({ preventScroll: true }); }, 90);
+}
+function renderResult() {
+  const s = getStats();
+  const score = computeScore(s.correct, TOTAL);
+  const isExam = state.mode === "exam";
+  const mp = $("result-mode-pill");
+  mp.textContent = isExam ? "Thi thử tính điểm BXH" : "Luyện tập";
+  mp.className = "pill " + (isExam ? "pill-mode-exam" : "pill-mode-practice");
+  const sp = $("result-save-pill");
+  if (isExam) {
+    sp.className = "pill " + (state.lastSaveFailed ? "pill-warn" : "pill-success");
+    sp.textContent = state.lastSaveFailed ? "Chưa lưu được vào bộ nhớ trình duyệt" : "Đã lưu vào bảng xếp hạng";
+  } else {
+    sp.className = "pill pill-soft";
+    sp.textContent = "Không ghi vào bảng xếp hạng";
+  }
+  $("result-score-label").textContent = isExam ? "Điểm thi thử" : "Điểm tham khảo";
+  $("result-score-value").textContent = score.toFixed(2);
+  $("result-score-sub").textContent = s.correct + "/" + TOTAL + " câu đúng";
+  $("result-title").textContent = isExam ? "Hoàn thành bài thi thử!" : "Hoàn thành luyện tập!";
+  const accuracy = s.correct / TOTAL;
+  let msg;
+  if (accuracy >= 0.9) msg = "Xuất sắc! Bạn nắm rất vững kiến thức trọng tâm. Xem lại các câu sai để giữ phong độ nhé.";
+  else if (accuracy >= 0.7) msg = "Tốt lắm! Chỉ còn vài điểm kiến thức cần củng cố — hãy xem lại những câu làm sai.";
+  else if (accuracy >= 0.5) msg = "Bạn đã đi được nửa chặng đường. Xem lại câu sai và làm lại để cải thiện điểm số nhé.";
+  else msg = "Đừng nản! Hãy xem lại các câu sai và luyện tập thêm trước khi thi thử lần tiếp theo.";
+  if (isExam) {
+    msg += state.lastSaveFailed
+      ? " Lượt thi được giữ tạm trong phiên này nhưng chưa ghi được vào bộ nhớ trình duyệt."
+      : " Lượt thi đã được ghi nhận trên bảng xếp hạng của thiết bị này.";
+  }
+  $("result-message").textContent = msg;
+  const rankBox = $("result-rank");
+  if (isExam && state.lastRecordRank) {
+    rankBox.hidden = false;
+    $("result-rank-text").textContent = "Hạng #" + state.lastRecordRank + " trên bảng xếp hạng"
+      + (state.lastSaveFailed ? " (tạm thời trong phiên này)" : "")
+      + " · Thời gian " + formatTime(state.elapsedSec);
+  } else {
+    rankBox.hidden = true;
+  }
+  $("res-correct").textContent = String(s.correct);
+  $("res-correct-pct").textContent = Math.round(s.correct / TOTAL * 100) + "% tổng số câu";
+  $("res-wrong").textContent = String(s.wrong);
+  $("res-wrong-pct").textContent = Math.round(s.wrong / TOTAL * 100) + "% tổng số câu";
+  $("res-unanswered").textContent = String(s.unanswered);
+  $("res-unanswered-pct").textContent = "câu bỏ trống";
+  $("res-time").textContent = formatTime(state.elapsedSec);
+  $("res-time-sub").textContent = isExam ? "thời gian tính vào xếp hạng" : "thời gian hoàn thành";
+  $("btn-result-board").hidden = !isExam;
+}
+
+/* ---------- Leaderboard rendering ---------- */
+function setCountBadge(count) {
+  const badge = $("board-count-badge");
+  if (badge) badge.textContent = count > 99 ? "99+" : String(count);
+}
+function updateBoardBadge() {
+  setCountBadge(state.records.length);
+}
+function makeBoardCell(label, className, text) {
+  const td = document.createElement("td");
+  if (className) td.className = className;
+  td.dataset.label = label;
+  td.textContent = text;
+  return td;
+}
+function renderBoard() {
+  const sorted = sortRecords(state.records);
+  const tbody = $("lb-tbody");
+  const frag = document.createDocumentFragment();
+  sorted.forEach((rec, i) => {
+    const rank = i + 1;
+    const isNew = rec.id === state.lastRecordId;
+    const tr = document.createElement("tr");
+    if (isNew) tr.className = "is-new";
+
+    const rankCell = document.createElement("td");
+    rankCell.className = "lb-rank-cell";
+    rankCell.dataset.label = "Hạng";
+    const rankBadge = document.createElement("span");
+    rankBadge.className = "rank-badge" + (rank <= 3 ? " rank-" + rank : "");
+    rankBadge.textContent = String(rank);
+    rankCell.appendChild(rankBadge);
+
+    const nameCell = document.createElement("td");
+    nameCell.className = "lb-name-cell";
+    nameCell.dataset.label = "Người làm";
+    const nameSpan = document.createElement("span");
+    nameSpan.className = "lb-name";
+    nameSpan.textContent = rec.name;
+    nameCell.appendChild(nameSpan);
+    if (isNew) {
+      const tag = document.createElement("span");
+      tag.className = "new-tag";
+      tag.textContent = "Mới";
+      nameCell.appendChild(tag);
+    }
+
+    tr.append(
+      rankCell,
+      nameCell,
+      makeBoardCell("Điểm", "lb-score-cell lb-score", rec.score.toFixed(2)),
+      makeBoardCell("Số câu đúng", "lb-correct-cell lb-correct", rec.correct + "/" + rec.total),
+      makeBoardCell("Thời gian", "lb-time-cell lb-time", formatTime(rec.timeSec)),
+      makeBoardCell("Ngày giờ", "lb-date-cell lb-date", formatDateTime(rec.submittedAt))
+    );
+    frag.appendChild(tr);
+  });
+  tbody.replaceChildren(frag);
+
+  const has = sorted.length > 0;
+  $("lb-table-wrap").hidden = !has;
+  $("lb-empty").hidden = has;
+  $("board-summary").hidden = !has;
+  if (has) {
+    $("summary-total").textContent = String(sorted.length);
+    $("summary-best").textContent = sorted[0].score.toFixed(2);
+  }
+  setCountBadge(sorted.length);
+}
+
+/* ---------- Tabs & fresh attempt ---------- */
+function switchTab(tab) {
+  if (tab !== "play" && tab !== "board") return;
+  state.tab = tab;
+  $$(".tab-btn").forEach((btn) => {
+    const active = btn.dataset.tab === tab;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-selected", String(active));
+    btn.tabIndex = active ? 0 : -1;
+  });
+  $("view-play").hidden = tab !== "play";
+  $("view-board").hidden = tab !== "board";
+  if (tab === "board") renderBoard();
+  if (tab === "play" && state.screen === "quiz") {
+    updateTimerDisplay(state.finishedAt ? state.elapsedSec : elapsedNow());
+  }
+  const activeTab = $("tab-" + tab);
+  if (activeTab && document.activeElement !== activeTab) activeTab.focus({ preventScroll: true });
+  scrollToTop();
+}
+function startNewAttempt() {
+  switchTab("play");
+  resetToName(true);
+  scrollToTop();
+}
+function handleBoardStart() {
+  if (state.screen === "quiz" && !state.reviewing) {
+    switchTab("play");
+    showToast(state.mode === "exam"
+      ? "Lượt thi đang diễn ra. Hãy tiếp tục làm bài hoặc nộp bài trước khi bắt đầu lượt mới."
+      : "Bạn đang luyện tập dở. Hãy tiếp tục hoặc bấm Kết thúc trước khi bắt đầu lượt mới.");
+    return;
+  }
+  startNewAttempt();
+}
+
+/* ---------- Modal, drawer & focus management ---------- */
+function isVisible(el) {
+  return !!(el && el.isConnected && el.getClientRects().length > 0 && window.getComputedStyle(el).visibility !== "hidden");
+}
+function syncBodyLock() {
+  document.body.classList.toggle("modal-open", !$("confirm-modal").hidden || !$("grid-drawer").hidden);
+}
+function getFocusable(container) {
+  return $$('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', container).filter(isVisible);
+}
+function trapFocus(e, container) {
+  const items = getFocusable(container);
+  if (!items.length) { e.preventDefault(); return; }
+  const first = items[0];
+  const last = items[items.length - 1];
+  const active = document.activeElement;
+  if (e.shiftKey) {
+    if (active === first || !container.contains(active)) { e.preventDefault(); last.focus(); }
+  } else if (active === last || !container.contains(active)) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
+let confirmPrimaryAction = null;
+let lastFocusBeforeConfirm = null;
+function openConfirmModal() {
+  const modal = $("confirm-modal");
+  lastFocusBeforeConfirm = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  modal.hidden = false;
+  syncBodyLock();
+  setTimeout(() => { if (!modal.hidden) $("confirm-ok").focus({ preventScroll: true }); }, 30);
+}
+function closeConfirmModal(restoreFocus) {
+  const modal = $("confirm-modal");
+  if (modal.hidden) return;
+  modal.hidden = true;
+  confirmPrimaryAction = null;
+  syncBodyLock();
+  if (restoreFocus !== false) {
+    const canRestore = lastFocusBeforeConfirm && !lastFocusBeforeConfirm.disabled && isVisible(lastFocusBeforeConfirm);
+    const target = canRestore ? lastFocusBeforeConfirm : $("question-card");
+    if (isVisible(target)) target.focus({ preventScroll: true });
+  }
+}
+function runConfirmPrimary() {
+  const action = confirmPrimaryAction;
+  closeConfirmModal(false);
+  if (typeof action === "function") action();
+}
+
+let lastFocusBeforeDrawer = null;
+function openGridDrawer() {
+  const drawer = $("grid-drawer");
+  if (drawer.hidden === false || state.screen !== "quiz") return;
+  lastFocusBeforeDrawer = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  drawer.hidden = false;
+  syncBodyLock();
+  setTimeout(() => {
+    if (drawer.hidden) return;
+    const target = drawer.querySelector(".grid-btn.is-current") || $("close-grid-btn");
+    if (target) target.focus({ preventScroll: true });
+  }, 30);
+}
+function closeGridDrawer(restoreFocus) {
+  const drawer = $("grid-drawer");
+  if (drawer.hidden) return;
+  drawer.hidden = true;
+  syncBodyLock();
+  if (restoreFocus !== false) {
+    const target = isVisible(lastFocusBeforeDrawer) ? lastFocusBeforeDrawer : $("open-grid-btn");
+    if (isVisible(target)) target.focus({ preventScroll: true });
+    else if (isVisible($("question-card"))) $("question-card").focus({ preventScroll: true });
+  }
+}
+
+/* ---------- Keyboard shortcuts ---------- */
+const KEY_TO_OPTION = { a: "A", b: "B", c: "C", d: "D", "1": "A", "2": "B", "3": "C", "4": "D" };
+
+function isTypingTarget(target) {
+  if (!(target instanceof Element)) return false;
+  if (target.isContentEditable) return true;
+  return /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
+}
+function hasModifier(e) {
+  return e.ctrlKey || e.metaKey || e.altKey;
+}
+function handleQuizEnter(e) {
+  const target = e.target instanceof Element ? e.target : null;
+  const optionBtn = target ? target.closest("#q-options .option") : null;
+  const otherControl = target ? target.closest("button, a[href], input, select, textarea") : null;
+  if (otherControl && !optionBtn) return;
+  if (state.answers[state.current] === null) return;
+  e.preventDefault();
+  navigateNext();
+}
+function onGlobalKeydown(e) {
+  const isEnter = e.key === "Enter";
+
+  const modal = $("confirm-modal");
+  if (!modal.hidden) {
+    if (e.key === "Escape") { e.preventDefault(); closeConfirmModal(true); return; }
+    if (e.key === "Tab") { trapFocus(e, modal.querySelector(".modal-card")); return; }
+    if (isEnter && !hasModifier(e)) {
+      if (e.repeat) { e.preventDefault(); return; }
+      const t = e.target instanceof Element ? e.target : null;
+      if (!t || !t.closest("button, a[href]")) {
+        e.preventDefault();
+        runConfirmPrimary();
+      }
+    }
+    return;
+  }
+
+  const drawer = $("grid-drawer");
+  if (!drawer.hidden) {
+    if (e.key === "Escape") { e.preventDefault(); closeGridDrawer(true); return; }
+    if (e.key === "Tab") { trapFocus(e, drawer.querySelector(".drawer-panel")); return; }
+    if (isEnter && e.repeat) e.preventDefault();
+    return;
+  }
+
+  if (hasModifier(e)) return;
+  if (isEnter && e.repeat) {
+    if (state.screen === "quiz" && state.tab === "play") e.preventDefault();
+    return;
+  }
+
+  const tabBtn = e.target instanceof Element ? e.target.closest(".tab-btn") : null;
+  if (tabBtn && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+    e.preventDefault();
+    const tabs = $$(".tab-btn");
+    const idx = tabs.indexOf(tabBtn);
+    const nextBtn = tabs[(idx + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+    switchTab(nextBtn.dataset.tab);
+    return;
+  }
+
+  if (isTypingTarget(e.target)) return;
+  if (state.tab !== "play" || state.screen !== "quiz") return;
+  if (isEnter) { handleQuizEnter(e); return; }
+  if (state.reviewing) return;
+  const key = KEY_TO_OPTION[String(e.key).toLowerCase()];
+  if (!key) return;
+  e.preventDefault();
+  chooseOption(state.current, key, { keyboard: true });
+}
+
+/* ---------- Event wiring & init ---------- */
+function bindEvents() {
+  $("name-form").addEventListener("submit", handleNameSubmit);
+  $("player-name").addEventListener("input", () => {
+    if (!$("name-error").hidden) clearNameError();
+  });
+  $("sound-toggle").addEventListener("click", toggleSound);
+  $("name-view-board").addEventListener("click", () => switchTab("board"));
+  $("mode-practice").addEventListener("click", () => startQuiz("practice"));
+  $("mode-exam").addEventListener("click", () => startQuiz("exam"));
+  $("mode-back").addEventListener("click", () => resetToName(true));
+  $("btn-change-name").addEventListener("click", () => resetToName(true));
+  $("tab-play").addEventListener("click", () => switchTab("play"));
+  $("tab-board").addEventListener("click", () => switchTab("board"));
+  $("btn-prev").addEventListener("click", navigatePrev);
+  $("btn-next").addEventListener("click", navigateNext);
+  $("btn-submit-top").addEventListener("click", openFinishConfirm);
+  $("btn-back-result").addEventListener("click", exitReview);
+  $("btn-empty-all").addEventListener("click", () => setFilter("all"));
+  $$("#filter-group .filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => setFilter(btn.dataset.filter));
+  });
+  $("q-grid").addEventListener("click", handleGridClick);
+  $("q-grid-drawer").addEventListener("click", handleGridClick);
+  $("open-grid-btn").addEventListener("click", openGridDrawer);
+  $("close-grid-btn").addEventListener("click", () => closeGridDrawer(true));
+  $("grid-drawer").addEventListener("click", (e) => {
+    if (e.target instanceof Element && e.target.closest("[data-close]")) closeGridDrawer(true);
+  });
+  $("confirm-cancel").addEventListener("click", () => closeConfirmModal(true));
+  $("confirm-ok").addEventListener("click", runConfirmPrimary);
+  $("confirm-modal").addEventListener("click", (e) => {
+    if (e.target instanceof Element && e.target.closest("[data-confirm-cancel]")) closeConfirmModal(true);
+  });
+  $("btn-review").addEventListener("click", enterReview);
+  $("btn-result-board").addEventListener("click", () => switchTab("board"));
+  $("btn-retry").addEventListener("click", startNewAttempt);
+  $("board-cta").addEventListener("click", handleBoardStart);
+  $("empty-cta").addEventListener("click", handleBoardStart);
+  document.addEventListener("keydown", onGlobalKeydown);
+}
+
+function init() {
+  initSoundPref();
+  state.records = loadRecords();
+  bindEvents();
+  resetToName(false);
+  renderBoard();
+  updateBoardBadge();
+  setInterval(tickTimer, 500);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>
